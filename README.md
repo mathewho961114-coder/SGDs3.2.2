@@ -50,6 +50,8 @@ WHO 參考資料：[MNCAH 國家資料入口](https://platform.who.int/data/mate
 
 `condition_observations_seed.json` 已收錄 1,009 筆核實條件資料；另由 `country_indicators_seed.json` 讀取 260 筆接生比例，合計 1,269 筆，涵蓋現有18國／地區、16項指標。各國和各指標年份不同，資料跨度為1990–2025，不表示每一年、每個條件皆有資料。`condition_data_coverage.json` 列出各國的筆數、指標和可用年份。原始下載、正規化候選資料和來源說明保留在 `data_sources/`，供稽核；不需要上傳到Render才能執行網站。
 
+`binary_answers_seed.json` 保存來源直接支持的題目是非答案，啟動時寫入 SQLite。每筆須有 `country_code`、`question_id`、整數 `year`、布林值 `answer`、`evidence`、`source_title` 及 `source_url`（HTTPS）；僅完全相符的國家、題目與年份顯示「是」或「否」。預設清單為空，既有百分比、估計與跨年資料不自動變成是非答案；沒有直接證據時仍顯示原本的資料狀態或待查。
+
 本次來源包括 [WHO xMart 接生比例](https://data.who.int/indicators/i/F835E3B/1772666)、[WHO／UNICEF JMP 醫療機構 WASH](https://washdata.org/data/api)、[UNICEF 產後照護定義](https://data.unicef.org/indicator-profiles/MNCH_PNCNB/)、[台灣出生通報統計](https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4524&pid=20269)、[香港母乳餵哺監察](https://www.fhs.gov.hk/english/reports/files/BF_survey_2025.pdf)與澳門統計暨普查局人口統計。新增4道與官方定義相符的題目：機構分娩、出生後兩天內產後檢查、一小時內開始母乳餵養、至少四次產前照護。原本的24小時照護、完整追蹤時程等題目不以不同定義資料替代。五次以上產檢、地方樣本、家庭用水等不混入對應題目。
 
 JMP 全體醫療機構的基本服務估計只在中國大陸、義大利、日本和香港的部分項目有資料；估計可能由較早調查、代表性機構分組或監管資料產生，不能寫成每年實地觀測。台灣醫師／助產士接生職別比例與 WHO 熟練接生能力指標分開列；澳門已知出生體重／孕週的分母也與全體活產指標分開。PRK 缺乏符合模型條件的當地輸入數列時，出生結果模型資料另有明示。

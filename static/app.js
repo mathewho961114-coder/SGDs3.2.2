@@ -343,11 +343,12 @@ function bankResultsHTML(bank) {
           <div class="rec-keywords">${topic.keywords.map(word => `<span class="keyword">${escapeHTML(word)}</span>`).join('')}</div>
           <ol class="bank-questions">${topic.questions.map(question => {
             const observation = question.observation;
-            const statusClass = question.status === 'same_year_gap' ? 'coverage-gap'
-              : question.status === 'same_year_met' ? 'same-year' : evidenceStatusClass(question.status);
+            const statusClass = question.status === 'same_year_gap' || question.status === 'answer_no' ? 'coverage-gap'
+              : question.status === 'same_year_met' || question.status === 'answer_yes' ? 'same-year' : evidenceStatusClass(question.status);
             return `<li>
               <div class="bank-question-heading"><h4>${escapeHTML(question.prompt)}</h4><span class="evidence-badge ${statusClass}">${escapeHTML(question.status_label)}</span></div>
               <p class="bank-sentence">${escapeHTML(question.sentence)}</p>
+              ${question.binary_answer ? `<p class="bank-observation">答案來源：<a href="${escapeHTML(question.binary_answer.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(question.binary_answer.source_title)}</a>（${escapeHTML(question.binary_answer.year)}）</p>` : ''}
               <div class="rec-keywords" aria-label="本題關鍵詞">${question.keywords.map(word => `<span class="keyword">${escapeHTML(word)}</span>`).join('')}</div>
               ${observation ? `<p class="bank-observation">${observation.data_kind === 'official_estimate' ? '官方估計值' : observation.data_kind === 'survey' ? '調查期資料值' : '資料值'}：${escapeHTML(observation.value)}${escapeHTML(observation.unit)}（${escapeHTML(observation.year)}） · <a href="${escapeHTML(observation.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(observation.source_title)}</a></p>` : ''}
               <details class="bank-rule"><summary>所需資料與條件改善行動</summary>
