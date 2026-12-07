@@ -11,8 +11,10 @@
 <p class="note" id="status" aria-live="polite">載入中…</p>
 </div>
 <div class="rec-filters">
-<label class="t" for="rec-country">國家／地區</label>
-<select id="rec-country" aria-label="改善方向國家／地區"><option value="">未選擇</option></select>
+<label class="t" for="rec-country-button">國家／地區</label>
+<div class="dd" id="rec-country-wrap"><button type="button" class="btn dbtn" id="rec-country-button" aria-haspopup="true" aria-expanded="false" aria-controls="rec-country-panel"><span id="rec-country-label">未選擇</span><span aria-hidden="true">▾</span></button>
+<div class="ddp" id="rec-country-panel" hidden><input id="rec-country-search" type="search" placeholder="搜尋國家／地區" aria-label="搜尋改善方向國家／地區"><div class="clist" id="rec-country-list" role="radiogroup" aria-label="選擇國家／地區"></div><div class="row"><button type="button" class="btn" id="rec-country-clear">清除選擇</button></div></div>
+<select id="rec-country" hidden tabindex="-1" aria-hidden="true"><option value="">未選擇</option></select></div>
 <label class="t" for="rec-year">年份</label>
 <select id="rec-year" aria-label="改善方向年份" disabled><option value="">未選擇</option></select>
 <div class="rec-metric" id="rec-metric-context" aria-live="polite">

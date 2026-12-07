@@ -417,12 +417,12 @@ function recommendationsHTML(data) {
 
   return `<section class="rec-results">
       <div class="rec-intro"><h2>建議改善方向</h2><p>${escapeHTML(data.notice)}</p></div>
+      ${evidenceSummaryHTML(data)}
+      ${sentenceAndSdgHTML(data)}
       <label class="t" for="rec-search">搜尋關鍵詞</label>
       <input id="rec-search" type="search" value="${escapeHTML(state.recQuery)}" placeholder="例如：早產、感染、產後訪視" aria-label="搜尋改善方向與關鍵詞">
       <p class="rec-count" id="rec-count" aria-live="polite">${countText}</p>
       <div class="rec-list" id="rec-list">${recommendationCards(data.recommendations, state.recQuery)}</div>
-      ${evidenceSummaryHTML(data)}
-      ${sentenceAndSdgHTML(data)}
       <p class="note">本頁提供政策與服務改善方向，不是臨床診斷或個別醫療建議。實際優先次序應依當地死因與照護覆蓋資料決定。</p>
     </section>`;
 }
@@ -462,7 +462,18 @@ function drawRecommendationControls() {
     .concat(regions().map(item => `<option value="${escapeHTML(item.code)}">${escapeHTML(item.name)}${item.data_years.length ? '' : '（無指標資料）'}</option>`));
   $('rec-country').innerHTML = countryOptions.join('');
   $('rec-country').value = state.recCode;
+  drawRecommendationCountryList();
   updateRecommendationYearOptions();
+}
+
+function drawRecommendationCountryList() {
+  const search = $('rec-country-search').value.trim().toLowerCase();
+  const selected = regions().find(item => item.code === state.recCode);
+  $('rec-country-label').textContent = selected ? selected.name : '未選擇';
+  $('rec-country-list').innerHTML = regions()
+    .filter(item => item.name.toLowerCase().includes(search) || item.code.toLowerCase().includes(search))
+    .map(item => `<label><input type="radio" name="rec-country-choice" value="${escapeHTML(item.code)}" ${state.recCode === item.code ? 'checked' : ''}><span class="sw" style="background:${state.recCode === item.code ? color(item.name) : '#9db4be'}"></span><span>${escapeHTML(item.name)}${item.data_years.length ? '' : '（無指標資料）'}</span></label>`)
+    .join('') || '<div class="empty">沒有符合的結果</div>';
 }
 
 function updateRecommendationYearOptions() {
@@ -497,6 +508,7 @@ function bindRecommendationSelectionEvents() {
     state.sel.clear();
     if (country) state.sel.add(country.name);
     drawList();
+    drawRecommendationCountryList();
     updateRecommendationYearOptions();
     markRecommendationContextLoading();
     render();
@@ -524,6 +536,7 @@ function syncCountryFromChart() {
   const selected = visible();
   state.recCode = selected.length === 1 ? selected[0].code : '';
   $('rec-country').value = state.recCode;
+  drawRecommendationCountryList();
   updateRecommendationYearOptions();
 }
 
@@ -549,6 +562,14 @@ function bindRecommendationEvents(data) {
 // ── 事件 ─────────────────────────────────────────
 function bindEvents() {
   const dp = $('ddp'), db = $('dd'), tog = o => { dp.hidden = !o; db.setAttribute('aria-expanded', o); };
+  const recPanel = $('rec-country-panel'), recButton = $('rec-country-button');
+  const showRec = open => { recPanel.hidden = !open; recButton.setAttribute('aria-expanded', String(open)); };
+  recButton.onclick = () => { showRec(recPanel.hidden); if (!recPanel.hidden) $('rec-country-search').focus(); };
+  $('rec-country-search').oninput = drawRecommendationCountryList;
+  $('rec-country-list').onchange = event => { $('rec-country').value = event.target.value; $('rec-country').dispatchEvent(new Event('change')); showRec(false); recButton.focus(); };
+  $('rec-country-clear').onclick = () => { $('rec-country').value = ''; $('rec-country').dispatchEvent(new Event('change')); showRec(false); recButton.focus(); };
+  document.addEventListener('click', event => { if (!$('rec-country-wrap').contains(event.target)) showRec(false); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !recPanel.hidden) { showRec(false); recButton.focus(); } });
   $('clist').onchange = e => { e.target.checked ? state.sel.add(e.target.value) : state.sel.delete(e.target.value); syncCountryFromChart(); drawList(); render(); };
   $('q').oninput = drawList;
   $('all').onclick = () => { regions().forEach(r => state.sel.add(r.name)); syncCountryFromChart(); drawList(); render(); };
