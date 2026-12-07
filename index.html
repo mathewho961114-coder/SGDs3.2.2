@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新生兒死亡率管理系統｜SDG 3.2.2</title><link rel="stylesheet" href="/style.css"></head><body>
-<header class="hero"><div class="hero-inner"><div class="hero-copy"><span class="hero-kicker">WHO DATA EXPLORER · SDG 3.2.2</span><h1>讓每一個<br><em>新生命</em> 都有未來。</h1><p>以數據認識新生兒健康，從各地經驗尋找改善方向。</p></div><div class="hero-definition"><span>認識指標</span><strong>新生兒死亡率</strong><p>每 1,000 名活產中，出生後前 28 天死亡的新生兒人數。</p><a href="https://data.who.int/indicators/i/A4C49D3" target="_blank" rel="noopener noreferrer">WHO 指標說明 ↗</a></div></div></header>
+<header class="hero"><div class="hero-inner"><div class="hero-copy"><span class="hero-kicker">SDG 3.2.2 · 新生兒健康</span><h1>新生兒死亡率<br><em>管理系統</em></h1><p>探索各國新生兒死亡率趨勢、比較數據，並查找改善方向。</p></div><div class="hero-definition"><span>認識指標</span><strong>新生兒死亡率</strong><p>每 1,000 名活產中，出生後前 28 天死亡的新生兒人數。</p><a href="https://data.who.int/indicators/i/A4C49D3" target="_blank" rel="noopener noreferrer">WHO 指標說明 ↗</a></div></div></header>
 <main class="wrap">
 <aside class="panel side"><div class="side-heading"><span>篩選資料</span><h2>開始探索</h2><p>選擇國家與年份，查看數據變化。</p></div>
 <div class="trend-filters">
@@ -11,8 +11,10 @@
 <p class="note" id="status" aria-live="polite">載入中…</p>
 </div>
 <div class="rec-filters">
-<label class="t" for="rec-country">國家／地區</label>
-<select id="rec-country" aria-label="改善方向國家／地區"><option value="">未選擇</option></select>
+<label class="t" for="rec-country-button">國家／地區</label>
+<div class="dd" id="rec-country-wrap"><button type="button" class="btn dbtn" id="rec-country-button" aria-haspopup="true" aria-expanded="false" aria-controls="rec-country-panel"><span id="rec-country-label">未選擇</span><span aria-hidden="true">▾</span></button>
+<div class="ddp" id="rec-country-panel" hidden><input id="rec-country-search" type="search" placeholder="搜尋國家／地區" aria-label="搜尋改善方向國家／地區"><div class="clist" id="rec-country-list" role="radiogroup" aria-label="選擇國家／地區"></div><div class="row"><button type="button" class="btn" id="rec-country-clear">清除選擇</button></div></div>
+<select id="rec-country" hidden tabindex="-1" aria-hidden="true"><option value="">未選擇</option></select></div>
 <label class="t" for="rec-year">年份</label>
 <select id="rec-year" aria-label="改善方向年份" disabled><option value="">未選擇</option></select>
 <div class="rec-metric" id="rec-metric-context" aria-live="polite">
