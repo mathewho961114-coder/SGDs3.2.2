@@ -6,7 +6,6 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-
 BASE = Path(__file__).resolve().parent
 SEED_FILE = BASE / "recommendations_seed.json"
 COUNTRY_INDICATORS_SEED_FILE = BASE / "country_indicators_seed.json"
@@ -27,7 +26,9 @@ def initialize_database():
     records = json.loads(SEED_FILE.read_text(encoding="utf-8"))
     if not isinstance(records, list) or not records:
         raise ValueError("recommendations_seed.json 必須包含建議清單")
-    indicator_seed = json.loads(COUNTRY_INDICATORS_SEED_FILE.read_text(encoding="utf-8"))
+    indicator_seed = json.loads(
+        COUNTRY_INDICATORS_SEED_FILE.read_text(encoding="utf-8")
+    )
     indicator_records = indicator_seed.get("records")
     if not isinstance(indicator_records, list):
         raise ValueError("country_indicators_seed.json 必須包含 records 清單")
@@ -36,8 +37,7 @@ def initialize_database():
     path.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(path)) as connection:
         with connection:
-            connection.execute(
-                """CREATE TABLE IF NOT EXISTS recommendations (
+            connection.execute("""CREATE TABLE IF NOT EXISTS recommendations (
                     id TEXT PRIMARY KEY,
                     display_order INTEGER NOT NULL,
                     category TEXT NOT NULL,
@@ -49,11 +49,11 @@ def initialize_database():
                     actions_json TEXT NOT NULL,
                     indicators_json TEXT NOT NULL,
                     sources_json TEXT NOT NULL
-                )"""
-            )
+                )""")
             # Existing local SQLite files may predate evidence-dimension mappings.
             recommendation_columns = {
-                row[1] for row in connection.execute("PRAGMA table_info(recommendations)")
+                row[1]
+                for row in connection.execute("PRAGMA table_info(recommendations)")
             }
             if "evidence_dimensions_json" not in recommendation_columns:
                 connection.execute(
@@ -63,8 +63,7 @@ def initialize_database():
                 connection.execute(
                     "ALTER TABLE recommendations ADD COLUMN sentence_template TEXT NOT NULL DEFAULT ''"
                 )
-            connection.execute(
-                """CREATE TABLE IF NOT EXISTS country_indicators (
+            connection.execute("""CREATE TABLE IF NOT EXISTS country_indicators (
                     country_code TEXT NOT NULL,
                     country_name TEXT NOT NULL,
                     indicator_id TEXT NOT NULL,
@@ -79,8 +78,7 @@ def initialize_database():
                     source_record_updated_at TEXT,
                     definition TEXT NOT NULL,
                     PRIMARY KEY (country_code, indicator_id, observed_year)
-                )"""
-            )
+                )""")
             connection.execute(
                 "CREATE INDEX IF NOT EXISTS idx_country_indicators_lookup "
                 "ON country_indicators (country_code, indicator_id, observed_year)"
@@ -104,7 +102,9 @@ def initialize_database():
                         record["summary"],
                         json.dumps(record["keywords"], ensure_ascii=False),
                         record["sentence_template"],
-                        json.dumps(record.get("evidence_dimensions", []), ensure_ascii=False),
+                        json.dumps(
+                            record.get("evidence_dimensions", []), ensure_ascii=False
+                        ),
                         json.dumps(record["actions"], ensure_ascii=False),
                         json.dumps(record["indicators"], ensure_ascii=False),
                         json.dumps(record["sources"], ensure_ascii=False),
@@ -138,6 +138,7 @@ def initialize_database():
                 ],
             )
             from question_bank import seed_question_bank
+
             seed_question_bank(connection)
     return path
 
@@ -150,13 +151,11 @@ def get_recommendations():
 
     with closing(sqlite3.connect(path)) as connection:
         connection.row_factory = sqlite3.Row
-        rows = connection.execute(
-            """SELECT id, display_order, category, title, summary,
+        rows = connection.execute("""SELECT id, display_order, category, title, summary,
                       keywords_json, sentence_template, evidence_dimensions_json,
                       actions_json, indicators_json, sources_json
                FROM recommendations
-               ORDER BY display_order, id"""
-        ).fetchall()
+               ORDER BY display_order, id""").fetchall()
 
     return [
         {

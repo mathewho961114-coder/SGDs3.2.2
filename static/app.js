@@ -3,8 +3,18 @@
 
 const $ = id => document.getElementById(id);
 const state = {
-  meta: null, sel: new Set(), from: 0, to: 0, tab: 'chart', asc: false, rankYear: 0,
-  recCode: '', recYear: '', recQuery: '', bankQuery: '', bankTopic: ''
+  meta: null,          // 伺服器提供的地區與年份資訊
+  sel: new Set(),      // 趨勢圖或資料表選取的地區
+  from: 0,
+  to: 0,
+  tab: 'chart',
+  asc: false,
+  rankYear: 0,
+  recCode: '',         // 改善方向使用的國家與年份
+  recYear: '',
+  recQuery: '',
+  bankQuery: '',
+  bankTopic: ''
 };
 const cache = new Map();   // 資料是靜態的，同一個網址只抓一次
 let token = 0;             // 避免快速切換時舊回應蓋掉新畫面
@@ -202,6 +212,30 @@ function matchingRecommendations(items, query) {
     .join(' ').toLocaleLowerCase().includes(q));
 }
 
+// 顯示已完成的獨立研究；缺少對應研究時，明確說明資料尚未完成。
+function researchedRecommendationHTML(item) {
+  const research = item.researched_recommendation;
+  if (!research) {
+    const message = item.generated_sentence
+      ? '此國家、年份及面向的獨立研究尚未完成；以下提供通用查核方向。'
+      : '選擇國家與年份後，查看是否已有獨立研究建議。';
+    return `<section class="rec-country-wording">
+      <h4>國家／年份研究建議</h4>
+      <p>${message}</p>
+    </section>`;
+  }
+
+  const sources = research.sources.map(source =>
+    `<a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.title)}</a>`
+  ).join(' · ');
+  return `<section class="rec-country-wording" aria-label="國家年份研究建議">
+    <h4>國家／年份研究建議</h4>
+    <p><strong>資料：</strong>${escapeHTML(research.finding)}</p>
+    <p><strong>建議：</strong>${escapeHTML(research.proposal)}</p>
+    <p class="note">${sources}</p>
+  </section>`;
+}
+
 function recommendationCards(items, query) {
   const filtered = matchingRecommendations(items, query);
   if (!filtered.length) return '<div class="empty">沒有符合關鍵詞的建議，請試試「早產」、「感染」或「追蹤」。</div>';
@@ -211,6 +245,12 @@ function recommendationCards(items, query) {
     <h3>${escapeHTML(item.title)}</h3>
     <p>${escapeHTML(item.summary)}</p>
     <div class="rec-keywords" aria-label="改善關鍵詞">${item.keywords.map(word => `<span class="keyword">${escapeHTML(word)}</span>`).join('')}</div>
+    ${researchedRecommendationHTML(item)}
+    <section class="rec-country-wording" aria-label="國家與年份建議說詞">
+      <h4>國家／年份建議說詞</h4>
+      <p>${item.generated_sentence ? escapeHTML(item.generated_sentence) : '選擇國家與年份後，顯示這個改善方向的建議說詞。'}</p>
+      <p class="note">說詞依本站建議範本與可取得的資料組成；請依資料年份及來源判讀。</p>
+    </section>
     ${recommendationEvidenceHTML(item.evidence)}
     <h4>建議行動</h4>
     <ul>${item.actions.map(action => `<li>${escapeHTML(action)}</li>`).join('')}</ul>

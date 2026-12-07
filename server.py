@@ -8,6 +8,7 @@
 執行：  python server.py [埠號]      （預設 8000）
 開啟：  http://127.0.0.1:8000
 """
+
 import csv
 import io
 import json
@@ -30,11 +31,24 @@ STATIC = BASE / "static"
 
 # (顯示名稱, ISO 代碼)；順序即畫面與 CSV 的順序
 REGIONS = [
-    ("澳洲", "AUS"), ("奧地利", "AUT"), ("比利時", "BEL"), ("加拿大", "CAN"),
-    ("丹麥", "DNK"), ("法國", "FRA"), ("德國", "DEU"), ("希臘", "GRC"),
-    ("義大利", "ITA"), ("日本", "JPN"), ("北韓", "PRK"), ("南韓", "KOR"),
-    ("中國大陸", "CHN"), ("台灣地區", "TWN"), ("香港", "HKG"), ("澳門", "MAC"),
-    ("英國", "GBR"), ("美國", "USA"),
+    ("澳洲", "AUS"),
+    ("奧地利", "AUT"),
+    ("比利時", "BEL"),
+    ("加拿大", "CAN"),
+    ("丹麥", "DNK"),
+    ("法國", "FRA"),
+    ("德國", "DEU"),
+    ("希臘", "GRC"),
+    ("義大利", "ITA"),
+    ("日本", "JPN"),
+    ("北韓", "PRK"),
+    ("南韓", "KOR"),
+    ("中國大陸", "CHN"),
+    ("台灣地區", "TWN"),
+    ("香港", "HKG"),
+    ("澳門", "MAC"),
+    ("英國", "GBR"),
+    ("美國", "USA"),
 ]
 NAME = dict((c, n) for n, c in REGIONS)
 # 非 WHO 模型估計、而是官方統計的地區
@@ -95,8 +109,10 @@ YEARS = sorted({y for by_year in VALUES.values() for y in by_year})
 snapshot_path = BASE / "who_snapshot.json"
 if snapshot_path.exists():
     snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
-    STATUS = (f"WHO 新生兒死亡率資料下載日期：{snapshot['retrieved_at'][:10]}；"
-              "台灣及澳門為地方官方統計，與 WHO 模型估計不完全可比。")
+    STATUS = (
+        f"WHO 新生兒死亡率資料下載日期：{snapshot['retrieved_at'][:10]}；"
+        "台灣及澳門為地方官方統計，與 WHO 模型估計不完全可比。"
+    )
 
 
 def has_data(code):
@@ -105,8 +121,10 @@ def has_data(code):
 
 def default_rank_year():
     """有資料的地區數最多的年份；同數量時取較新的年份。"""
-    count = {y: sum(1 for _, c in REGIONS if VALUES.get(c, {}).get(y) is not None)
-             for y in YEARS}
+    count = {
+        y: sum(1 for _, c in REGIONS if VALUES.get(c, {}).get(y) is not None)
+        for y in YEARS
+    }
     return max(YEARS, key=lambda y: (count[y], y))
 
 
@@ -132,21 +150,32 @@ def summarize(code, years):
     v0, v1 = VALUES[code][f], VALUES[code][l]
     change = (v1 - v0) / v0 * 100 if v0 else None
     cagr = 100 * (1 - (v1 / v0) ** (1 / (l - f))) if l > f and v0 > 0 else None
-    return {"name": NAME[code], "code": code,
-            "first_year": f, "first": v0, "last_year": l, "last": v1,
-            "change_pct": change, "cagr_pct": cagr}
+    return {
+        "name": NAME[code],
+        "code": code,
+        "first_year": f,
+        "first": v0,
+        "last_year": l,
+        "last": v1,
+        "change_pct": change,
+        "cagr_pct": cagr,
+    }
 
 
 def api_meta():
     return {
-        "regions": [{
-            "name": n,
-            "code": c,
-            "has": has_data(c),
-            "source": SOURCES.get(c),
-            "data_years": sorted(y for y, value in VALUES.get(c, {}).items() if value is not None),
-        }
-                    for n, c in REGIONS],
+        "regions": [
+            {
+                "name": n,
+                "code": c,
+                "has": has_data(c),
+                "source": SOURCES.get(c),
+                "data_years": sorted(
+                    y for y, value in VALUES.get(c, {}).items() if value is not None
+                ),
+            }
+            for n, c in REGIONS
+        ],
         "years": YEARS,
         "rank_year": default_rank_year(),
         "status": STATUS,
@@ -174,12 +203,19 @@ def api_series(params):
 
 def api_rank(params):
     year = int(params.get("year", [default_rank_year()])[0])
-    rows = [{"name": n, "code": c, "value": VALUES[c][year]}
-            for n, c in REGIONS if VALUES.get(c, {}).get(year) is not None]
+    rows = [
+        {"name": n, "code": c, "value": VALUES[c][year]}
+        for n, c in REGIONS
+        if VALUES.get(c, {}).get(year) is not None
+    ]
     rows.sort(key=lambda r: r["value"])
     missing = [n for n, c in REGIONS if VALUES.get(c, {}).get(year) is None]
-    return {"year": year, "rows": rows, "max": max([r["value"] for r in rows] + [1]),
-            "missing": missing}
+    return {
+        "year": year,
+        "rows": rows,
+        "max": max([r["value"] for r in rows] + [1]),
+        "missing": missing,
+    }
 
 
 def dimension_evidence(code, year, observations):
@@ -187,75 +223,103 @@ def dimension_evidence(code, year, observations):
     output = []
     for dimension in INDICATOR_DIMENSIONS:
         candidates = [
-            row for row in observations
+            row
+            for row in observations
             if row["indicator_id"] in dimension["indicator_ids"]
         ]
         if code is None or year is None:
-            output.append({
-                "id": dimension["id"],
-                "label": dimension["label"],
-                "status": "unselected",
-                "status_label": "未選擇",
-                "analysis": "選擇國家與年份後，才可配對此面向的 WHO 國家指標。",
-                "observation": None,
-            })
+            output.append(
+                {
+                    "id": dimension["id"],
+                    "label": dimension["label"],
+                    "status": "unselected",
+                    "status_label": "未選擇",
+                    "analysis": "選擇國家與年份後，才可配對此面向的 WHO 國家指標。",
+                    "observation": None,
+                }
+            )
             continue
 
         if not candidates:
-            if dimension["id"] in ("facility_birth", "antenatal_postnatal", "preterm_lbw", "system_quality"):
-                output.append({
-                    "id": dimension["id"], "label": dimension["label"],
-                    "status": "context_only", "status_label": "見官方資料",
-                    "analysis": "此摘要未配對該面向的完整數列；請見「官方資料」分頁，依各指標定義、年份與期間判讀。",
-                    "observation": None,
-                })
+            if dimension["id"] in (
+                "facility_birth",
+                "antenatal_postnatal",
+                "preterm_lbw",
+                "system_quality",
+            ):
+                output.append(
+                    {
+                        "id": dimension["id"],
+                        "label": dimension["label"],
+                        "status": "context_only",
+                        "status_label": "見官方資料",
+                        "analysis": "此摘要未配對該面向的完整數列；請見「官方資料」分頁，依各指標定義、年份與期間判讀。",
+                        "observation": None,
+                    }
+                )
                 continue
-            output.append({
-                "id": dimension["id"],
-                "label": dimension["label"],
-                "status": "pending",
-                "status_label": "待查",
-                "analysis": (
-                    "目前版本的 WHO 國家指標快照沒有此國家可配對的觀測值。缺值不代表服務不足；"
-                    "請再查該國官方統計、調查或醫療服務資料。"
-                ),
-                "observation": None,
-            })
+            output.append(
+                {
+                    "id": dimension["id"],
+                    "label": dimension["label"],
+                    "status": "pending",
+                    "status_label": "待查",
+                    "analysis": (
+                        "目前版本的 WHO 國家指標快照沒有此國家可配對的觀測值。缺值不代表服務不足；"
+                        "請再查該國官方統計、調查或醫療服務資料。"
+                    ),
+                    "observation": None,
+                }
+            )
             continue
 
-        row = min(candidates, key=lambda item: (abs(item["observed_year"] - year), item["observed_year"] > year))
+        row = min(
+            candidates,
+            key=lambda item: (
+                abs(item["observed_year"] - year),
+                item["observed_year"] > year,
+            ),
+        )
         exact = row["observed_year"] == year
         if row["indicator_id"] == "1772666MDG_0000000025":
             analysis = (
-                f"WHO 記錄熟練醫療人員接生比例為 {row['value']:g}%（{row['observed_year']}）。"
-                "此為國家層級覆蓋指標，建議再按地區／群體檢視可近性，並與復甦能力、照護品質及轉診資料並列；"
-                "單一覆蓋率不能說明新生兒死亡原因。"
-            ) if exact else (
-                f"最近可用的 WHO 觀測為 {row['value']:g}%（{row['observed_year']}）。"
-                f"這是所選 {year} 年的{'較早' if row['observed_year'] < year else '較新'}參考資料，"
-                "不是所選年份現況；仍須查該年服務覆蓋與分層資料。"
+                (
+                    f"WHO 記錄熟練醫療人員接生比例為 {row['value']:g}%（{row['observed_year']}）。"
+                    "此為國家層級覆蓋指標，建議再按地區／群體檢視可近性，並與復甦能力、照護品質及轉診資料並列；"
+                    "單一覆蓋率不能說明新生兒死亡原因。"
+                )
+                if exact
+                else (
+                    f"最近可用的 WHO 觀測為 {row['value']:g}%（{row['observed_year']}）。"
+                    f"這是所選 {year} 年的{'較早' if row['observed_year'] < year else '較新'}參考資料，"
+                    "不是所選年份現況；仍須查該年服務覆蓋與分層資料。"
+                )
             )
         else:
             analysis = f"WHO 提供 {row['observed_year']} 年觀測值；請依指標定義與年份限制解讀。"
 
-        output.append({
-            "id": dimension["id"],
-            "label": dimension["label"],
-            "status": "same_year" if exact else "reference_year",
-            "status_label": "同年資料支持" if exact else f"參考資料（{row['observed_year']}）",
-            "analysis": analysis,
-            "observation": {
-                "indicator_name": row["indicator_name"],
-                "value": row["value"],
-                "unit": row["unit"],
-                "observed_year": row["observed_year"],
-                "source_title": row["source_title"],
-                "source_url": row["source_url"],
-                "retrieved_at": row["retrieved_at"],
-                "source_record_updated_at": row["source_record_updated_at"],
-                "definition": row["definition"],
-            },
-        })
+        output.append(
+            {
+                "id": dimension["id"],
+                "label": dimension["label"],
+                "status": "same_year" if exact else "reference_year",
+                "status_label": (
+                    "同年資料支持" if exact else f"參考資料（{row['observed_year']}）"
+                ),
+                "analysis": analysis,
+                "observation": {
+                    "indicator_name": row["indicator_name"],
+                    "value": row["value"],
+                    "unit": row["unit"],
+                    "observed_year": row["observed_year"],
+                    "source_title": row["source_title"],
+                    "source_url": row["source_url"],
+                    "retrieved_at": row["retrieved_at"],
+                    "source_record_updated_at": row["source_record_updated_at"],
+                    "definition": row["definition"],
+                },
+            }
+        )
     return output
 
 
@@ -297,15 +361,21 @@ def compose_recommendation_sentence(recommendation, country, year, evidence):
             source_url = observation.get("source_url")
             if source_url and source_url not in seen_urls:
                 seen_urls.add(source_url)
-                sentence_sources.append({
-                    "title": observation["source_title"],
-                    "url": source_url,
-                    "observed_year": observed_year,
-                })
+                sentence_sources.append(
+                    {
+                        "title": observation["source_title"],
+                        "url": source_url,
+                        "observed_year": observed_year,
+                    }
+                )
         elif item["status"] == "context_only":
-            evidence_clauses.append(f"{item['label']}的指標、年份與來源請見官方資料分頁")
+            evidence_clauses.append(
+                f"{item['label']}的指標、年份與來源請見官方資料分頁"
+            )
         elif item["status"] == "pending":
-            evidence_clauses.append(f"{item['label']}的 WHO 國家指標待查；缺值不代表服務不足")
+            evidence_clauses.append(
+                f"{item['label']}的 WHO 國家指標待查；缺值不代表服務不足"
+            )
         else:
             evidence_clauses.append(f"{item['label']}尚未選擇查詢年份")
 
@@ -334,8 +404,7 @@ def country_year_context(code, year, rate, interval, comparison):
 
     source_label = "官方統計" if code in SOURCES else "WHO IGME 模型估計"
     interval_text = (
-        f"（95% 不確定區間 {interval[0]:.2f}–{interval[1]:.2f}）"
-        if interval else ""
+        f"（95% 不確定區間 {interval[0]:.2f}–{interval[1]:.2f}）" if interval else ""
     )
     relation = "高於" if comparison == "above" else "不高於"
     return (
@@ -358,12 +427,14 @@ def api_recommendations(params):
     if not code and not raw_year:
         evidence_dimensions, recommendations = recommendations_with_evidence(None, None)
         for recommendation in recommendations:
-            recommendation.update({
-                "generated_sentence": None,
-                "sentence_keywords": recommendation.get("keywords", [])[:3],
-                "sentence_evidence": recommendation.get("evidence", []),
-                "sentence_sources": [],
-            })
+            recommendation.update(
+                {
+                    "generated_sentence": None,
+                    "sentence_keywords": recommendation.get("keywords", [])[:3],
+                    "sentence_evidence": recommendation.get("evidence", []),
+                    "sentence_sources": [],
+                }
+            )
         return {
             "country": None,
             "year": None,
@@ -404,17 +475,30 @@ def api_recommendations(params):
     source_note = (
         "此數值來自該地區官方統計，並非 WHO 模型估計；與其他地區資料不完全可比。"
         if value is not None and code in SOURCES
-        else "此數值為 WHO IGME 模型估計。"
-        if value is not None
-        else "此地區在所選年份沒有可用的死亡率觀測值；仍可參考下方通用建議。"
+        else (
+            "此數值為 WHO IGME 模型估計。"
+            if value is not None
+            else "此地區在所選年份沒有可用的死亡率觀測值；仍可參考下方通用建議。"
+        )
     )
     evidence_dimensions, recommendations = recommendations_with_evidence(code, year)
     research_path = BASE / "researched_recommendations.json"
-    researched = json.loads(research_path.read_text(encoding="utf-8")) if research_path.exists() else []
+    researched = (
+        json.loads(research_path.read_text(encoding="utf-8"))
+        if research_path.exists()
+        else []
+    )
     for recommendation in recommendations:
-        recommendation["researched_recommendation"] = next((entry for entry in researched
-            if entry["country_code"] == code and entry["year"] == year
-            and entry["recommendation_id"] == recommendation["id"]), None)
+        recommendation["researched_recommendation"] = next(
+            (
+                entry
+                for entry in researched
+                if entry["country_code"] == code
+                and entry["year"] == year
+                and entry["recommendation_id"] == recommendation["id"]
+            ),
+            None,
+        )
         recommendation.update(
             compose_recommendation_sentence(
                 recommendation,
@@ -495,8 +579,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(api_recommendations(params))
             if url.path == "/api/export.csv":
                 return self._send(
-                    200, export_csv(params), "text/csv; charset=utf-8",
-                    {"Content-Disposition": 'attachment; filename="unicef-neonatal-mortality.csv"'})
+                    200,
+                    export_csv(params),
+                    "text/csv; charset=utf-8",
+                    {
+                        "Content-Disposition": 'attachment; filename="unicef-neonatal-mortality.csv"'
+                    },
+                )
         except (ValueError, KeyError) as e:
             return self._json({"error": str(e)}, 400)
         self._static(url.path)
