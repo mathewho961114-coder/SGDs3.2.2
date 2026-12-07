@@ -92,6 +92,11 @@ def load_data():
 
 VALUES, CI = load_data()
 YEARS = sorted({y for by_year in VALUES.values() for y in by_year})
+snapshot_path = BASE / "who_snapshot.json"
+if snapshot_path.exists():
+    snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    STATUS = (f"WHO 新生兒死亡率資料下載日期：{snapshot['retrieved_at'][:10]}；"
+              "台灣及澳門為地方官方統計，與 WHO 模型估計不完全可比。")
 
 
 def has_data(code):

@@ -1,5 +1,13 @@
 # 新生兒死亡率管理系統（SDG 3.2.2）
 
+## 更新 WHO 新生兒死亡率
+
+執行 `python who_refresh.py`，程式會向 WHO GHO 下載現有國家的新生兒死亡率及不確定區間，檢查資料後更新 `data.json`，並在 `who_snapshot.json` 記錄取得日期。台灣與澳門原有的地方官方統計會保留。網路失敗或資料不完整時，不會替換原有死亡率資料。更新完成後，請重新啟動 `server.py`。
+
+上傳到 GitHub 後，`.github/workflows/update-who.yml` 可每週自動更新快取；請在儲存庫開啟 GitHub Actions 並允許工作流程寫入儲存庫，且確保分支規則允許推送。可以在 Actions 的 Update WHO neonatal mortality data 頁面手動執行及檢查結果。Render 需由 GitHub 更新後重新部署，才能讀到更新後的快取。
+
+此程式只更新死亡率，其他 JSON 包含編寫的建議、題庫以及 WHO／UNICEF、台灣、香港和澳門等不同來源的條件資料，仍需另行核實與更新。WHO 指出舊版 GHO API 正在轉換，未來介面改版時可能需要調整此程式。
+
 Python 標準函式庫後端，搭配原生 HTML、CSS、JavaScript 前端。系統呈現新生兒死亡率趨勢、單年排名、資料表與可跨國家／年份重用的改善方向。
 
 ## 本機執行
