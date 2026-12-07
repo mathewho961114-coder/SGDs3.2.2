@@ -1,0 +1,13 @@
+[
+  {
+    "country_code": "KOR",
+    "year": 2023,
+    "recommendation_id": "preterm-small-newborns",
+    "finding": "南韓統計廳公布的 2023 年出生統計顯示，低出生體重兒（未滿 2.5 公斤）占出生兒的 7.7%；前一年為 7.8%。這是出生結果的比例，不能單獨說明死亡原因或醫療服務是否不足。",
+    "proposal": "作業建議：針對低出生體重兒，持續追蹤不同孕週與地區的出生、照護及存活資料，檢視是否能及時接受保暖、餵養支持及必要時的轉診；依 WHO 指引評估提供袋鼠式照護的適用條件與資源。此為根據資料與指引提出的建議，不代表已證實南韓存在上述服務缺口。",
+    "sources": [
+      {"title": "南韓統計廳：2023 年出生統計（2024 年發布）", "url": "https://kostat.go.kr/boardDownload.es?bid=204&list_no=432388&seq=1"},
+      {"title": "WHO：早產或低出生體重兒照護建議（2022）", "url": "https://www.who.int/publications/i/item/9789240058262"}
+    ]
+  }
+]

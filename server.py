@@ -409,7 +409,12 @@ def api_recommendations(params):
         else "此地區在所選年份沒有可用的死亡率觀測值；仍可參考下方通用建議。"
     )
     evidence_dimensions, recommendations = recommendations_with_evidence(code, year)
+    research_path = BASE / "researched_recommendations.json"
+    researched = json.loads(research_path.read_text(encoding="utf-8")) if research_path.exists() else []
     for recommendation in recommendations:
+        recommendation["researched_recommendation"] = next((entry for entry in researched
+            if entry["country_code"] == code and entry["year"] == year
+            and entry["recommendation_id"] == recommendation["id"]), None)
         recommendation.update(
             compose_recommendation_sentence(
                 recommendation,
