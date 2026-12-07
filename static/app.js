@@ -71,7 +71,7 @@ async function render() {
     } else if (state.tab === 'rank') {
       const d = await getJSON('/api/rank?year=' + state.rankYear);
       html = rankHTML(d);
-      after = () => { $('ry').onchange = e => { state.rankYear = +e.target.value; render(); }; };
+      after = () => { $('ry').onchange = e => { syncYear(+e.target.value); render(); }; };
     } else {
       const d = await getJSON('/api/series?' + query());
       html = tableHTML(d);
@@ -493,16 +493,38 @@ function markRecommendationContextLoading() {
 function bindRecommendationSelectionEvents() {
   $('rec-country').onchange = event => {
     state.recCode = event.target.value;
-    state.recYear = '';
+    const country = regions().find(item => item.code === state.recCode);
+    state.sel.clear();
+    if (country) state.sel.add(country.name);
+    drawList();
     updateRecommendationYearOptions();
     markRecommendationContextLoading();
     render();
   };
   $('rec-year').onchange = event => {
-    state.recYear = event.target.value;
+    if (event.target.value) syncYear(+event.target.value);
+    else state.recYear = '';
     markRecommendationContextLoading();
     render();
   };
+}
+
+// A single-year choice is shared; the chart retains its starting year.
+function syncYear(year) {
+  state.rankYear = year;
+  state.recYear = String(year);
+  state.to = year;
+  if (state.from > year) state.from = year;
+  $('from').value = state.from;
+  $('to').value = state.to;
+  updateRecommendationYearOptions();
+}
+
+function syncCountryFromChart() {
+  const selected = visible();
+  state.recCode = selected.length === 1 ? selected[0].code : '';
+  $('rec-country').value = state.recCode;
+  updateRecommendationYearOptions();
 }
 
 function bindRecommendationEvents(data) {
@@ -527,12 +549,12 @@ function bindRecommendationEvents(data) {
 // ── 事件 ─────────────────────────────────────────
 function bindEvents() {
   const dp = $('ddp'), db = $('dd'), tog = o => { dp.hidden = !o; db.setAttribute('aria-expanded', o); };
-  $('clist').onchange = e => { e.target.checked ? state.sel.add(e.target.value) : state.sel.delete(e.target.value); drawList(); render(); };
+  $('clist').onchange = e => { e.target.checked ? state.sel.add(e.target.value) : state.sel.delete(e.target.value); syncCountryFromChart(); drawList(); render(); };
   $('q').oninput = drawList;
-  $('all').onclick = () => { regions().forEach(r => state.sel.add(r.name)); drawList(); render(); };
-  $('none').onclick = () => { state.sel.clear(); drawList(); render(); };
-  $('from').onchange = () => { state.from = +$('from').value; if (state.from > state.to) { state.to = state.from; $('to').value = state.to; } render(); };
-  $('to').onchange = () => { state.to = +$('to').value; if (state.to < state.from) { state.from = state.to; $('from').value = state.from; } render(); };
+  $('all').onclick = () => { regions().forEach(r => state.sel.add(r.name)); syncCountryFromChart(); drawList(); render(); };
+  $('none').onclick = () => { state.sel.clear(); syncCountryFromChart(); drawList(); render(); };
+  $('from').onchange = () => { state.from = +$('from').value; if (state.from > state.to) syncYear(state.from); render(); };
+  $('to').onchange = () => { syncYear(+$('to').value); render(); };
   $('csv').onclick = () => {                      // CSV 由 Python 產生
     const a = document.createElement('a');
     a.href = '/api/export.csv?' + query(); a.download = 'unicef-neonatal-mortality.csv'; a.click();
@@ -563,7 +585,7 @@ async function init() {
   state.from = ys[0]; state.to = ys[ys.length - 1]; state.rankYear = state.meta.rank_year;
   state.recCode = '';
   state.recYear = '';
-  for (const id of ['from', 'to']) $(id).innerHTML = ys.map(y => `<option>${y}</option>`).join('');
+  for (const id of ['from', 'to']) $(id).innerHTML = ys.slice().reverse().map(y => `<option>${y}</option>`).join('');
   $('from').value = state.from; $('to').value = state.to;
   $('status').textContent = state.meta.status;
   drawRecommendationControls();
