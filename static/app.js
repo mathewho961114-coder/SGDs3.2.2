@@ -39,7 +39,7 @@ const color = name => `hsl(${(regions().findIndex(r => r.name === name) * 137.5 
 function drawList() {
   const q = $('q').value.trim();
   const n = state.sel.size;
-  $('ddt').textContent = n ? (n <= 2 ? [...state.sel].join('、') : `已選 ${n} 個地區（共 ${regions().length}）`) : '請選擇地區';
+  $('ddt').textContent = n ? (n <= 2 ? [...state.sel].join('、') : `已選 ${n} 個國家／地區（共 ${regions().length}）`) : '請選擇國家／地區';
   $('clist').innerHTML = regions()
     .filter(r => !q || r.name.includes(q) || r.code.toLowerCase().includes(q.toLowerCase()))
     .map(r => {
@@ -58,7 +58,7 @@ async function render() {
   document.querySelector('.wrap').classList.toggle('recommendations-mode', state.tab === 'recommendations' || state.tab === 'official');
   const view = $('view');
   if ((state.tab === 'chart' || state.tab === 'table') && !state.sel.size) {
-    view.innerHTML = '<div class="empty">請先從左側「國家／地區」下拉選單勾選要查詢的地區。</div>';
+    view.innerHTML = '<div class="empty">請先從左側「國家／地區」下拉選單勾選要查詢的國家／地區。</div>';
     return;
   }
   try {
