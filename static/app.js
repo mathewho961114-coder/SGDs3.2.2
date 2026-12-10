@@ -482,8 +482,8 @@ function recommendationsHTML(data) {
       <label class="t" for="rec-search">搜尋關鍵詞</label>
       <input id="rec-search" type="search" value="${escapeHTML(state.recQuery)}" placeholder="例如：早產、感染、產後訪視" aria-label="搜尋改善方向與關鍵詞">
       <p class="rec-count" id="rec-count" aria-live="polite">${countText}</p>
-      ${sentenceAndSdgHTML(data)}
       <div class="rec-list" id="rec-list">${recommendationCards(data.recommendations, state.recQuery)}</div>
+      ${sentenceAndSdgHTML(data)}
       <p class="note">本頁提供政策與服務改善方向，不是臨床診斷或個別醫療建議。實際優先次序應依當地死因與照護覆蓋資料決定。</p>
     </section>`;
 }
