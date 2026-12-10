@@ -232,7 +232,26 @@ function researchedRecommendationHTML(item) {
     <h4>國家／年份研究建議</h4>
     <p><strong>資料：</strong>${escapeHTML(research.finding)}</p>
     <p><strong>建議：</strong>${escapeHTML(research.proposal)}</p>
+    <p class="note">本站依上述資料與所列指引提出查核建議；若指引晚於資料年份，屬回顧應用，並非聲稱該年已實施。</p>
     <p class="note">${sources}</p>
+  </section>`;
+}
+
+function countrySolutionHTML(item) {
+  const solution = item.country_solution;
+  if (!solution) return '';
+  const specific = solution.specific;
+  const caseHTML = specific ? `<section><h5>同資料年查核方案</h5>
+    <p>${escapeHTML(specific.finding)}</p><ul>${specific.actions.map(action => `<li>${escapeHTML(action)}</li>`).join('')}</ul>
+    <p class="note">此方案依下列來源的同資料年指標與主題行動組合；不是逐筆獨立研究或已證實的當地缺口。調查年不等於單年觀測。</p>
+    <ul>${specific.evidence.map(row => `<li>${escapeHTML(row.indicator_name)}：${escapeHTML(row.value)}${escapeHTML(row.unit)} · ${escapeHTML(row.data_kind === 'survey' ? '調查期間資料' : row.data_kind === 'official_estimate' ? '官方估計' : '官方資料')} · ${escapeHTML(row.reference_period || row.year)}${row.period_note ? ` · ${escapeHTML(row.period_note)}` : ''}${row.method_note ? ` · ${escapeHTML(row.method_note)}` : ''} · <a href="${escapeHTML(row.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(row.source_title)}</a></li>`).join('')}</ul></section>` : '<p>此國家、年份及面向尚無同資料年專屬查核方案，待查。</p>';
+  const evidence = solution.evidence.map(row => `<li><strong>${escapeHTML(row.indicator_name)}</strong>：${escapeHTML(row.value)}${escapeHTML(row.unit)} · ${escapeHTML(row.kind_label)} · ${escapeHTML(row.status_label)}${row.reference_period ? ` · 參考期間 ${escapeHTML(row.reference_period)}` : ''} · <a href="${escapeHTML(row.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(row.source_title)}</a>${row.definition ? `<br><small>${escapeHTML(row.definition)}</small>` : ''}</li>`).join('');
+  return `<section class="rec-country-wording" aria-label="所選國家年份解決方案">
+    <h4>${escapeHTML(state.meta.regions.find(r => r.code === solution.country_code)?.name || solution.country_code)} · ${escapeHTML(solution.year)} 解決方案</h4>
+    ${caseHTML}
+    <p class="note">${escapeHTML(solution.notice)}</p>
+    <ul>${solution.actions.map(action => `<li>${escapeHTML(action)}</li>`).join('')}</ul>
+    <p>${escapeHTML(solution.evidence_notice)}</p>${evidence ? `<ul>${evidence}</ul>` : ''}
   </section>`;
 }
 
@@ -246,6 +265,7 @@ function recommendationCards(items, query) {
     <p>${escapeHTML(item.summary)}</p>
     <div class="rec-keywords" aria-label="改善關鍵詞">${item.keywords.map(word => `<span class="keyword">${escapeHTML(word)}</span>`).join('')}</div>
     ${researchedRecommendationHTML(item)}
+    ${countrySolutionHTML(item)}
     <section class="rec-country-wording" aria-label="國家與年份建議說詞">
       <h4>國家／年份建議說詞</h4>
       <p>${item.generated_sentence ? escapeHTML(item.generated_sentence) : '選擇國家與年份後，顯示這個改善方向的建議說詞。'}</p>

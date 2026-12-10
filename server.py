@@ -418,6 +418,19 @@ def country_year_context(code, year, rate, interval, comparison):
     )
 
 
+def build_country_solution(code, year, recommendation_id, bank, specific_cases):
+    config = json.loads((BASE / "country_solutions.json").read_text(encoding="utf-8"))
+    topic = config["topics"][recommendation_id]
+    evidence = [row for row in bank.get("context_indicators", [])
+                if row["metric_id"] in topic["metrics"] and row.get("country_code") == code]
+    return {
+        "country_code": code, "year": year, "actions": topic["actions"],
+        "notice": config["notice"], "evidence": evidence,
+        "specific": specific_cases.get((code, year, recommendation_id)),
+        "evidence_notice": "以下為相關指標，請依實際年份、定義及來源判讀。" if evidence else "目前缺少此面向可配對的官方指標，當地情況待查。",
+    }
+
+
 def api_recommendations(params):
     """Return a selected country-year metric beside reusable evidence-based actions."""
     code = params.get("code", [""])[0].strip().upper()
@@ -486,13 +499,18 @@ def api_recommendations(params):
         )
     )
     evidence_dimensions, recommendations = recommendations_with_evidence(code, year)
+    question_bank = build_question_bank(NAME[code], code, year, value, interval)
     research_path = BASE / "researched_recommendations.json"
     researched = (
         json.loads(research_path.read_text(encoding="utf-8"))
         if research_path.exists()
         else []
     )
+    cases_path = BASE / "country_year_solutions.json"
+    cases = json.loads(cases_path.read_text(encoding="utf-8"))["records"] if cases_path.exists() else []
+    specific_cases = {(entry["country_code"], entry["year"], entry["recommendation_id"]): entry for entry in cases}
     for recommendation in recommendations:
+        recommendation["country_solution"] = build_country_solution(code, year, recommendation["id"], question_bank, specific_cases)
         recommendation["researched_recommendation"] = next(
             (
                 entry
@@ -527,7 +545,7 @@ def api_recommendations(params):
         "comparison": comparison,
         "country_year_context": context_sentence,
         "sdg_definition": SDG_DEFINITION,
-        "question_bank": build_question_bank(NAME[code], code, year, value, interval),
+        "question_bank": question_bank,
         "notice": notice,
         "country_indicator_snapshot": get_country_indicator_snapshot(),
         "evidence_dimensions": evidence_dimensions,
