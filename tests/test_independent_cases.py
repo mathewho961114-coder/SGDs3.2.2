@@ -33,3 +33,15 @@ class IndependentCaseTests(unittest.TestCase):
                 self.assertEqual(6, len(result['recommendations']))
                 self.assertTrue(all(row['researched_recommendation'] for row in result['recommendations']))
 
+    def test_regional_case_never_claims_to_cover_entire_country(self):
+        case = self.get_case('AUS', 2023, 'warmth-and-feeding')
+        self.assertIn('新南威爾士州', case['finding'])
+        self.assertIn('全國', case['finding'])
+        case = self.get_case('GBR', 2023, 'quality-and-data')
+        self.assertIn('英格蘭及威爾斯', case['finding'])
+
+    def test_australia_discharge_case_is_not_mislabelled_as_followup_coverage(self):
+        case = self.get_case('AUS', 2023, 'early-postnatal-follow-up')
+        self.assertIn('2.5', case['finding'])
+        self.assertIn('不是', case['finding'])
+

@@ -457,5 +457,154 @@
         "url": "https://www.mohw.gov.tw/cp-4343-83902-1.html"
       }
     ]
+  },
+  {
+    "country_code": "AUS",
+    "year": 2020,
+    "recommendation_id": "warmth-and-feeding",
+    "finding": "新南威爾士州衛生部 2024 年報歷史表記錄：2020 年在該州出生的活產兒，出院時全母乳餵養比例為 69.1%。這是州級出院時分類，不代表澳洲全國或出生後一小時餵養率。",
+    "proposal": "以新南威爾士州 2020 年出院餵養資料為背景，按地方衛生區查核出院前餵養諮詢、家庭意願及後續支持；不能單憑比例推斷差異原因或全國服務缺口。",
+    "sources": [
+      {
+        "title": "新南威爾士州衛生部：2020–2024 出院時嬰兒餵養",
+        "url": "https://www.health.nsw.gov.au/Reports/mothersbabies/2024/Pages/infant-feeding.aspx"
+      },
+      {
+        "title": "WHO：必要新生兒照護",
+        "url": "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/newborn-health/essential-newborn-care"
+      }
+    ]
+  },
+  {
+    "country_code": "AUS",
+    "year": 2021,
+    "recommendation_id": "warmth-and-feeding",
+    "finding": "新南威爾士州衛生部 2024 年報歷史表記錄：2021 年在該州出生的活產兒，出院時全母乳餵養比例為 67.6%。這是州級出院時分類，不代表澳洲全國或出生後一小時餵養率。",
+    "proposal": "以新南威爾士州 2021 年出院餵養資料為背景，按地方衛生區查核出院前餵養諮詢、家庭意願及後續支持；不能單憑比例推斷差異原因或全國服務缺口。",
+    "sources": [
+      {
+        "title": "新南威爾士州衛生部：2020–2024 出院時嬰兒餵養",
+        "url": "https://www.health.nsw.gov.au/Reports/mothersbabies/2024/Pages/infant-feeding.aspx"
+      },
+      {
+        "title": "WHO：必要新生兒照護",
+        "url": "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/newborn-health/essential-newborn-care"
+      }
+    ]
+  },
+  {
+    "country_code": "AUS",
+    "year": 2022,
+    "recommendation_id": "warmth-and-feeding",
+    "finding": "新南威爾士州衛生部 2024 年報歷史表記錄：2022 年在該州出生的活產兒，出院時全母乳餵養比例為 66.0%。這是州級出院時分類，不代表澳洲全國或出生後一小時餵養率。",
+    "proposal": "以新南威爾士州 2022 年出院餵養資料為背景，按地方衛生區查核出院前餵養諮詢、家庭意願及後續支持；不能單憑比例推斷差異原因或全國服務缺口。",
+    "sources": [
+      {
+        "title": "新南威爾士州衛生部：2020–2024 出院時嬰兒餵養",
+        "url": "https://www.health.nsw.gov.au/Reports/mothersbabies/2024/Pages/infant-feeding.aspx"
+      },
+      {
+        "title": "WHO：必要新生兒照護",
+        "url": "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/newborn-health/essential-newborn-care"
+      }
+    ]
+  },
+  {
+    "country_code": "AUS",
+    "year": 2023,
+    "recommendation_id": "warmth-and-feeding",
+    "finding": "新南威爾士州衛生部 2024 年報歷史表記錄：2023 年在該州出生的活產兒，出院時全母乳餵養比例為 65.0%。這是州級出院時分類，不代表澳洲全國或出生後一小時餵養率。",
+    "proposal": "以新南威爾士州 2023 年出院餵養資料為背景，按地方衛生區查核出院前餵養諮詢、家庭意願及後續支持；不能單憑比例推斷差異原因或全國服務缺口。",
+    "sources": [
+      {
+        "title": "新南威爾士州衛生部：2020–2024 出院時嬰兒餵養",
+        "url": "https://www.health.nsw.gov.au/Reports/mothersbabies/2024/Pages/infant-feeding.aspx"
+      },
+      {
+        "title": "WHO：必要新生兒照護",
+        "url": "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/newborn-health/essential-newborn-care"
+      }
+    ]
+  },
+  {
+    "country_code": "AUS",
+    "year": 2024,
+    "recommendation_id": "warmth-and-feeding",
+    "finding": "新南威爾士州衛生部 2024 年報歷史表記錄：2024 年在該州出生的活產兒，出院時全母乳餵養比例為 64.0%。這是州級出院時分類，不代表澳洲全國或出生後一小時餵養率。",
+    "proposal": "以新南威爾士州 2024 年出院餵養資料為背景，按地方衛生區查核出院前餵養諮詢、家庭意願及後續支持；不能單憑比例推斷差異原因或全國服務缺口。",
+    "sources": [
+      {
+        "title": "新南威爾士州衛生部：2020–2024 出院時嬰兒餵養",
+        "url": "https://www.health.nsw.gov.au/Reports/mothersbabies/2024/Pages/infant-feeding.aspx"
+      },
+      {
+        "title": "WHO：必要新生兒照護",
+        "url": "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/newborn-health/essential-newborn-care"
+      }
+    ]
+  },
+  {
+    "country_code": "AUS",
+    "year": 2023,
+    "recommendation_id": "early-postnatal-follow-up",
+    "finding": "AIHW 報告 2023 年在醫院分娩並出院返家的產婦平均產後住院 2.5 天；數據排除西澳，首都領地該年亦缺資料。住院天數不是新生兒出院後訪視完成率。",
+    "proposal": "針對不同住院時間及地區，查核出院計畫、家庭聯繫、產後接觸與社區轉介是否銜接；依實際追蹤資料評估可近性，不從平均住院天數推斷缺口。",
+    "sources": [
+      {
+        "title": "AIHW：產婦產後住院時間",
+        "url": "https://www.aihw.gov.au/reports/mothers-babies/australias-mothers-babies/contents/labour-and-birth/maternal-length-of-stay-in-hospital"
+      },
+      {
+        "title": "AIHW：資料來源與限制",
+        "url": "https://www.aihw.gov.au/reports/mothers-babies/australias-mothers-babies/contents/technical-notes/data-sources"
+      },
+      {
+        "title": "WHO：產後照護指引",
+        "url": "https://www.who.int/publications/i/item/9789240045989"
+      }
+    ]
+  },
+  {
+    "country_code": "AUS",
+    "year": 2023,
+    "recommendation_id": "infection-and-danger-signs",
+    "finding": "新南威爾士州衛生部 2023 年 9 月發布侵襲性 A 群鏈球菌警示，涵蓋兒童及孕產期人員；這是當年的州級臨床警示，不是澳洲全國新生兒感染率或死因統計。",
+    "proposal": "回顧當地照護流程時，可核查產房、急診及轉診間的危險徵象辨識與交接，並由專業人員依現行指引決定處置；歷史警示不代表已證實服務缺口。",
+    "sources": [
+      {
+        "title": "NSW Health：2023 年臨床警示 008/23",
+        "url": "https://www.health.nsw.gov.au/sabs/Documents/2023-sa-008.pdf"
+      },
+      {
+        "title": "WHO：必要新生兒照護",
+        "url": "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/newborn-health/essential-newborn-care"
+      }
+    ]
+  },
+  {
+    "country_code": "GBR",
+    "year": 2023,
+    "recommendation_id": "quality-and-data",
+    "finding": "英國國家統計局報告英格蘭及威爾斯 2023 年整體新生兒死亡率為每千活產 3.0；此數字僅涵蓋英格蘭及威爾斯，不代表整個英國，也不等同 WHO 模型估計。",
+    "proposal": "依 ONS 的孕週、出生體重與地區分層資料查核登記、口徑與死亡檢討，並對小地區較大波動保持謹慎；不能從整體死亡率推斷可避免死因。",
+    "sources": [
+      {
+        "title": "英國國家統計局：英格蘭及威爾斯 2023 年嬰兒死亡",
+        "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/childhoodinfantandperinatalmortalityinenglandandwales/2023"
+      }
+    ]
+  },
+  {
+    "country_code": "CAN",
+    "year": 2023,
+    "recommendation_id": "quality-and-data",
+    "finding": "加拿大統計局報告 2023 年新生兒死亡占嬰兒死亡的 73.5%；分母是未滿一歲嬰兒死亡人數，並非每千活產的新生兒死亡率。",
+    "proposal": "分開追蹤新生兒與出生 28 天後的嬰兒死亡，查核孕週、出生體重及地區分層和登記完整性；不可由占比單獨推論死因或服務缺口。",
+    "sources": [
+      {
+        "title": "加拿大統計局：加拿大人的健康",
+        "url": "https://www150.statcan.gc.ca/n1/pub/82-570-x/2024001/section2-eng.htm"
+      }
+    ]
   }
 ]

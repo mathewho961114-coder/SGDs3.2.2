@@ -8,6 +8,6 @@ class ResearchedRecommendationTests(unittest.TestCase):
         rows = {item['id']: item['researched_recommendation'] for item in result['recommendations']}
         self.assertIn('7.7%', rows['preterm-small-newborns']['finding'])
         self.assertIsNone(rows['birth-readiness'])
-        for code, year in [('KOR', '2022'), ('AUS', '2023')]:
+        for code, year in [('KOR', '2022'), ('AUS', '2019')]:
             result = server.api_recommendations({'code': [code], 'year': [year]})
             self.assertTrue(all(item['researched_recommendation'] is None for item in result['recommendations']))
