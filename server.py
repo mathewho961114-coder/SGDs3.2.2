@@ -107,6 +107,7 @@ def load_data():
 VALUES, CI = load_data()
 YEARS = sorted({y for by_year in VALUES.values() for y in by_year})
 snapshot_path = BASE / "who_snapshot.json"
+snapshot = {}
 if snapshot_path.exists():
     snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
     STATUS = (
@@ -179,6 +180,7 @@ def api_meta():
         "years": YEARS,
         "rank_year": default_rank_year(),
         "status": STATUS,
+        "mortality_snapshot": snapshot,
         "country_indicator_snapshot": get_country_indicator_snapshot(),
     }
 
@@ -204,7 +206,9 @@ def api_series(params):
 def api_rank(params):
     year = int(params.get("year", [default_rank_year()])[0])
     rows = [
-        {"name": n, "code": c, "value": VALUES[c][year]}
+        {"name": n, "code": c, "value": VALUES[c][year],
+         "ci": list(CI.get(c, {}).get(year)) if CI.get(c, {}).get(year) else None,
+         "source": SOURCES.get(c, "WHO IGME 模型估計")}
         for n, c in REGIONS
         if VALUES.get(c, {}).get(year) is not None
     ]
@@ -538,14 +542,16 @@ def export_csv(params):
     w = csv.writer(out, lineterminator="\r\n")
     head = ["年份"]
     for c in codes:
-        head += [NAME[c], NAME[c] + " 下限", NAME[c] + " 上限"]
+        head += [NAME[c], NAME[c] + " 下限", NAME[c] + " 上限", NAME[c] + " 資料來源", NAME[c] + " WHO 取得日期"]
     w.writerow(head)
     for y in years:
         row = [y]
         for c in codes:
             v = VALUES.get(c, {}).get(y)
             lo, hi = CI.get(c, {}).get(y, ("", ""))
-            row += ["" if v is None else v, lo, hi]
+            row += ["" if v is None else v, lo, hi,
+                    SOURCES.get(c, "WHO IGME 模型估計") if v is not None else "",
+                    snapshot.get("retrieved_at", "")[:10] if v is not None and c not in SOURCES else ""]
         w.writerow(row)
     return ("\ufeff" + out.getvalue()).encode("utf-8")  # BOM：Excel 開啟中文不亂碼
 

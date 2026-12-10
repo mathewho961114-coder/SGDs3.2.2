@@ -39,7 +39,7 @@ const color = name => `hsl(${(regions().findIndex(r => r.name === name) * 137.5 
 function drawList() {
   const q = $('q').value.trim();
   const n = state.sel.size;
-  $('ddt').textContent = n ? (n <= 2 ? [...state.sel].join('、') : `已選 ${n} 個國家／地區（共 ${regions().length}）`) : '請選擇國家／地區';
+  $('ddt').textContent = n ? (n <= 2 ? [...state.sel].join('、') : `已選 ${n} 個地區（共 ${regions().length}）`) : '請選擇地區';
   $('clist').innerHTML = regions()
     .filter(r => !q || r.name.includes(q) || r.code.toLowerCase().includes(q.toLowerCase()))
     .map(r => {
@@ -58,7 +58,7 @@ async function render() {
   document.querySelector('.wrap').classList.toggle('recommendations-mode', state.tab === 'recommendations' || state.tab === 'official');
   const view = $('view');
   if ((state.tab === 'chart' || state.tab === 'table') && !state.sel.size) {
-    view.innerHTML = '<div class="empty">請先從左側「國家／地區」下拉選單勾選要查詢的國家／地區。</div>';
+    view.innerHTML = '<div class="empty">請先從左側「國家／地區」下拉選單勾選要查詢的地區。</div>';
     return;
   }
   try {
@@ -182,22 +182,22 @@ function bindTip(d) {
 function rankHTML(d) {
   const years = state.meta.years.slice().reverse();
   const rows = d.rows.map((r, i) =>
-    `<div class="bar"><span>${i + 1}. ${r.name}</span><span><i class="${state.sel.has(r.name) ? 's' : ''}" style="width:${r.value / d.max * 100}%"></i></span><b>${fmt(r.value)}</b></div>`).join('');
+    `<div class="bar"><span>${i + 1}. ${r.name}</span><span><i class="${state.sel.has(r.name) ? 's' : ''}" style="width:${r.value / d.max * 100}%"></i></span><b>${fmt(r.value)}</b></div><p class="note">${escapeHTML(r.name)}：${escapeHTML(r.source)}；${r.ci ? `95% 不確定區間 ${fmt(r.ci[0])}–${fmt(r.ci[1])}` : '未提供不確定區間'}</p>`).join('');
   return `<label class="t" for="ry" style="margin-top:0">查詢年份</label>` +
     `<select id="ry" style="max-width:160px">${years.map(y => `<option ${y === state.rankYear ? 'selected' : ''}>${y}</option>`).join('')}</select>` +
     `<div style="margin-top:12px">${rows || '<div class="empty">此年份沒有資料</div>'}</div>` +
-    `<p class="note">由低到高排列；深色為左側已勾選的地區。${d.missing.length ? '此年份無資料：' + d.missing.join('、') + '。' : ''}</p>`;
+    `<p class="note">僅比較本站收錄地區，按 ${d.year} 年點估計由低到高排序；深色為左側已勾選的地區。排名不代表差異有統計顯著性；區間重疊時尤其不能僅憑名次判斷。地方官方統計與 WHO 模型估計不完全可比。${d.missing.length ? '此年份無資料：' + d.missing.join('、') + '。' : ''}</p>`;
 }
 
 function tableHTML(d) {
   const ents = visible(), ys = state.asc ? d.years : d.years.slice().reverse();
   const cell = (r, y) => {
     const s = d.series[r.code], ci = s?.ci[y];
-    return `<td title="${ci ? '95% 區間：' + ci[0].toFixed(2) + '–' + ci[1].toFixed(2) : ''}">${fmt(s?.values[y])}</td>`;
+    return `<td>${fmt(s?.values[y])}${s?.values[y] != null ? `<br><small>${ci ? `95% 區間 ${fmt(ci[0])}–${fmt(ci[1])}` : '無區間'}</small>` : ''}</td>`;
   };
   return `<div class="tbl"><table><thead><tr><th><button id="ys" style="all:unset;cursor:pointer" aria-label="切換年份排序">年份 ${state.asc ? '▲' : '▼'}</button></th>${ents.map(r => `<th>${r.name}</th>`).join('')}</tr></thead>` +
     `<tbody>${ys.map(y => `<tr><td>${y}</td>${ents.map(r => cell(r, y)).join('')}</tr>`).join('')}</tbody></table></div>` +
-    `<p class="note">單位：每 1,000 名活產；滑鼠停在數字上可看 95% 不確定區間；「—」表示資料集無此觀測值。</p>`;
+    `<p class="note">單位：每 1,000 名活產；區間為 95% 不確定區間；「—」表示資料集無此觀測值。台灣、澳門為地方官方統計，與 WHO 模型估計不完全可比。</p>`;
 }
 
 function escapeHTML(value) {
@@ -415,6 +415,7 @@ function officialConditionsHTML(bank) {
     : '';
   return `<section class="official-conditions" aria-label="官方資料">
     <h4>官方資料</h4><p>${escapeHTML(coverageText)}</p>
+    <p class="note">WHO 死亡率快照取得日期：${escapeHTML((state.meta.mortality_snapshot?.retrieved_at || '').slice(0, 10) || '未記錄')}；這不是各資料的統計年份，也不代表台灣、澳門地方統計的更新時間。地方資料發布及取得日期：尚未記錄。<a href="https://data.who.int/indicators/i/A4C49D3" target="_blank" rel="noopener noreferrer">WHO 指標與方法</a></p>
     <p class="note">每國每年可取得的指標不同；調查年可能涵蓋前幾年的出生個案，官方估計年也不等於當年實地調查。出生體重與早產比例為出生結果資料，未拿來作100%服務覆蓋比較。</p>
     ${!indicators.length ? '<p>選擇國家與年份後，顯示已收錄的指標與實際資料年。</p>' : `<p class="note">所選國家／地區共收錄 ${bank.country_data_count} 筆；下列每項配對所選年，無同年資料時列出最近資料年。</p>
       <div class="official-indicator-grid">${indicators.map(item => `<article class="official-indicator">

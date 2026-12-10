@@ -1,5 +1,27 @@
 [
   {
+    "country_code": "AUS",
+    "year": 2023,
+    "recommendation_id": "preterm-small-newborns",
+    "finding": "澳洲衛生與福利研究所資料顯示，2023 年低出生體重（少於 2,500 公克）嬰兒比例為 6.6%。這是出生結果，不能單獨推斷死亡原因或照護缺口。",
+    "proposal": "可依官方資料進一步檢視孕週及地區差異，並參照 WHO 指引評估保暖、餵養支持及袋鼠式照護的服務與追蹤需求；這些建議不代表已證實澳洲有特定服務缺口。",
+    "sources": [
+      {"title": "澳洲衛生與福利研究所：澳洲母親與嬰兒", "url": "https://www.aihw.gov.au/reports/mothers-babies/australias-mothers-babies/contents/summary"},
+      {"title": "WHO：早產或低出生體重兒照護建議", "url": "https://www.who.int/publications/i/item/9789240058262"}
+    ]
+  },
+  {
+    "country_code": "TWN",
+    "year": 2023,
+    "recommendation_id": "preterm-small-newborns",
+    "finding": "台灣國民健康署引用出生通報統計，2023 年低出生體重兒（少於 2,500 公克）占出生數 10.94%。這是出生結果，不能單獨推斷死亡原因或照護缺口。",
+    "proposal": "可追蹤不同孕週與地區的出生、出院後照護及存活資料，並參照國健署居家追蹤計畫及 WHO 指引評估家庭支持與轉介需求；不代表已證實特定服務缺口。",
+    "sources": [
+      {"title": "國民健康署：低出生體重兒居家照護計畫", "url": "https://www.hpa.gov.tw/EngPages/Detail.aspx?nodeid=4593&pid=15058"},
+      {"title": "WHO：早產或低出生體重兒照護建議", "url": "https://www.who.int/publications/i/item/9789240058262"}
+    ]
+  },
+  {
     "country_code": "KOR",
     "year": 2023,
     "recommendation_id": "preterm-small-newborns",
