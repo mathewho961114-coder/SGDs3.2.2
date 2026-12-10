@@ -1,1 +1,26 @@
-
+name: Update WHO neonatal mortality data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 1'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python who_refresh.py
+      - run: python -m unittest discover -s tests
+      - name: Save validated data to the repository
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data.json who_snapshot.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update WHO neonatal mortality data'
+            git push
+          fi
