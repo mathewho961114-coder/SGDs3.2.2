@@ -230,3 +230,10 @@ select,input[type=search],.dbtn{background-color:var(--card);border-color:var(--
 .rec-card{border-color:var(--line)}
 .keyword,.rec-metric,.official-conditions,.rec-context,.rec-evidence{background:var(--soft);color:var(--ink)}
 .keyword,.rec-metric strong{color:var(--navy)}
+.causes-chart { display:flex; align-items:center; gap:2rem; flex-wrap:wrap; margin:1.25rem 0; }
+.causes-pie { width:220px; height:220px; flex:0 0 220px; border-radius:50%; }
+.pie-legend { list-style:none; padding:0; margin:0; flex:1 1 260px; }
+.pie-legend li { display:grid; grid-template-columns:14px minmax(100px,1fr) auto auto; align-items:center; gap:.7rem; padding:.4rem 0; border-bottom:1px solid #e3ebea; }
+.pie-swatch { width:12px; height:12px; border-radius:3px; }
+.age-unavailable { margin-top:2rem; padding:1rem 1.25rem; background:#f2f7f6; border-radius:10px; }
+.age-unavailable h3 { margin-top:0; }

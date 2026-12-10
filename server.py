@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+from causes import fetch_causes
 """新生兒死亡率管理系統（SDG 3.2.2）— Python 後端。
 
 只用標準函式庫，不需安裝任何套件。
@@ -593,6 +594,12 @@ class Handler(BaseHTTPRequestHandler):
         url = urlparse(self.path)
         params = parse_qs(url.query)
         try:
+            if url.path == "/api/causes":
+                code = params.get("code", [""])[0]
+                year = int(params.get("year", [""])[0])
+                if code not in NAME or year not in YEARS:
+                    raise ValueError("Invalid country or year")
+                return self._json(fetch_causes(code, year))
             if url.path == "/api/meta":
                 return self._json(api_meta())
             if url.path == "/api/series":

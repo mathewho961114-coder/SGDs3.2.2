@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync('static/app.js', 'utf8').replace(/\ninit\(\);\s*$/, '');
+const context = {};
+vm.runInNewContext(source, context);
+const html = context.causesPieHTML([{cause:'早產',value:30}, {cause:'感染',value:10}]);
+assert.match(html, /75(?:\.0)?%/);
+assert.match(html, /25(?:\.0)?%/);
+assert.match(html, /conic-gradient/);
+assert.match(context.causesPieHTML([{cause:'早產',value:0}]), /無法計算比例/);
+assert.doesNotMatch(context.causesPieHTML([{cause:'<script>',value:1}]), /<script>/);
+console.log('圓餅圖資料與空值測試通過');
