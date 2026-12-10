@@ -68,14 +68,18 @@ async function render() {
         view.innerHTML = '<div class="empty">請先在左側選擇國家／地區及年份。</div>';
         return;
       }
-      view.innerHTML = '<div class="empty" role="status">正在查詢 WHO 死因資料…</div>';
+      view.innerHTML = '<div class="empty" role="status">正在查詢死因資料…</div>';
       const response = await fetch(`/api/causes?code=${encodeURIComponent(state.recCode)}&year=${encodeURIComponent(state.recYear)}`);
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const d = await response.json();
       if (my !== token) return;
       const name = regions().find(r => r.code === state.recCode)?.name || state.recCode;
       const content = d.status !== 'ok' ? '<p role="alert">WHO 資料暫時無法連線，請稍後再試。</p>' : !d.rows.length ? '<p>WHO API 目前沒有回傳此國家與年份的 0–27 天死因資料；缺資料不代表死亡人數為零。</p>' : `${causesPieHTML(d.rows)}<div class="tbl"><table><thead><tr><th>死亡原因</th><th>出生後天數</th><th>估計死亡人數</th><th>不確定區間</th></tr></thead><tbody>${d.rows.map(r => `<tr><td>${escapeHTML(r.cause)}</td><td>${escapeHTML(r.age)}</td><td>${escapeHTML(r.value)}</td><td>${r.low == null || r.high == null ? '—' : `${escapeHTML(r.low)}–${escapeHTML(r.high)}`}</td></tr>`).join('')}</tbody></table></div>`;
-      view.innerHTML = `<h2>${escapeHTML(name)}・${escapeHTML(state.recYear)} 新生兒死亡原因</h2><p class="note">WHO 模型估計，範圍為出生後 0–27 天；不代表逐日紀錄，也不能由死亡率推算死因。部分地區及年份可能無資料。</p><h3>死亡原因分布</h3>${content}<section class="age-unavailable"><h3>出生後天數分布</h3><p>目前資料僅提供出生後 0–27 天合計，沒有各天的死亡人數，因此無法繪製天數分布圓餅圖。</p></section><p class="note"><a href="${escapeHTML(d.source)}" target="_blank" rel="noopener noreferrer">WHO 指標說明與資料來源</a></p>`;
+      const isCDC = d.source_kind === 'CDC';
+      const sourceNote = isCDC ? '美國 CDC 2023 年出生與嬰兒死亡連結檔的加權人數，四捨五入可能使合計略有差異。' : 'WHO 模型估計，範圍為出生後 0–27 天；部分地區及年份可能無資料。';
+      const ageNote = isCDC ? '表格列出各死因在 0–6 天及 7–27 天的估計人數；資料未提供逐日明細，無法計算實際平均日齡及最小、最大日齡。' : '目前資料僅提供出生後 0–27 天合計，沒有各天的死亡人數，因此無法計算平均或極值，也無法繪製天數分布圓餅圖。';
+      const ageChart = isCDC ? causesPieHTML([{cause:'出生後 0–6 天', value:10226}, {cause:'出生後 7–27 天', value:2887}], '出生後天數區間') : '';
+      view.innerHTML = `<h2>${escapeHTML(name)}・${escapeHTML(state.recYear)} 新生兒死亡原因</h2><p class="note">${sourceNote}</p><h3>死亡原因分布</h3>${content}<section class="age-unavailable"><h3>出生後天數分布</h3><p>${ageNote}</p>${ageChart}</section><p class="note"><a href="${escapeHTML(d.source)}" target="_blank" rel="noopener noreferrer">${isCDC ? 'CDC 原始資料表（第 77 頁）' : 'WHO 指標說明與資料來源'}</a></p>`;
       return;
     } else if (state.tab === 'recommendations' || state.tab === 'official') {
       view.innerHTML = '<div class="empty" role="status">正在載入所選國家／年份的改善方向…</div>';
@@ -119,7 +123,7 @@ async function render() {
   }
 }
 
-function causesPieHTML(rows) {
+function causesPieHTML(rows, label = '死亡原因') {
   const values = rows.filter(row => Number.isFinite(row.value) && row.value > 0);
   const total = values.reduce((sum, row) => sum + row.value, 0);
   if (!total) return '<p>回傳的估計人數合計為零，無法計算比例。</p>';
@@ -131,7 +135,7 @@ function causesPieHTML(rows) {
     return `${colors[index % colors.length]} ${start}% ${position}%`;
   });
   const legend = values.map((row, index) => `<li><span class="pie-swatch" style="background:${colors[index % colors.length]}"></span><span>${escapeHTML(row.cause)}</span><strong>${(row.value / total * 100).toFixed(1)}%</strong><span>${escapeHTML(row.value)} 人</span></li>`).join('');
-  return `<div class="causes-chart"><div class="causes-pie" role="img" aria-label="死亡原因比例，詳細數值見旁邊列表" style="background:conic-gradient(${slices.join(',')})"></div><ul class="pie-legend">${legend}</ul></div><p class="note">百分比以 API 回傳的死因估計人數合計為分母；圖例與下表列出實際數值。</p>`;
+  return `<div class="causes-chart"><div class="causes-pie" role="img" aria-label="${escapeHTML(label)}比例，詳細數值見旁邊列表" style="background:conic-gradient(${slices.join(',')})"></div><ul class="pie-legend">${legend}</ul></div><p class="note">百分比以圖中列出的估計人數合計為分母。</p>`;
 }
 
 function chartHTML(d) {
