@@ -1,0 +1,42 @@
+'use strict';
+// Fixed snapshot: IMF WEO October 2025; UN LDC list, December 2025.
+const ADVANCED = new Set(['AUS','AUT','BEL','CAN','DNK','FRA','DEU','GRC','ITA','JPN','KOR','TWN','HKG','MAC','GBR','USA']);
+const DEVELOPING = new Set(['CHN']);
+function developmentGroup(code) {
+  if (ADVANCED.has(code)) return 'advanced';
+  if (DEVELOPING.has(code)) return 'developing';
+  return 'unknown';
+}
+function weeklyCauses(data) {
+  const result = ['0–未滿 7 天','7–未滿 14 天','14–未滿 21 天','21–未滿 28 天'].map(label => ({label, rows:null}));
+  if (!data || !data.rows || !data.rows.length) return result;
+  if (['JPN_WEEKLY', 'CAN_WEEKLY', 'USA_MORT_WEEKLY'].includes(data.source_kind)) {
+    if (data.rows.some(row => !Array.isArray(row.weekly_values) || row.weekly_values.length !== 4 || row.weekly_values.some(n => typeof n !== 'number' || !Number.isFinite(n) || n < 0))) return result;
+    for (let i = 0; i < 4; i++) result[i].rows = data.rows.map(row => ({cause:row.cause,value:row.weekly_values[i]})).sort((a,b) => b.value-a.value);
+    return result;
+  }
+  let values;
+  if (data.source_kind === 'CURATED' && data.unit === '%') {
+    values = data.rows.map(row => {
+      const match = /^0–6 天組內 ([\d.]+)%；7–27 天組內 ([\d.]+)%$/.exec(row.age || '');
+      return match ? {cause:row.cause, value:Number(match[1]), unit:'%'} : null;
+    });
+    if (values.some(row => !row)) return result;
+  } else if (['WHO_MDB', 'SC_DPH', 'QFCC_NATURAL'].includes(data.source_kind) && data.unit !== '%') {
+    values = data.rows.map(row => ({cause:row.cause, parts:row.age_values}));
+    if (values.some(row => !Array.isArray(row.parts) || row.parts.length !== 3 || row.parts.some(n => typeof n !== 'number' || !Number.isFinite(n) || n < 0))) return result;
+    values = values.map(row => ({cause:row.cause, value:row.parts[0] + row.parts[1]}));
+  } else if (data.source_kind === 'CDC') {
+    values = data.rows.map(row => {
+      const match = /^0–6 天：([\d.]+)；7–27 天：([\d.]+)$/.exec(row.age || '');
+      return match ? {cause:row.cause, value:Number(match[1])} : null;
+    });
+    if (values.some(row => !row)) return result;
+  } else return result;
+  result[0].rows = values.sort((a,b) => b.value - a.value);
+  return result;
+}
+function weeklyLeaders(data) {
+  return weeklyCauses(data).map(group => ({label:group.label, leaders:group.rows?.[0]?.value > 0 ? group.rows.filter(row => row.value === group.rows[0].value) : null}));
+}
+if (typeof module !== 'undefined') module.exports = {weeklyLeaders, weeklyCauses, developmentGroup};

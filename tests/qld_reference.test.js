@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const data = require('../static/provincial-causes.json');
+const {weeklyLeaders} = require('../static/causes-filters.js');
+const d = data.AUS['AU-QLD']._periods[0];
+assert.equal(d.period, '2019–20 至 2023–24（五年合計）');
+assert.equal(d.rows.reduce((n, r) => n + r.value, 0), 924);
+assert.deepEqual(weeklyLeaders(d)[0].leaders, [{cause:'周產期發生的病態（P00–P96）',value:556}]);
+assert.equal(weeklyLeaders(d)[1].leaders, null);
+assert.equal(data.AUS['AU-NSW']['2025'].total, 225);
+assert.equal(data.AUS['AU-QLD']['2024'].total, 225);
+assert.equal(data.AUS['AU-NSW']['2025'].rows.length, 0);
+assert.equal(Object.keys(data.AUS).length, 8);
+console.log('Queensland reference tests passed');
