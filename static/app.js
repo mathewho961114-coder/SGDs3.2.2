@@ -16,6 +16,8 @@ const state = {
   bankQuery: '',
   bankTopic: ''
 };
+state.provinces = {};
+state.provincialCauses = {};
 const cache = new Map();   // 資料是靜態的，同一個網址只抓一次
 let token = 0;             // 避免快速切換時舊回應蓋掉新畫面
 
@@ -34,6 +36,15 @@ const visible = () => regions().filter(r => state.sel.has(r.name));
 const query = () => `codes=${visible().map(r => r.code).join(',')}&from=${state.from}&to=${state.to}`;
 const chartWidth = () => Math.max(280, Math.round(($('view').clientWidth || 760) - 32));
 const color = name => `hsl(${(regions().findIndex(r => r.name === name) * 137.5 + 200) % 360 | 0} 62% 45%)`;
+
+function provincialReferenceHTML(code, province) {
+  const periods = state.provincialCauses[code]?.[province]?._periods || [];
+  return periods.map(d => {
+    const table = d.rows.map(row => `<tr><td>${escapeHTML(row.cause)}</td><td>${escapeHTML(row.age_values[0])}</td><td>${escapeHTML(row.age_values[1])}</td><td>${escapeHTML(row.age_values[2])}</td><td>${escapeHTML(row.value)}</td></tr>`).join('');
+    const cards = weeklyLeaders(d).map(group => `<article class="week-card"><h4>${escapeHTML(group.label)}</h4>${group.leaders ? group.leaders.map(row => `<p>${escapeHTML(row.cause)}：<strong>${escapeHTML(row.value)} 人</strong></p>`).join('') : '<p>資料不足，無法確認主要死因及死亡人數。</p>'}</article>`).join('');
+    return `<section class="age-unavailable"><h3>跨年參考：${escapeHTML(d.period)}</h3><p>${escapeHTML(d.source_note)}</p><div class="tbl"><table><thead><tr><th>自然死因類別</th><th>未滿 1 天</th><th>1–6 天</th><th>7–27 天</th><th>0–27 天</th></tr></thead><tbody>${table}</tbody></table></div><h4>各日齡組主要自然死因</h4><div class="week-grid">${cards}</div><p class="note">資料僅有 7–27 天合計，不能拆分後三週。<a href="${escapeHTML(d.source)}" target="_blank" rel="noopener noreferrer">昆士蘭州官方報告表 2.1</a></p></section>`;
+  }).join('');
+}
 
 // ── 左側地區下拉選單 ─────────────────────────────
 function drawList() {
@@ -56,6 +67,7 @@ async function render() {
   const my = ++token;
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === state.tab));
   document.querySelector('.wrap').classList.toggle('recommendations-mode', state.tab === 'recommendations' || state.tab === 'official' || state.tab === 'causes');
+  document.querySelector('.wrap').classList.toggle('causes-mode', state.tab === 'causes');
   const view = $('view');
   if ((state.tab === 'chart' || state.tab === 'table') && !state.sel.size) {
     view.innerHTML = '<div class="empty">請先從左側「國家／地區」下拉選單勾選要查詢的地區。</div>';
@@ -69,15 +81,21 @@ async function render() {
         return;
       }
       view.innerHTML = '<div class="empty" role="status">正在查詢死因資料…</div>';
-      const response = await fetch(`/api/causes?code=${encodeURIComponent(state.recCode)}&year=${encodeURIComponent(state.recYear)}`);
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const d = await response.json();
+      const province = $('province').value;
+      let d;
+      if (province) {
+        d = state.provincialCauses[state.recCode]?.[province]?.[state.recYear] || {status:'ok', rows:[], source_kind:'PROVINCE', source_note:'目前尚未接入此省份及年份的死因資料；不以全國數值代替。', age_note:'此省份及年份尚無可核實的日齡死因資料。', source_links:[]};
+      } else {
+        const response = await fetch(`/api/causes?code=${encodeURIComponent(state.recCode)}&year=${encodeURIComponent(state.recYear)}`);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        d = await response.json();
+      }
       if (my !== token) return;
       $('rec-ci').textContent = '死因及日齡資料顯示於右側。';
       $('rec-source-note').textContent = '新生兒死亡率與死因為不同指標，請參考右側資料來源。';
       const name = regions().find(r => r.code === state.recCode)?.name || state.recCode;
       const unit = d.unit === '%' ? '%' : '人';
-      const content = d.status !== 'ok' ? '<p role="alert">WHO 資料暫時無法連線，請稍後再試。</p>' : !d.rows.length ? '<p>目前沒有取得此國家與年份的 0–27 天死因資料；缺資料不代表死亡人數為零。</p>' : `${causesPieHTML(d.rows, '死亡原因', unit)}<div class="tbl"><table><thead><tr><th>死亡原因</th><th>出生後天數分組</th><th>${unit === '%' ? '所占比例（%）' : '死亡人數'}</th><th>不確定區間</th></tr></thead><tbody>${d.rows.map(r => `<tr><td>${escapeHTML(r.cause)}</td><td>${escapeHTML(r.age)}</td><td>${escapeHTML(r.value)}</td><td>${r.low == null || r.high == null ? '—' : `${escapeHTML(r.low)}–${escapeHTML(r.high)}`}</td></tr>`).join('')}</tbody></table></div>`;
+      const content = d.status !== 'ok' ? '<p role="alert">WHO 資料暫時無法連線，請稍後再試。</p>' : !d.rows.length ? '<p>目前沒有取得所選地區與年份的 0–27 天死因資料；缺資料不代表死亡人數為零。</p>' : `${causesPieHTML(d.rows, '死亡原因', unit)}<div class="tbl"><table><thead><tr><th>死亡原因</th><th>出生後天數分組</th><th>${unit === '%' ? '所占比例（%）' : '死亡人數'}</th><th>不確定區間</th></tr></thead><tbody>${d.rows.map(r => `<tr><td>${escapeHTML(r.cause)}</td><td>${escapeHTML(r.age)}</td><td>${escapeHTML(r.value)}</td><td>${r.low == null || r.high == null ? '—' : `${escapeHTML(r.low)}–${escapeHTML(r.high)}`}</td></tr>`).join('')}</tbody></table></div>`;
       const isCDC = d.source_kind === 'CDC';
       const isMDB = d.source_kind === 'WHO_MDB';
       const sourceNote = d.source_note || (isCDC ? '美國 CDC 2023 年出生與嬰兒死亡連結檔的加權人數，四捨五入可能使合計略有差異。' : isMDB ? '資料源自 WHO Mortality Database，各國通報死亡登記；死因分類及分析由本系統整理，並非 WHO 的分析。來源限制為非商業用途。各地登記完整度與編碼方式可能不同。' : 'WHO 模型估計，範圍為出生後 0–27 天；部分地區及年份可能無資料。');
@@ -85,7 +103,9 @@ async function render() {
       const ageRows = d.age_rows || (isMDB ? ['出生當天','出生後 1–6 天','出生後 7–27 天'].map((cause, i) => ({cause, value:d.age_totals[i]})) : []);
       const ageChart = ageRows.length ? causesPieHTML(ageRows, '出生後天數區間', d.age_unit || '人') : '';
       const links = d.source_links || [{url:d.source,title:isCDC ? 'CDC 原始資料表（第 77 頁）' : isMDB ? 'WHO Mortality Database 原始資料與使用條件' : 'WHO 指標說明與資料來源'}];
-      view.innerHTML = `<h2>${escapeHTML(name)}・${escapeHTML(state.recYear)} 新生兒死亡原因</h2><p class="note">${escapeHTML(sourceNote)}</p><h3>死亡原因分布</h3>${content}<section class="age-unavailable"><h3>出生後天數分布</h3><p>${escapeHTML(ageNote)}</p>${ageChart}</section><p class="note">${links.map(link => `<a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.title)}</a>`).join(' · ')}</p>`;
+      const weekly = weeklyLeaders(d).map(group => `<article class="week-card"><h4>${escapeHTML(group.label)}</h4>${group.leaders ? group.leaders.map(row => row.unit === '%' ? `<p>${escapeHTML(row.cause)}：<strong>${escapeHTML(row.value)}%</strong><br>死亡人數未提供。</p>` : `<p>${escapeHTML(row.cause)}：<strong>${escapeHTML(row.value)} 人</strong></p>`).join('') : '<p>資料不足，無法確認主要死因及死亡人數。</p>'}</article>`).join('');
+      const place = province ? `${name}・${$('province').selectedOptions[0].textContent}` : name;
+      view.innerHTML = `<h2>${escapeHTML(place)}・${escapeHTML(state.recYear)} 新生兒死亡原因</h2><p class="note">${escapeHTML(sourceNote)}</p><h3>死亡原因分布</h3>${content}<section><h3>各日齡組主要死因</h3><p class="note">區間互不重疊；0–未滿 7 天即 0–6 天。其他組需逐週死因人數，資料不足時不推算。若最高數值並列，全部列出；資料可能包含「其他」等彙總類別。</p><div class="week-grid">${weekly}</div></section><section class="age-unavailable"><h3>出生後天數分布</h3><p>${escapeHTML(ageNote)}</p>${ageChart}</section><p class="note">${links.map(link => `<a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.title)}</a>`).join(' · ')}</p>${province ? provincialReferenceHTML(state.recCode, province) : ''}`;
       return;
     } else if (state.tab === 'recommendations' || state.tab === 'official') {
       view.innerHTML = '<div class="empty" role="status">正在載入所選國家／年份的改善方向…</div>';
@@ -576,9 +596,16 @@ function drawRecommendationCountryList() {
   const selected = regions().find(item => item.code === state.recCode);
   $('rec-country-label').textContent = selected ? selected.name : '未選擇';
   $('rec-country-list').innerHTML = regions()
-    .filter(item => item.name.toLowerCase().includes(search) || item.code.toLowerCase().includes(search))
+    .filter(item => (state.tab !== 'causes' || $('development').value === 'all' || developmentGroup(item.code) === $('development').value) && (item.name.toLowerCase().includes(search) || item.code.toLowerCase().includes(search)))
     .map(item => `<label><input type="radio" name="rec-country-choice" value="${escapeHTML(item.code)}" ${state.recCode === item.code ? 'checked' : ''}><span class="sw" style="background:${state.recCode === item.code ? color(item.name) : '#9db4be'}"></span><span>${escapeHTML(item.name)}${item.data_years.length ? '' : '（無指標資料）'}</span></label>`)
     .join('') || '<div class="empty">沒有符合的結果</div>';
+}
+
+function updateProvinceOptions() {
+  const items = state.provinces[state.recCode] || [];
+  $('province').innerHTML = '<option value="">全部</option>' + items.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.name)}</option>`).join('');
+  $('province').disabled = !state.recCode || !items.length;
+  $('province-note').firstChild.textContent = !state.recCode ? '先選擇國家／地區。' : items.length ? '僅部分省份及年份有死因資料。' : '此地區目前沒有行政區清單。';
 }
 
 function updateRecommendationYearOptions() {
@@ -609,6 +636,7 @@ function markRecommendationContextLoading() {
 function bindRecommendationSelectionEvents() {
   $('rec-country').onchange = event => {
     state.recCode = event.target.value;
+    updateProvinceOptions();
     const country = regions().find(item => item.code === state.recCode);
     state.sel.clear();
     if (country) state.sel.add(country.name);
@@ -640,6 +668,7 @@ function syncYear(year) {
 function syncCountryFromChart() {
   const selected = visible();
   state.recCode = selected.length === 1 ? selected[0].code : '';
+  updateProvinceOptions();
   $('rec-country').value = state.recCode;
   drawRecommendationCountryList();
   updateRecommendationYearOptions();
@@ -666,6 +695,15 @@ function bindRecommendationEvents(data) {
 
 // ── 事件 ─────────────────────────────────────────
 function bindEvents() {
+  $('development').onchange = () => {
+    const group = $('development').value;
+    if (group !== 'all' && state.recCode && developmentGroup(state.recCode) !== group) {
+      $('rec-country').value = '';
+      $('rec-country').dispatchEvent(new Event('change'));
+    }
+    drawRecommendationCountryList();
+  };
+  $('province').onchange = render;
   const dp = $('ddp'), db = $('dd'), tog = o => { dp.hidden = !o; db.setAttribute('aria-expanded', o); };
   const recPanel = $('rec-country-panel'), recButton = $('rec-country-button');
   const showRec = open => { recPanel.hidden = !open; recButton.setAttribute('aria-expanded', String(open)); };
@@ -685,7 +723,7 @@ function bindEvents() {
     const a = document.createElement('a');
     a.href = '/api/export.csv?' + query(); a.download = 'unicef-neonatal-mortality.csv'; a.click();
   };
-  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { state.tab = b.dataset.tab; render(); });
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { state.tab = b.dataset.tab; if (state.tab === 'causes') { $('development').value = 'all'; updateProvinceOptions(); } drawRecommendationCountryList(); render(); });
   db.onclick = () => { tog(dp.hidden); if (!dp.hidden) $('q').focus(); };
   document.addEventListener('click', e => { if (!$('ddw').contains(e.target)) tog(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dp.hidden) { tog(false); db.focus(); } });
@@ -707,6 +745,8 @@ async function init() {
     $('view').innerHTML = '<div class="empty err">無法連線到 Python 後端。</div>';
     return;
   }
+  try { state.provinces = await getJSON('/provinces.json'); } catch (e) { state.provinces = {}; }
+  try { state.provincialCauses = await getJSON('/provincial-causes.json'); } catch (e) { state.provincialCauses = {}; }
   const ys = state.meta.years;
   state.from = ys[0]; state.to = ys[ys.length - 1]; state.rankYear = state.meta.rank_year;
   state.recCode = '';

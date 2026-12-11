@@ -6,6 +6,16 @@
 
 ## 死亡原因與天數
 
+左側「開發程度」僅篩選本網站現有的 18 個國家／地區；「已開發」採 IMF 2025 年 10 月 WEO 先進經濟體，「開發中」採同版新興及開發中經濟體，「未開發」指聯合國 2025 年 12 月低度開發國家。這是網站的統計對照，不是普遍一致的發展程度定義；北韓不在 IMF 名單中，僅列於全部。這 18 個地區沒有低度開發國家，故該選項目前沒有結果。參考 [IMF 分組](https://data.imf.org/en/Datasets/WEO/Groups-and-Aggregates-October-2025) 與 [聯合國低度開發國家名單](https://unctad.org/topic/least-developed-countries/list)。
+
+省份選單使用 [Countries States Cities Database](https://github.com/dr5hn/countries-states-cities-database) 2026-12-11 下載的 `states.json` 一級行政區，適用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)；選單名稱以來源中文譯名為主。中國的來源清單包含省、自治區、直轄市及特別行政區，台灣、香港、澳門亦保留本網站既有獨立入口；這是來源行政區清單的呈現，不改變死因資料涵蓋範圍。部分地區沒有一級行政區資料。原檔保存在 `states-download.json`，執行 `node scripts/prepare_provinces.js` 可重建 `static/provinces.json`。省級死因僅有明確標示來源、地區和年份的資料，缺資料時不會以全國數字替代。
+
+省級死因快照 `static/provincial-causes.json` 包含南卡羅來納州 2022–2024 年官方嬰兒死因與日齡表、日本 47 都道府縣 2024 年新生兒死因（e-Stat 表 12-22 概數）以及滋賀縣 2023 年官方統計。南卡資料按各年嬰兒主要死因分組；日本資料合併父分類並排除子分類以免重複。州或縣的 7–27 天不能拆成每週，滋賀及日本 2024 死因表沒有每週交叉。重建時在專案目錄執行 `node scripts/build_sc_causes.js` 和 `python scripts/build_japan_causes.py`；日本輸入原檔為 `japan_2024_estat.csv`。2023 年南卡不同版本報告數值有所差異，本系統採後發布的州年度生命統計報告，頁面連結可查證。詳細查核見 `docs/provincial-neonatal-research.md`。
+
+澳洲各州及領地 2021–2025 年提供 [ABS 新生兒死亡總數](https://www.abs.gov.au/statistics/health/causes-death/perinatal-deaths/2025)（依死亡登記年份及母親慣常居住地）；小數值可能經保密隨機調整，沒有該表的逐週或死因交叉。昆士蘭另外提供 [QFCC 2019–20 至 2023–24 五年合計表 2.1](https://www.qfcc.qld.gov.au/sites/default/files/2025-02/QFCC%20Annual%20Report%20Deaths%20of%20children%20and%20young%20people%20QLD%202023-24.pdf#page=27)：僅涵蓋自然死因，包含 0–6 天的死因分類及 7–27 天合計；畫面獨立標示跨年範圍及排除項目。輸入為 `australia_perinatal_2025.xlsx`；可用含 openpyxl 的 Python 執行 `scripts/build_australia_causes.py` 重建。
+
+四個日齡組以 0–6、7–13、14–20、21–27 天計算，避免邊界重複。WHO 死亡登記的 0–6 天由出生當天與 1–6 天相加，美國 CDC 以原表 0–6 天加權人數列示；中國監測研究若僅有組內百分比則顯示比例和「人數未提供」。其他三週若只有 7–27 天合計，無法拆分，因此標示資料不足。主要死因依來源的互斥類別取最高值（並列皆顯示），可能是「其他」類別，不將其假稱為單一疾病。
+
 「死亡原因與天數」優先採用 `who_neonatal_snapshot.json`：依 [WHO Mortality Database](https://www.who.int/data/data-collection-tools/who-mortality-database/) 2013–2024 登記資料整理，納入全國／地區、ICD-10 詳細清單、出生當天、1–6 天與 7–27 天，含未知性別。只有逐性別逐年死因加總與 WHO 全死因總數一致、且各日齡分組完整的資料才納入；並非所有地區及年份都有資料。資料源自 WHO，分組及分析由本站負責，不代表 WHO 觀點；WHO 原始資料限非商業用途，第三方請依 WHO 網站指引取得原檔。美國 2023 年另用 CDC 加權估計。分組資料無法計算真正逐日平均或極值。未涵蓋年份沿用 WHO GHO MORT_100 API 的新生兒過濾查詢，查無資料和無法連線分開呈現；不得使用 0–4 歲資料替代。
 
 以 WHO 官網下載的 ICD-10 原始壓縮檔更新快照：執行 `python who_mortality.py <檔案1.zip> <檔案2.zip> ...`，重新啟動後端。原檔不得自行轉發；目前快照來自 WHO 官方 2013–2016、2017–2020、2021 年起資料檔，2026-12-10 處理。圓餅圖採互斥 ICD 類別，WHO 原始分類及不同國家的覆蓋完整度各有差異，跨國比較需審慎。

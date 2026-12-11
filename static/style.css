@@ -237,3 +237,10 @@ select,input[type=search],.dbtn{background-color:var(--card);border-color:var(--
 .pie-swatch { width:12px; height:12px; border-radius:3px; }
 .age-unavailable { margin-top:2rem; padding:1rem 1.25rem; background:#f2f7f6; border-radius:10px; }
 .age-unavailable h3 { margin-top:0; }
+.causes-only { display:none; }
+.causes-mode .causes-only { display:block; }
+.causes-mode:has(#province:not(:disabled) option:checked:not([value=""])) .rec-metric { display:none; }
+.week-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.8rem; margin:1rem 0; }
+.week-card { background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:1rem; }
+.week-card h4 { margin:0 0 .5rem; color:var(--navy); }
+.week-card p { margin:0; }
