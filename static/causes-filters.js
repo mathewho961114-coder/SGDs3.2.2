@@ -8,11 +8,11 @@ function developmentGroup(code) {
   return 'unknown';
 }
 function weeklyCauses(data) {
-  const result = ['0–未滿 7 天','7–未滿 14 天','14–未滿 21 天','21–未滿 28 天'].map(label => ({label, rows:null}));
+  const result = ['0～7 天','7～14 天','14～21 天','21～28 天'].map(label => ({label, rows:null}));
   if (!data || !data.rows || !data.rows.length) return result;
   if (['JPN_WEEKLY', 'CAN_WEEKLY', 'USA_MORT_WEEKLY'].includes(data.source_kind)) {
     if (data.rows.some(row => !Array.isArray(row.weekly_values) || row.weekly_values.length !== 4 || row.weekly_values.some(n => typeof n !== 'number' || !Number.isFinite(n) || n < 0))) return result;
-    for (let i = 0; i < 4; i++) result[i].rows = data.rows.map(row => ({cause:row.cause,value:row.weekly_values[i]})).sort((a,b) => b.value-a.value);
+    for (let i = 0; i < 4; i++) result[i].rows = data.rows.map(row => ({cause:row.cause,value:row.weekly_values[i]})).filter(row => row.value > 0).sort((a,b) => b.value-a.value);
     return result;
   }
   let values;
@@ -33,7 +33,7 @@ function weeklyCauses(data) {
     });
     if (values.some(row => !row)) return result;
   } else return result;
-  result[0].rows = values.sort((a,b) => b.value - a.value);
+  result[0].rows = values.filter(row => row.value > 0).sort((a,b) => b.value - a.value);
   return result;
 }
 function weeklyLeaders(data) {

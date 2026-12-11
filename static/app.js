@@ -12,6 +12,7 @@ const state = {
   rankYear: 0,
   recCode: '',         // 國家與年份
   recYear: '',
+  weekIndex: 0,
 };
 state.provinces = {};
 state.provincialCauses = {};
@@ -92,7 +93,7 @@ async function render() {
       $('rec-source-note').textContent = '新生兒死亡率與死因為不同指標，請參考右側資料來源。';
       const name = regions().find(r => r.code === state.recCode)?.name || state.recCode;
       const unit = d.unit === '%' ? '%' : '人';
-      const content = d.status !== 'ok' ? '<p role="alert">WHO 資料暫時無法連線，請稍後再試。</p>' : !d.rows.length ? '<p>目前沒有取得所選地區與年份的 0–27 天死因資料；缺資料不代表死亡人數為零。</p>' : `${causesPieHTML(d.rows, '死亡原因', unit)}<div class="tbl"><table><thead><tr><th>死亡原因</th><th>出生後天數分組</th><th>${unit === '%' ? '所占比例（%）' : '死亡人數'}</th><th>不確定區間</th></tr></thead><tbody>${d.rows.map(r => `<tr><td>${escapeHTML(r.cause)}</td><td>${escapeHTML(r.age)}</td><td>${escapeHTML(r.value)}</td><td>${r.low == null || r.high == null ? '—' : `${escapeHTML(r.low)}–${escapeHTML(r.high)}`}</td></tr>`).join('')}</tbody></table></div>`;
+      const content = d.status !== 'ok' ? '<p role="alert">WHO 資料暫時無法連線，請稍後再試。</p>' : !d.rows.length ? '<p>目前沒有取得所選地區與年份的 0–27 天死因資料；缺資料不代表死亡人數為零。</p>' : causesPieHTML(d.rows, '死亡原因', unit);
       const isCDC = d.source_kind === 'CDC';
       const isMDB = d.source_kind === 'WHO_MDB';
       const sourceNote = d.source_note || (isCDC ? '美國 CDC 2023 年出生與嬰兒死亡連結檔的加權人數，四捨五入可能使合計略有差異。' : isMDB ? '資料源自 WHO Mortality Database，各國通報死亡登記；死因分類及分析由本系統整理，並非 WHO 的分析。來源限制為非商業用途。各地登記完整度與編碼方式可能不同。' : 'WHO 模型估計，範圍為出生後 0–27 天；部分地區及年份可能無資料。');
@@ -100,9 +101,10 @@ async function render() {
       const ageRows = d.age_rows || (isMDB ? ['出生當天','出生後 1–6 天','出生後 7–27 天'].map((cause, i) => ({cause, value:d.age_totals[i]})) : []);
       const ageChart = ageRows.length ? causesPieHTML(ageRows, '出生後天數區間', d.age_unit || '人') : '';
       const links = d.source_links || [{url:d.source,title:isCDC ? 'CDC 原始資料表（第 77 頁）' : isMDB ? 'WHO Mortality Database 原始資料與使用條件' : 'WHO 指標說明與資料來源'}];
-      const weekly = weeklyCauses(d).map(group => `<article class="week-card"><h4>${escapeHTML(group.label)}</h4>${group.rows ? `<ul>${group.rows.map(row => row.unit === '%' ? `<li>${escapeHTML(row.cause)}：<strong>${escapeHTML(row.value)}%</strong>（人數未提供）</li>` : `<li>${escapeHTML(row.cause)}：<strong>${escapeHTML(row.value)} 人</strong></li>`).join('')}</ul>` : '<p>資料不足，無法確認各死因及死亡人數。</p>'}</article>`).join('');
+      const groups = weeklyCauses(d);
       const place = province ? `${name}・${$('province').selectedOptions[0].textContent}` : name;
-      view.innerHTML = `<h2>${escapeHTML(place)}・${escapeHTML(state.recYear)} 新生兒死亡原因</h2><p class="note">${escapeHTML(sourceNote)}</p><h3>死亡原因分布</h3>${content}<section><h3>各日齡組所有已提供死因</h3><p class="note">區間互不重疊；0–未滿 7 天即 0–6 天。依來源分類列出，可能包含「其他」等彙總類別；無逐週交叉資料時不推算。</p><div class="week-grid">${weekly}</div></section><section class="age-unavailable"><h3>出生後天數分布</h3><p>${escapeHTML(ageNote)}</p>${ageChart}</section><p class="note">${links.map(link => `<a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.title)}</a>`).join(' · ')}</p>${province ? provincialReferenceHTML(state.recCode, province) : ''}`;
+      view.innerHTML = `<h2>${escapeHTML(place)}・${escapeHTML(state.recYear)} 新生兒死亡原因</h2><p class="note">${escapeHTML(sourceNote)}</p><h3>死亡原因分布</h3>${weeklySectionHTML(groups)}${content}<section class="age-unavailable"><h3>出生後天數分布</h3><p>${escapeHTML(ageNote)}</p>${ageChart}</section><p class="note">${links.map(link => `<a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.title)}</a>`).join(' · ')}</p>${province ? provincialReferenceHTML(state.recCode, province) : ''}`;
+      bindWeeklyButtons(view, groups);
       return;
     } else if (state.tab === 'official') {
       view.innerHTML = '<div class="empty" role="status">正在載入官方資料…</div>';
@@ -145,8 +147,40 @@ async function render() {
   }
 }
 
+function weeklySectionHTML(groups) {
+  const selected = groups[state.weekIndex];
+  const buttons = groups.map((group, i) => `<button type="button" class="btn week-tab" role="tab" data-week="${i}" aria-selected="${i === state.weekIndex}" aria-controls="weekly-panel">${escapeHTML(group.label)}</button>`).join('');
+  let contents;
+  if (selected.rows === null) contents = '<p>資料不足，無法確認此日齡組的死因及死亡人數。</p>';
+  else if (!selected.rows.length) contents = '<p>此日齡組沒有已提供且大於零的死因紀錄。</p>';
+  else contents = `<div class="weekly-list" tabindex="0" aria-label="${escapeHTML(selected.label)}死因列表"><table><thead><tr><th scope="col">死亡原因</th><th scope="col">${selected.rows[0].unit === '%' ? '組內比例' : '死亡新生兒人數'}</th></tr></thead><tbody>${selected.rows.map(row => `<tr><td>${escapeHTML(row.cause)}</td><td>${escapeHTML(row.value)} ${row.unit === '%' ? '%（人數未提供）' : '人'}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<section class="weekly-section"><div class="week-tabs" role="tablist" aria-label="出生後日齡分組">${buttons}</div><p class="note">各組包含起始日，不含結束日；例如 0～7 天為 0–6 天。沒有逐週資料時不推算。</p><div id="weekly-panel" role="tabpanel">${contents}</div></section>`;
+}
+
+function bindWeeklyButtons(view, groups) {
+  const chooseWeek = index => {
+    state.weekIndex = index;
+    view.querySelector('.weekly-section').outerHTML = weeklySectionHTML(groups);
+    bindWeeklyButtons(view, groups);
+    view.querySelector(`[data-week="${state.weekIndex}"]`).focus();
+  };
+  view.querySelectorAll('[data-week]').forEach(button => {
+    button.onclick = () => chooseWeek(Number(button.dataset.week));
+    button.onkeydown = event => {
+      let next = Number(button.dataset.week);
+      if (event.key === 'ArrowRight') next = (next + 1) % groups.length;
+      else if (event.key === 'ArrowLeft') next = (next + groups.length - 1) % groups.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = groups.length - 1;
+      else return;
+      event.preventDefault();
+      chooseWeek(next);
+    };
+  });
+}
+
 function causesPieHTML(rows, label = '死亡原因', unit = '人') {
-  const values = rows.filter(row => Number.isFinite(row.value) && row.value > 0);
+  const values = rows.filter(row => Number.isFinite(row.value) && row.value > 0).slice().sort((a,b) => b.value - a.value);
   const total = values.reduce((sum, row) => sum + row.value, 0);
   if (!total) return '<p>回傳的估計人數合計為零，無法計算比例。</p>';
   const colors = ['#167c80', '#e9a552', '#6a83b9', '#da7b73', '#8caa78', '#a17cb1', '#d4bf66', '#579ab3', '#bb6b37', '#53669d', '#679b50', '#b34c7f', '#7b8860', '#9c6b58', '#657385', '#9f943a'];
@@ -348,6 +382,8 @@ function updateProvinceOptions() {
   const items = state.provinces[state.recCode] || [];
   $('province').innerHTML = '<option value="">全部</option>' + items.map(item => `<option value="${escapeHTML(item.id)}">${escapeHTML(item.name)}</option>`).join('');
   $('province').disabled = !state.recCode || !items.length;
+  $('province-button').disabled = $('province').disabled;
+  renderChoiceMenu('province', 'province');
   $('province-note').firstChild.textContent = !state.recCode ? '先選擇國家／地區。' : items.length ? '僅部分省份及年份有死因資料。' : '此地區目前沒有行政區清單。';
 }
 
@@ -359,6 +395,45 @@ function updateDetailYearOptions() {
   select.disabled = !state.recCode || availableYears.length === 0;
   select.innerHTML = detailYearOptions(availableYears);
   select.value = state.recYear;
+  $('rec-year-button').disabled = select.disabled;
+  const slider = $('rec-year-slider');
+  slider.min = state.meta.years[0];
+  slider.max = state.meta.years[state.meta.years.length - 1];
+  slider.value = state.recYear || slider.max;
+  $('rec-year-slider-value').textContent = slider.value;
+  renderChoiceMenu('rec-year', 'rec-year');
+}
+
+function renderChoiceMenu(prefix, selectId) {
+  const select = $(selectId);
+  const search = $(`${prefix}-search`)?.value.trim().toLocaleLowerCase() || '';
+  const selected = select.selectedOptions[0];
+  $(`${prefix}-label`).textContent = selected?.textContent || '未選擇';
+  const options = Array.from(select.options).filter(option => option.textContent.toLocaleLowerCase().includes(search));
+  $(`${prefix}-list`).innerHTML = options.map(option => `<label title="${escapeHTML(option.textContent)}"><input type="radio" name="${prefix}-choice" value="${escapeHTML(option.value)}" ${option.selected ? 'checked' : ''}><span>${escapeHTML(option.textContent)}</span></label>`).join('') || '<div class="empty">沒有符合的結果</div>';
+}
+
+function bindChoiceMenu(prefix, selectId) {
+  const button = $(`${prefix}-button`), panel = $(`${prefix}-panel`), wrap = $(`${prefix}-wrap`);
+  const close = () => { panel.hidden = true; button.setAttribute('aria-expanded', 'false'); };
+  button.onclick = () => { const open = panel.hidden; panel.hidden = !open; button.setAttribute('aria-expanded', String(open)); if (open) $(`${prefix}-search`)?.focus(); };
+  if ($(`${prefix}-search`)) $(`${prefix}-search`).oninput = () => renderChoiceMenu(prefix, selectId);
+  $(`${prefix}-list`).onclick = event => {
+    if (!event.target.matches('input[type="radio"]')) return;
+    $(selectId).value = event.target.value;
+    renderChoiceMenu(prefix, selectId);
+    $(selectId).dispatchEvent(new Event('change'));
+    close();
+    button.focus();
+  };
+  document.addEventListener('click', event => { if (!wrap.contains(event.target)) close(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) { close(); button.focus(); } });
+  renderChoiceMenu(prefix, selectId);
+}
+
+function updateRangeLabels() {
+  $('from-value').textContent = state.from;
+  $('to-value').textContent = state.to;
 }
 
 function markDetailContextLoading() {
@@ -405,6 +480,7 @@ function syncYear(year) {
   if (state.from > year) state.from = year;
   $('from').value = state.from;
   $('to').value = state.to;
+  updateRangeLabels();
   updateDetailYearOptions();
 }
 
@@ -419,6 +495,13 @@ function syncCountryFromChart() {
 
 // ── 事件 ─────────────────────────────────────────
 function bindEvents() {
+  bindChoiceMenu('development', 'development');
+  bindChoiceMenu('province', 'province');
+  bindChoiceMenu('rec-year', 'rec-year');
+  $('rec-year-slider').oninput = event => {
+    $('rec-year').value = event.target.value;
+    $('rec-year').dispatchEvent(new Event('change'));
+  };
   $('development').onchange = () => {
     const group = $('development').value;
     if (group !== 'all' && state.recCode && developmentGroup(state.recCode) !== group) {
@@ -441,13 +524,13 @@ function bindEvents() {
   $('q').oninput = drawList;
   $('all').onclick = () => { regions().forEach(r => state.sel.add(r.name)); syncCountryFromChart(); drawList(); render(); };
   $('none').onclick = () => { state.sel.clear(); syncCountryFromChart(); drawList(); render(); };
-  $('from').onchange = () => { state.from = +$('from').value; if (state.from > state.to) syncYear(state.from); render(); };
-  $('to').onchange = () => { syncYear(+$('to').value); render(); };
+  $('from').oninput = () => { state.from = +$('from').value; if (state.from > state.to) syncYear(state.from); updateRangeLabels(); render(); };
+  $('to').oninput = () => { syncYear(+$('to').value); render(); };
   $('csv').onclick = () => {                      // CSV 由 Python 產生
     const a = document.createElement('a');
     a.href = '/api/export.csv?' + query(); a.download = 'unicef-neonatal-mortality.csv'; a.click();
   };
-  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { state.tab = b.dataset.tab; if (state.tab === 'causes') { $('development').value = 'all'; updateProvinceOptions(); } drawDetailCountryList(); render(); });
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { state.tab = b.dataset.tab; if (state.tab === 'causes') { $('development').value = 'all'; renderChoiceMenu('development', 'development'); updateProvinceOptions(); } drawDetailCountryList(); render(); });
   db.onclick = () => { tog(dp.hidden); if (!dp.hidden) $('q').focus(); };
   document.addEventListener('click', e => { if (!$('ddw').contains(e.target)) tog(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dp.hidden) { tog(false); db.focus(); } });
@@ -475,8 +558,9 @@ async function init() {
   state.from = ys[0]; state.to = ys[ys.length - 1]; state.rankYear = state.meta.rank_year;
   state.recCode = '';
   state.recYear = '';
-  for (const id of ['from', 'to']) $(id).innerHTML = ys.slice().reverse().map(y => `<option>${y}</option>`).join('');
+  for (const id of ['from', 'to']) { $(id).min = ys[0]; $(id).max = ys[ys.length - 1]; }
   $('from').value = state.from; $('to').value = state.to;
+  updateRangeLabels();
   $('status').textContent = state.meta.status;
   drawDetailControls();
   bindDetailSelectionEvents();
