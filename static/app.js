@@ -14,6 +14,7 @@ const state = {
   recYear: '',
   weekIndex: 0,
 };
+state.births = {};
 state.provinces = {};
 state.provincialCauses = {};
 const cache = new Map();   // 資料是靜態的，同一個網址只抓一次
@@ -66,6 +67,14 @@ async function render() {
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === state.tab));
   document.querySelector('.wrap').classList.toggle('detail-mode', state.tab === 'official' || state.tab === 'causes');
   document.querySelector('.wrap').classList.toggle('causes-mode', state.tab === 'causes');
+  document.querySelector('.wrap').classList.toggle('rank-mode', state.tab === 'rank');
+  const fixedStart = state.tab === 'rank' || state.tab === 'table';
+  $('from').disabled = fixedStart;
+  if (fixedStart && state.from !== 1945) {
+    state.from = 1945;
+    $('from').value = 1945;
+    updateRangeLabels();
+  }
   const view = $('view');
   if ((state.tab === 'chart' || state.tab === 'table') && !state.sel.size) {
     view.innerHTML = '<div class="empty">請先從左側「國家／地區」下拉選單勾選要查詢的地區。</div>';
@@ -130,7 +139,6 @@ async function render() {
     } else if (state.tab === 'rank') {
       const d = await getJSON('/api/rank?year=' + state.rankYear);
       html = rankHTML(d);
-      after = () => { $('ry').onchange = e => { syncYear(+e.target.value); render(); }; bindChoiceMenu('rank-year', 'ry'); };
     } else {
       const d = await getJSON('/api/series?' + query());
       html = tableHTML(d);
@@ -282,13 +290,13 @@ function bindTip(d) {
 }
 
 function rankHTML(d) {
-  const years = state.meta.years.slice().reverse();
-  const rows = d.rows.map((r, i) =>
-    `<div class="bar"><span>${i + 1}. ${r.name}</span><span><i class="${state.sel.has(r.name) ? 's' : ''}" style="width:${r.value / d.max * 100}%"></i></span><b>${fmt(r.value)}</b></div><p class="note">${escapeHTML(r.name)}：${escapeHTML(r.source)}；${r.ci ? `95% 不確定區間 ${fmt(r.ci[0])}–${fmt(r.ci[1])}` : '未提供不確定區間'}</p>`).join('');
-  return `<label class="t" for="ry" style="margin-top:0">查詢年份</label>` +
-    `<div class="dd rank-year-wrap" id="rank-year-wrap"><button type="button" class="btn dbtn" id="rank-year-button" aria-haspopup="true" aria-expanded="false" aria-controls="rank-year-panel"><span id="rank-year-label"></span><span aria-hidden="true">▾</span></button><div class="ddp" id="rank-year-panel" hidden><div class="clist" id="rank-year-list" role="radiogroup" aria-label="選擇排名年份"></div></div><select id="ry" hidden tabindex="-1" aria-hidden="true">${years.map(y => `<option ${y === state.rankYear ? 'selected' : ''}>${y}</option>`).join('')}</select></div>` +
-    `<div style="margin-top:12px">${rows || '<div class="empty">此年份沒有資料</div>'}</div>` +
-    `<p class="note">僅比較本站收錄地區，按 ${d.year} 年點估計由低到高排序；深色為左側已勾選的地區。排名不代表差異有統計顯著性；區間重疊時尤其不能僅憑名次判斷。地方官方統計與 WHO 模型估計不完全可比。${d.missing.length ? '此年份無資料：' + d.missing.join('、') + '。' : ''}</p>`;
+  const rows = d.rows.map((r, i) => {
+    const births = state.births.records?.[r.code]?.[d.year];
+    const birthLabel = births == null ? '出生人數：資料未提供' : `出生人數（估計）：${births.toLocaleString('zh-TW')} 人`;
+    return `<div class="bar"><span class="rank-country"><span>${i + 1}. ${escapeHTML(r.name)}</span><small>${birthLabel}</small></span><span><i style="width:${r.value / d.max * 100}%"></i></span><b>${fmt(r.value)}</b></div>`;
+  }).join('');
+  return `<div class="rank-list">${rows || '<div class="empty">此年份沒有資料</div>'}</div>` +
+    `<p class="note">出生人數為 <a href="https://population.un.org/wpp/" target="_blank" rel="noopener noreferrer">聯合國世界人口展望 2024</a> 的估計值，由 UNICEF 提供；與實際出生登記人數可能不同。僅比較本站收錄地區，按 ${d.year} 年死亡率點估計由低到高排序。排名不代表差異有統計顯著性；地方官方統計與 WHO 模型估計不完全可比。${d.missing.length ? '此年份無死亡率資料：' + d.missing.join('、') + '。' : ''}</p>`;
 }
 
 function tableHTML(d) {
@@ -548,6 +556,7 @@ async function switchTab(tab) {
   // Respond immediately, retaining a faint image until slow requests finish.
   const fade = reduce ? Promise.resolve() : old.animate([{opacity:1,transform:'translateY(0)'},{opacity:.22,transform:'translateY(-8px)'}], {duration:180,easing:'ease-in',fill:'forwards'}).finished;
   state.tab = tab;
+  if (tab === 'rank') syncYear(state.rankYear);
   if (tab === 'causes') { $('development').value = 'all'; renderChoiceMenu('development', 'development'); updateProvinceOptions(); }
   drawDetailCountryList();
   await Promise.all([render(), fade]);
@@ -622,6 +631,7 @@ async function init() {
     $('view').innerHTML = '<div class="empty err">無法連線到 Python 後端。</div>';
     return;
   }
+  try { state.births = await getJSON('/births.json'); } catch (e) { state.births = {}; }
   try { state.provinces = await getJSON('/provinces.json'); } catch (e) { state.provinces = {}; }
   try { state.provincialCauses = await getJSON('/provincial-causes.json'); } catch (e) { state.provincialCauses = {}; }
   const ys = state.meta.years;

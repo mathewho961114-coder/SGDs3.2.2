@@ -281,3 +281,13 @@ input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
 @supports (corner-shape: squircle){
   *:not(.sw):not(.causes-pie){corner-shape:squircle}
 }
+
+/* 單年排名與鎖定的起始年份 */
+.rank-mode .trend-country { display: none; }
+.rank-list .bar { grid-template-columns: minmax(155px, 220px) minmax(50px, 1fr) minmax(60px, auto); gap: 12px; margin: 0 0 18px; font-size: 18px; }
+.rank-country { display: flex; flex-direction: column; gap: 3px; }
+.rank-country small { color: var(--muted); font-size: 13px; font-weight: normal; }
+.rank-list .bar b { font-size: 22px; }
+.dual-range input[type=range]:disabled::-webkit-slider-thumb { cursor: default; pointer-events: none; }
+.dual-range input[type=range]:disabled::-moz-range-thumb { cursor: default; pointer-events: none; }
+@media (max-width: 600px) { .rank-list .bar { grid-template-columns: minmax(120px, 155px) minmax(30px, 1fr) auto; gap: 8px; font-size: 16px; } .rank-list .bar b { font-size: 19px; } }
