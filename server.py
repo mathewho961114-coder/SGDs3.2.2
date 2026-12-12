@@ -70,7 +70,7 @@ def load_data():
 
 
 VALUES, CI = load_data()
-YEARS = sorted({y for by_year in VALUES.values() for y in by_year})
+YEARS = sorted(set(range(1945, 1951)) | {y for by_year in VALUES.values() for y in by_year})
 snapshot_path = BASE / "who_snapshot.json"
 snapshot = {}
 if snapshot_path.exists():
