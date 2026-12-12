@@ -296,5 +296,5 @@ input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
 .single-year-mode .range-control { display: none; }
 .single-year-mode .single-year-control { display: block; }
 
-html { overflow-y: auto; scrollbar-gutter: stable; }
+html { overflow-y: auto; scrollbar-gutter: stable; background: linear-gradient(to bottom, #153e4c 0, #153e4c var(--hero-height, 0px), var(--bg) var(--hero-height, 0px), var(--bg) 100%); }
 .tbl .mortality-value { font-size: 18px; font-weight: 600; }

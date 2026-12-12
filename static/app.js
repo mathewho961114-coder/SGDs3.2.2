@@ -653,4 +653,12 @@ async function init() {
   bindDetailSelectionEvents();
   bindEvents(); drawList(); render();
 }
+// Match the reserved scrollbar gutter to the header and page backgrounds.
+const hero = document.querySelector('.hero');
+if (hero) {
+  const updateHeroHeight = () => document.documentElement.style.setProperty('--hero-height', `${hero.offsetTop + hero.offsetHeight}px`);
+  updateHeroHeight();
+  if (window.ResizeObserver) new ResizeObserver(updateHeroHeight).observe(hero);
+  else window.addEventListener('resize', updateHeroHeight);
+}
 init();
