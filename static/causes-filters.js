@@ -22,6 +22,10 @@ function weeklyCauses(data) {
       return match ? {cause:row.cause, value:Number(match[1]), unit:'%'} : null;
     });
     if (values.some(row => !row)) return result;
+  } else if (data.source_kind === 'WHO_MDB' && data.age_format === 'early_late' && data.unit !== '%') {
+    values = data.rows.map(row => ({cause:row.cause, parts:row.age_values}));
+    if (values.some(row => !Array.isArray(row.parts) || row.parts.length !== 2 || row.parts.some(n => typeof n !== 'number' || !Number.isFinite(n) || n < 0))) return result;
+    values = values.map(row => ({cause:row.cause, value:row.parts[0]}));
   } else if (['WHO_MDB', 'SC_DPH', 'QFCC_NATURAL'].includes(data.source_kind) && data.unit !== '%') {
     values = data.rows.map(row => ({cause:row.cause, parts:row.age_values}));
     if (values.some(row => !Array.isArray(row.parts) || row.parts.length !== 3 || row.parts.some(n => typeof n !== 'number' || !Number.isFinite(n) || n < 0))) return result;

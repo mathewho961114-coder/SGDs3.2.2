@@ -253,6 +253,19 @@ select,input[type=search],.dbtn{background-color:var(--card);border-color:var(--
 .year-range label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
 .year-range output{font-weight:700;color:var(--ink)}
 input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
+.range-labels{display:flex;justify-content:space-between;gap:12px}
+.range-labels label{display:flex;flex-direction:column;gap:2px}
+.range-labels label:last-child{text-align:right;align-items:flex-end}
+.dual-range{position:relative;height:32px;margin:2px 9px;--range-start:0%;--range-end:100%}
+.dual-range::before{content:"";position:absolute;top:13px;left:0;right:0;height:6px;border-radius:99px;background:linear-gradient(to right,var(--line) 0,var(--line) var(--range-start),var(--blue) var(--range-start),var(--blue) var(--range-end),var(--line) var(--range-end),var(--line) 100%)}
+.dual-range input[type=range]{position:absolute;inset:0;width:100%;height:32px;margin:0;appearance:none;background:transparent;pointer-events:none}
+.dual-range input[type=range]::-webkit-slider-runnable-track{height:6px;background:transparent}
+.dual-range input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;margin-top:-7px;border:2px solid var(--blue);border-radius:50%;background:var(--card);box-shadow:0 1px 4px #0003;pointer-events:auto;cursor:grab}
+.dual-range input[type=range]::-moz-range-track{height:6px;background:transparent}
+.dual-range input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid var(--blue);border-radius:50%;background:var(--card);pointer-events:auto;cursor:grab}
+.dual-range input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:5px}
+/* A sticky sidebar can otherwise trap the bottom of an open menu off-screen. */
+.side:has(.ddp:not([hidden])){position:relative;top:auto}
 .week-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0}
 .week-tabs .btn{border:0;background:transparent;white-space:nowrap}
 .week-tabs .btn[aria-selected=true]{background:var(--soft);color:var(--navy);box-shadow:inset 0 0 0 1px var(--line)}

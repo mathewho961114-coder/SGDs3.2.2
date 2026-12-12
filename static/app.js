@@ -396,11 +396,6 @@ function updateDetailYearOptions() {
   select.innerHTML = detailYearOptions(availableYears);
   select.value = state.recYear;
   $('rec-year-button').disabled = select.disabled;
-  const slider = $('rec-year-slider');
-  slider.min = state.meta.years[0];
-  slider.max = state.meta.years[state.meta.years.length - 1];
-  slider.value = state.recYear || slider.max;
-  $('rec-year-slider-value').textContent = slider.value;
   renderChoiceMenu('rec-year', 'rec-year');
 }
 
@@ -434,6 +429,13 @@ function bindChoiceMenu(prefix, selectId) {
 function updateRangeLabels() {
   $('from-value').textContent = state.from;
   $('to-value').textContent = state.to;
+  const min = Number($('from').min), max = Number($('to').max);
+  const percent = year => max === min ? 0 : (year - min) / (max - min) * 100;
+  const track = document.querySelector('.dual-range');
+  track.style.setProperty('--range-start', `${percent(state.from)}%`);
+  track.style.setProperty('--range-end', `${percent(state.to)}%`);
+  $('from').style.zIndex = state.from === max ? 3 : 2;
+  $('to').style.zIndex = state.to === min ? 3 : 2;
 }
 
 function markDetailContextLoading() {
@@ -498,9 +500,13 @@ function bindEvents() {
   bindChoiceMenu('development', 'development');
   bindChoiceMenu('province', 'province');
   bindChoiceMenu('rec-year', 'rec-year');
-  $('rec-year-slider').oninput = event => {
-    $('rec-year').value = event.target.value;
-    $('rec-year').dispatchEvent(new Event('change'));
+  $('province-clear').onclick = () => {
+    $('province').value = '';
+    renderChoiceMenu('province', 'province');
+    $('province-panel').hidden = true;
+    $('province-button').setAttribute('aria-expanded', 'false');
+    $('province-button').focus();
+    render();
   };
   $('development').onchange = () => {
     const group = $('development').value;

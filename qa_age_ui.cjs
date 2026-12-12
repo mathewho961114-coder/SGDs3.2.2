@@ -31,8 +31,7 @@ const assert=(v,msg)=>{if(!v)throw Error(msg)};const sleep=ms=>new Promise(r=>se
   await page.locator('#rec-year-button').click();
   const years=await page.locator('#rec-year-list').evaluate(el=>({height:el.clientHeight,scroll:el.scrollHeight,row:el.querySelector('label').getBoundingClientRect().height}));
   assert(years.scroll>years.height && years.height<=years.row*8,'year menu max eight choices');
-  await page.locator('#rec-year-slider').focus();await page.locator('#rec-year-slider').press('Home');await page.locator('#rec-year-slider').press('End');
-  assert(await page.locator('#rec-year-slider-value').textContent()==='2025','year slider works');
+  assert(await page.locator('#rec-year-slider').count()===0,'single-year selector has no slider');
   await page.locator('#rec-year-list input[value="2020"]').check();
   await page.waitForSelector('.weekly-section .weekly-list',{timeout:10000});
   assert(await page.locator('.week-tabs [role=tab]').count()===4,'four age tabs');
