@@ -32,7 +32,7 @@ async function getJSON(url) {
 const fmt = v => v == null ? '—' : v.toFixed(2);
 const regions = () => state.meta.regions;
 const visible = () => regions().filter(r => state.sel.has(r.name));
-const query = () => `codes=${visible().map(r => r.code).join(',')}&from=${state.from}&to=${state.to}`;
+const query = () => `codes=${visible().map(r => r.code).join(',')}&from=${state.tab === 'table' ? state.rankYear : state.from}&to=${state.tab === 'table' ? state.rankYear : state.to}`;
 const chartWidth = () => Math.max(280, Math.round(($('view').clientWidth || 760) - 32));
 const color = name => `hsl(${(regions().findIndex(r => r.name === name) * 137.5 + 200) % 360 | 0} 62% 45%)`;
 
@@ -68,13 +68,7 @@ async function render() {
   document.querySelector('.wrap').classList.toggle('detail-mode', state.tab === 'official' || state.tab === 'causes');
   document.querySelector('.wrap').classList.toggle('causes-mode', state.tab === 'causes');
   document.querySelector('.wrap').classList.toggle('rank-mode', state.tab === 'rank');
-  const fixedStart = state.tab === 'rank' || state.tab === 'table';
-  $('from').disabled = fixedStart;
-  if (fixedStart && state.from !== 1945) {
-    state.from = 1945;
-    $('from').value = 1945;
-    updateRangeLabels();
-  }
+  document.querySelector('.wrap').classList.toggle('single-year-mode', state.tab === 'rank' || state.tab === 'table');
   const view = $('view');
   if ((state.tab === 'chart' || state.tab === 'table') && !state.sel.size) {
     view.innerHTML = '<div class="empty">請先從左側「國家／地區」下拉選單勾選要查詢的地區。</div>';
@@ -142,7 +136,6 @@ async function render() {
     } else {
       const d = await getJSON('/api/series?' + query());
       html = tableHTML(d);
-      after = () => { $('ys').onclick = () => { state.asc = !state.asc; render(); }; };
     }
     if (my !== token) return;
     view.innerHTML = html;
@@ -305,7 +298,7 @@ function tableHTML(d) {
     const s = d.series[r.code], ci = s?.ci[y];
     return `<td>${fmt(s?.values[y])}${s?.values[y] != null ? `<br><small>${ci ? `95% 區間 ${fmt(ci[0])}–${fmt(ci[1])}` : '無區間'}</small>` : ''}</td>`;
   };
-  return `<div class="tbl"><table><thead><tr><th><button id="ys" style="all:unset;cursor:pointer" aria-label="切換年份排序">年份 ${state.asc ? '▲' : '▼'}</button></th>${ents.map(r => `<th>${r.name}</th>`).join('')}</tr></thead>` +
+  return `<div class="tbl"><table><thead><tr><th>年份</th>${ents.map(r => `<th>${r.name}</th>`).join('')}</tr></thead>` +
     `<tbody>${ys.map(y => `<tr><td>${y}</td>${ents.map(r => cell(r, y)).join('')}</tr>`).join('')}</tbody></table></div>` +
     `<p class="note">單位：每 1,000 名活產；區間為 95% 不確定區間；「—」表示資料集無此觀測值。台灣、澳門為地方官方統計，與 WHO 模型估計不完全可比。</p>`;
 }
@@ -497,6 +490,7 @@ function bindDetailSelectionEvents() {
 // A single-year choice is shared; the chart retains its starting year.
 function syncYear(year) {
   state.rankYear = year;
+  $('single-year').value = String(year);
   state.recYear = String(year);
   state.to = year;
   if (state.from > year) state.from = year;
@@ -603,6 +597,7 @@ function bindEvents() {
   $('q').oninput = drawList;
   $('all').onclick = () => { regions().forEach(r => state.sel.add(r.name)); syncCountryFromChart(); drawList(); render(); };
   $('none').onclick = () => { state.sel.clear(); syncCountryFromChart(); drawList(); render(); };
+  $('single-year').onchange = e => { syncYear(+e.target.value); render(); };
   $('from').oninput = () => { state.from = +$('from').value; if (state.from > state.to) syncYear(state.from); updateRangeLabels(); render(); };
   $('to').oninput = () => { syncYear(+$('to').value); render(); };
   $('csv').onclick = () => {                      // CSV 由 Python 產生
@@ -635,6 +630,8 @@ async function init() {
   try { state.provinces = await getJSON('/provinces.json'); } catch (e) { state.provinces = {}; }
   try { state.provincialCauses = await getJSON('/provincial-causes.json'); } catch (e) { state.provincialCauses = {}; }
   const ys = state.meta.years;
+  $('single-year').innerHTML = ys.slice().reverse().map(y => `<option value="${y}">${y}</option>`).join('');
+  $('single-year').value = String(state.meta.rank_year);
   state.from = ys[0]; state.to = ys[ys.length - 1]; state.rankYear = state.meta.rank_year;
   state.recCode = '';
   state.recYear = '';

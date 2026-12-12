@@ -291,3 +291,7 @@ input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
 .dual-range input[type=range]:disabled::-webkit-slider-thumb { cursor: default; pointer-events: none; }
 .dual-range input[type=range]:disabled::-moz-range-thumb { cursor: default; pointer-events: none; }
 @media (max-width: 600px) { .rank-list .bar { grid-template-columns: minmax(120px, 155px) minmax(30px, 1fr) auto; gap: 8px; font-size: 16px; } .rank-list .bar b { font-size: 19px; } }
+
+.single-year-control { display: none; }
+.single-year-mode .range-control { display: none; }
+.single-year-mode .single-year-control { display: block; }
