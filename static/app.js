@@ -491,6 +491,7 @@ function bindDetailSelectionEvents() {
 function syncYear(year) {
   state.rankYear = year;
   $('single-year').value = String(year);
+  renderChoiceMenu('single-year', 'single-year');
   state.recYear = String(year);
   state.to = year;
   if (state.from > year) state.from = year;
@@ -564,6 +565,7 @@ async function switchTab(tab) {
 
 // ── 事件 ─────────────────────────────────────────
 function bindEvents() {
+  bindChoiceMenu('single-year', 'single-year');
   bindChoiceMenu('development', 'development');
   bindChoiceMenu('province', 'province');
   bindChoiceMenu('rec-year', 'rec-year');
