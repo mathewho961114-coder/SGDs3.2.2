@@ -295,3 +295,6 @@ input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
 .single-year-control { display: none; }
 .single-year-mode .range-control { display: none; }
 .single-year-mode .single-year-control { display: block; }
+
+html { overflow-y: auto; scrollbar-gutter: stable; }
+.tbl .mortality-value { font-size: 18px; font-weight: 600; }
