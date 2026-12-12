@@ -40,7 +40,7 @@ function provincialReferenceHTML(code, province) {
   return periods.map(d => {
     const table = d.rows.map(row => `<tr><td>${escapeHTML(row.cause)}</td><td>${escapeHTML(row.age_values[0])}</td><td>${escapeHTML(row.age_values[1])}</td><td>${escapeHTML(row.age_values[2])}</td><td>${escapeHTML(row.value)}</td></tr>`).join('');
     const cards = weeklyLeaders(d).map(group => `<article class="week-card"><h4>${escapeHTML(group.label)}</h4>${group.leaders ? group.leaders.map(row => `<p>${escapeHTML(row.cause)}：<strong>${escapeHTML(row.value)} 人</strong></p>`).join('') : '<p>資料不足，無法確認主要死因及死亡人數。</p>'}</article>`).join('');
-    return `<section class="age-unavailable"><h3>跨年參考：${escapeHTML(d.period)}</h3><p>${escapeHTML(d.source_note)}</p><div class="tbl"><table><thead><tr><th>自然死因類別</th><th>未滿 1 天</th><th>1–6 天</th><th>7–27 天</th><th>0–27 天</th></tr></thead><tbody>${table}</tbody></table></div><h4>各日齡組主要自然死因</h4><div class="week-grid">${cards}</div><p class="note">資料僅有 7–27 天合計，不能拆分後三週。<a href="${escapeHTML(d.source)}" target="_blank" rel="noopener noreferrer">昆士蘭州官方報告表 2.1</a></p></section>`;
+    return `<section class="age-unavailable"><h3>跨年參考：${escapeHTML(d.period)}</h3><p>${escapeHTML(d.source_note)}</p><div class="tbl"><table><thead><tr><th>自然死因類別</th><th>未滿 1 天</th><th>1–6 天</th><th>7–27 天</th><th>0–27 天</th></tr></thead><tbody>${table}</tbody></table></div><h4>各日齡組主要自然死因</h4><div class="week-grid">${cards}</div><p class="note">資料僅有 7–27 天合計，不能拆分後三週。</p></section>`;
   }).join('');
 }
 
@@ -100,11 +100,17 @@ async function render() {
       const ageNote = d.age_note || (isCDC ? '表格列出各死因在 0–6 天及 7–27 天的加權人數；資料未提供逐日明細，無法計算實際平均日齡及最小、最大日齡。' : isMDB ? '表格列出各死因在出生當天、1–6 天、7–27 天的登記人數。分組資料無法計算實際平均日齡及最小、最大日齡。' : '目前資料沒有逐日死亡人數，因此無法計算平均或極值，也無法繪製天數分布圓餅圖。');
       const ageRows = d.age_rows || (isMDB ? ['出生當天','出生後 1–6 天','出生後 7–27 天'].map((cause, i) => ({cause, value:d.age_totals[i]})) : []);
       const ageChart = ageRows.length ? causesPieHTML(ageRows, '出生後天數區間', d.age_unit || '人') : '';
-      const links = d.source_links || [{url:d.source,title:isCDC ? 'CDC 原始資料表（第 77 頁）' : isMDB ? 'WHO Mortality Database 原始資料與使用條件' : 'WHO 指標說明與資料來源'}];
+      const estimate = d.neonatal_total_estimate;
+      const estimateNote = estimate ? `<p class="note">WHO 估計的 0–27 天新生兒死亡總人數：${escapeHTML(estimate.value)} 人${estimate.low != null && estimate.high != null ? `（不確定區間 ${escapeHTML(estimate.low)}–${escapeHTML(estimate.high)} 人）` : ''}。這是模型估計，與上方死因登記資料來源和口徑可能不同，不能直接相加，也未提供逐週死因。</p>` : '';
+      const links = [...(d.source_links || []), ...(d.source ? [{url:d.source,title:isCDC ? 'CDC 原始資料' : isMDB ? 'WHO Mortality Database 原始資料與使用條件' : '原始資料來源'}] : []), ...(!province && estimate ? [{url:estimate.source,title:'WHO 新生兒死亡總人數指標說明'},{url:estimate.api,title:'WHO 新生兒死亡總人數 API'}] : []), ...(province ? (state.provincialCauses[state.recCode]?.[province]?._periods || []).map(item => ({url:item.source,title:'跨年參考資料：' + item.period})) : [])];
+      const seenLinks = new Set();
+      const validLinks = links.filter(link => { if (!link?.url || !/^https?:\/\//i.test(link.url) || seenLinks.has(link.url)) return false; seenLinks.add(link.url); return true; });
+      const linkBox = `<section class="age-unavailable"><h3>連結</h3>${validLinks.length ? `<ul>${validLinks.map(link => `<li><a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.title || '資料來源')}</a></li>`).join('')}</ul>` : '<p>目前沒有提供此資料的來源連結。</p>'}</section>`;
       const groups = weeklyCauses(d);
       const place = province ? `${name}・${$('province').selectedOptions[0].textContent}` : name;
-      view.innerHTML = `<h2>${escapeHTML(place)}・${escapeHTML(state.recYear)} 新生兒死亡原因</h2><p class="note">${escapeHTML(sourceNote)}</p><h3>死亡原因分布</h3>${weeklySectionHTML(groups)}${content}<section class="age-unavailable"><h3>出生後天數分布</h3><p>${escapeHTML(ageNote)}</p>${ageChart}</section><p class="note">${links.map(link => `<a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.title)}</a>`).join(' · ')}</p>${province ? provincialReferenceHTML(state.recCode, province) : ''}`;
+      view.innerHTML = `<h2>${escapeHTML(place)}・${escapeHTML(state.recYear)} 新生兒死亡原因</h2><p class="note">${escapeHTML(sourceNote)}</p><h3>死亡原因分布</h3>${weeklySectionHTML(groups)}${content}<section class="age-unavailable"><h3>出生後天數分布</h3><p>${escapeHTML(ageNote)}</p>${ageChart}${!province ? estimateNote : ''}</section>${province ? provincialReferenceHTML(state.recCode, province) : ''}${linkBox}`;
       bindWeeklyButtons(view, groups);
+      animateVisibleHeadings(view);
       return;
     } else if (state.tab === 'official') {
       view.innerHTML = '<div class="empty" role="status">正在載入官方資料…</div>';
@@ -116,6 +122,7 @@ async function render() {
       if (my !== token) return;
       view.innerHTML = officialConditionsHTML(d);
       updateDetailContext(d);
+      animateVisibleHeadings(view);
       return;
     } else if (state.tab === 'chart') {
       const d = await getJSON('/api/series?' + query());
@@ -132,6 +139,7 @@ async function render() {
     if (my !== token) return;
     view.innerHTML = html;
     after();
+    animateVisibleHeadings(view);
   } catch (e) {
     if (my === token) {
       if ((state.tab === 'official' || state.tab === 'causes') && $('rec-source-note')) {
@@ -408,33 +416,12 @@ function renderChoiceMenu(prefix, selectId) {
   $(`${prefix}-list`).innerHTML = options.map(option => `<label title="${escapeHTML(option.textContent)}"><input type="radio" name="${prefix}-choice" value="${escapeHTML(option.value)}" ${option.selected ? 'checked' : ''}><span>${escapeHTML(option.textContent)}</span></label>`).join('') || '<div class="empty">沒有符合的結果</div>';
 }
 
-// Place the current choice over the control, scrolling the list when needed.
-function alignMenu(button, panel) {
-  const list = panel.querySelector('.clist');
-  if (!list) return;
-  const chosen = list.querySelector('input:checked')?.closest('label') || list.querySelector('label');
-  const rect = button.getBoundingClientRect();
-  panel.style.position = 'fixed';
-  panel.style.width = `${rect.width}px`;
-  panel.style.left = `${Math.max(4, Math.min(rect.left, innerWidth - rect.width - 4))}px`;
-  panel.style.top = '0px';
-  if (chosen) {
-    list.scrollTop = Math.max(0, chosen.offsetTop - list.offsetTop - list.clientHeight / 2 + chosen.offsetHeight / 2);
-    const offset = chosen.getBoundingClientRect().top - panel.getBoundingClientRect().top;
-    let top = rect.top + (rect.height - chosen.offsetHeight) / 2 - offset;
-    const clamped = Math.max(4, Math.min(top, innerHeight - panel.offsetHeight - 4));
-    panel.style.top = `${clamped}px`;
-    list.scrollTop += clamped - top;
-  } else {
-    panel.style.top = `${Math.max(4, Math.min(rect.top, innerHeight - panel.offsetHeight - 4))}px`;
-  }
-}
 const menuCleanups = new Map();
 function bindChoiceMenu(prefix, selectId) {
   const button = $(`${prefix}-button`), panel = $(`${prefix}-panel`), wrap = $(`${prefix}-wrap`);
   menuCleanups.get(prefix)?.();
   const close = () => { panel.hidden = true; button.setAttribute('aria-expanded', 'false'); };
-  button.onclick = () => { const open = panel.hidden; panel.hidden = !open; button.setAttribute('aria-expanded', String(open)); if (open) { alignMenu(button, panel); $(`${prefix}-search`)?.focus({preventScroll:true}); } };
+  button.onclick = () => { const open = panel.hidden; panel.hidden = !open; button.setAttribute('aria-expanded', String(open)); if (open) $(`${prefix}-search`)?.focus({preventScroll:true}); };
   if ($(`${prefix}-search`)) $(`${prefix}-search`).oninput = () => renderChoiceMenu(prefix, selectId);
   $(`${prefix}-list`).onclick = event => {
     if (!event.target.matches('input[type="radio"]')) return;
@@ -520,6 +507,32 @@ function syncCountryFromChart() {
   updateDetailYearOptions();
 }
 
+function animateVisibleHeadings(view) {
+  if (view.style.visibility !== 'hidden' && !matchMedia('(prefers-reduced-motion: reduce)').matches) animateShortHeadings(view);
+}
+
+// Animate only short, plain-text page headings. The original accessible name
+// stays stable while the visual characters settle from left to right.
+function animateShortHeadings(view) {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const headings = [...view.querySelectorAll('h2,h3,h4')].filter(h => !h.children.length && [...h.textContent.trim()].length > 0 && [...h.textContent.trim()].length <= 20).slice(0, 4);
+  for (const heading of headings) {
+    const original = heading.textContent, chars = [...original], span = document.createElement('span');
+    heading.setAttribute('aria-label', original);
+    span.setAttribute('aria-hidden', 'true'); heading.replaceChildren(span);
+    const begin = performance.now(), duration = 650;
+    const step = now => {
+      if (!heading.isConnected) return;
+      const progress = Math.min(1, (now - begin) / duration);
+      const settled = Math.floor(progress * chars.length);
+      span.textContent = chars.map((ch, i) => i < settled || /\s/.test(ch) ? ch : alphabet[Math.floor(Math.random() * alphabet.length)]).join('');
+      if (progress < 1) requestAnimationFrame(step);
+      else { heading.textContent = original; heading.removeAttribute('aria-label'); }
+    };
+    requestAnimationFrame(step);
+  }
+}
+
 let transitionId = 0;
 async function switchTab(tab) {
   if (tab === state.tab) return;
@@ -527,22 +540,23 @@ async function switchTab(tab) {
   const previous = document.querySelector('.old-view');
   const old = (previous || view).cloneNode(true);
   previous?.remove();
-  old.style.visibility = 'visible';
-  old.removeAttribute('id'); old.classList.add('old-view');
+  old.style.visibility = 'visible'; old.removeAttribute('id'); old.classList.add('old-view');
   const bounds = view.getBoundingClientRect();
   Object.assign(old.style, {position:'fixed', left:`${bounds.left}px`, top:`${bounds.top}px`, width:`${bounds.width}px`, height:`${bounds.height}px`, overflow:'hidden', pointerEvents:'none', zIndex:'5', background:getComputedStyle(view).backgroundColor});
-  document.body.appendChild(old);
-  view.style.visibility = 'hidden';
+  document.body.appendChild(old); view.style.visibility = 'hidden';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Respond immediately, retaining a faint image until slow requests finish.
+  const fade = reduce ? Promise.resolve() : old.animate([{opacity:1,transform:'translateY(0)'},{opacity:.22,transform:'translateY(-8px)'}], {duration:180,easing:'ease-in',fill:'forwards'}).finished;
   state.tab = tab;
   if (tab === 'causes') { $('development').value = 'all'; renderChoiceMenu('development', 'development'); updateProvinceOptions(); }
   drawDetailCountryList();
-  await render();
-  if (id !== transitionId) { old.remove(); return; }
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) await old.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-8px)'}], {duration:180,easing:'ease-in',fill:'forwards'}).finished;
+  await Promise.all([render(), fade]);
   if (id !== transitionId) { old.remove(); return; }
   old.remove(); view.style.visibility = '';
-  if (!reduce) view.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}], {duration:220,easing:'ease-out'});
+  if (!reduce) {
+    view.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}], {duration:220,easing:'ease-out'});
+    animateShortHeadings(view);
+  }
 }
 
 // ── 事件 ─────────────────────────────────────────
@@ -570,7 +584,7 @@ function bindEvents() {
   const dp = $('ddp'), db = $('dd'), tog = o => { dp.hidden = !o; db.setAttribute('aria-expanded', o); };
   const recPanel = $('rec-country-panel'), recButton = $('rec-country-button');
   const showRec = open => { recPanel.hidden = !open; recButton.setAttribute('aria-expanded', String(open)); };
-  recButton.onclick = () => { showRec(recPanel.hidden); if (!recPanel.hidden) { alignMenu(recButton, recPanel); $('rec-country-search').focus({preventScroll:true}); } };
+  recButton.onclick = () => { showRec(recPanel.hidden); if (!recPanel.hidden) $('rec-country-search').focus({preventScroll:true}); };
   $('rec-country-search').oninput = drawDetailCountryList;
   $('rec-country-list').onchange = event => { $('rec-country').value = event.target.value; $('rec-country').dispatchEvent(new Event('change')); showRec(false); recButton.focus(); };
   $('rec-country-clear').onclick = () => { $('rec-country').value = ''; $('rec-country').dispatchEvent(new Event('change')); showRec(false); recButton.focus(); };
@@ -587,7 +601,7 @@ function bindEvents() {
     a.href = '/api/export.csv?' + query(); a.download = 'unicef-neonatal-mortality.csv'; a.click();
   };
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-  db.onclick = () => { tog(dp.hidden); if (!dp.hidden) { alignMenu(db, dp); $('q').focus({preventScroll:true}); } };
+  db.onclick = () => { tog(dp.hidden); if (!dp.hidden) $('q').focus({preventScroll:true}); };
   document.addEventListener('click', e => { if (!$('ddw').contains(e.target)) tog(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dp.hidden) { tog(false); db.focus(); } });
   let lastW = 0, rt;
