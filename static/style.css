@@ -273,3 +273,11 @@ input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
 .weekly-list th,.weekly-list td{white-space:normal}
 .weekly-list td:last-child,.weekly-list th:last-child{min-width:120px}
 .pie-legend{max-height:320px;overflow-y:auto}
+
+/* Menus align their selected row with the triggering control. */
+.ddp{z-index:1000;box-sizing:border-box;max-height:calc(100vh - 8px)}
+.ddp .clist{max-height:min(352px,calc(100vh - 160px))}
+.rank-year-wrap{max-width:160px}
+@supports (corner-shape: squircle){
+  *:not(.sw):not(.causes-pie){corner-shape:squircle}
+}
