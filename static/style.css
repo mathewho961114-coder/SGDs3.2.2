@@ -296,5 +296,11 @@ input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
 .single-year-mode .range-control { display: none; }
 .single-year-mode .single-year-control { display: block; }
 
-html { overflow-y: auto; scrollbar-gutter: stable; background: linear-gradient(to bottom, #153e4c 0, #153e4c var(--hero-height, 0px), var(--bg) var(--hero-height, 0px), var(--bg) 100%); }
+html { overflow-y: auto; scrollbar-gutter: stable; background-color: var(--bg); background-image: linear-gradient(to bottom, #153e4c 0, #153e4c var(--hero-height, 0px), var(--bg) var(--hero-height, 0px)); background-repeat: no-repeat; background-size: 100% max(100%, 100vh); }
+body { min-height: 100vh; }
+.range-control { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px; }
+.range-control label[for="range-from-button"] { grid-column: 1; grid-row: 1; }
+.range-control label[for="range-to-button"] { grid-column: 2; grid-row: 1; }
+#range-from-wrap { grid-column: 1; grid-row: 2; min-width: 0; }
+#range-to-wrap { grid-column: 2; grid-row: 2; min-width: 0; }
 .tbl .mortality-value { font-size: 18px; font-weight: 600; }
