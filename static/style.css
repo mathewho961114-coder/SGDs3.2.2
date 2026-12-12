@@ -296,8 +296,7 @@ input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
 .single-year-mode .range-control { display: none; }
 .single-year-mode .single-year-control { display: block; }
 
-html { overflow-y: auto; scrollbar-gutter: auto; background: var(--bg); }
-.wrap, .hero-inner { position: relative; left: calc(var(--scrollbar-compensation, 0px) / -2); width: calc(100% - var(--scrollbar-compensation, 0px)); }
+html { overflow-y: auto; scrollbar-gutter: stable; background: var(--bg); }
 body { min-height: 100vh; }
 .range-control { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px; }
 .range-control label[for="range-from-button"] { grid-column: 1; grid-row: 1; }
