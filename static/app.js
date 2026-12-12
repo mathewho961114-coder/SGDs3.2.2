@@ -653,12 +653,29 @@ async function init() {
   bindDetailSelectionEvents();
   bindEvents(); drawList(); render();
 }
-// Match the reserved scrollbar gutter to the header and page backgrounds.
-const hero = document.querySelector('.hero');
-if (hero) {
-  const updateHeroHeight = () => document.documentElement.style.setProperty('--hero-height', `${hero.offsetTop + hero.offsetHeight}px`);
-  updateHeroHeight();
-  if (window.ResizeObserver) new ResizeObserver(updateHeroHeight).observe(hero);
-  else window.addEventListener('resize', updateHeroHeight);
+// Keep centred content in place without reserving a browser scrollbar gutter.
+function setupScrollbarCompensation() {
+  const root = document.documentElement;
+  function update() {
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;visibility:hidden;width:100px;height:100px;overflow:scroll;top:-9999px';
+    document.body.appendChild(probe);
+    const scrollbarWidth = probe.offsetWidth - probe.clientWidth;
+    probe.remove();
+    const occupiedWidth = Math.max(0, window.innerWidth - root.clientWidth);
+    const compensation = Math.max(0, scrollbarWidth - occupiedWidth);
+    const value = `${compensation}px`;
+    if (root.style.getPropertyValue('--scrollbar-compensation') !== value) root.style.setProperty('--scrollbar-compensation', value);
+  }
+  let frame;
+  const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); };
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(schedule);
+    observer.observe(root);
+    observer.observe(document.body);
+  }
+  window.addEventListener('resize', schedule);
+  update();
 }
+setupScrollbarCompensation();
 init();
