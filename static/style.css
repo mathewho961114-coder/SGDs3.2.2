@@ -308,3 +308,18 @@ body { min-height: 100vh; }
 #range-from-wrap { grid-column: 1; grid-row: 2; min-width: 0; }
 #range-to-wrap { grid-column: 2; grid-row: 2; min-width: 0; }
 .tbl .mortality-value { font-size: 18px; font-weight: 600; }
+
+/* Keep four-digit years readable when the range controls share a row. */
+#range-from-panel, #range-to-panel {
+  position: absolute;
+  width: max(100%, 180px);
+  max-width: calc(100vw - 36px);
+  right: auto;
+  margin-top: 0;
+}
+#range-to-panel { left: auto; right: 0; }
+#range-from-list label span, #range-to-list label span {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
