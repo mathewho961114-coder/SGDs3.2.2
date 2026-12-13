@@ -1,0 +1,212 @@
+{
+  "format": "province-neonatal-cause-weekly-provisional-v1",
+  "country_code": "USA",
+  "area_code": "US-LA",
+  "area_name": "路易斯安那州",
+  "year": 2004,
+  "source_agency": "Louisiana Office of Public Health, State Center for Health Statistics",
+  "source_title": "2004 Vital Statistics Report, Table 6.9",
+  "source_url": "https://ldh.la.gov/assets/oph/Center-RS/healthstats/2004_VSR.pdf#page=118",
+  "status": "provisional_source_page_unavailable",
+  "verification_note": "依搜尋引擎擷取之官方 PDF 文字整理；官方網站對瀏覽器回傳阻擋頁，原始版面尚未核對。各列逐齡人數與原表一歲以下人數合計相符，但仍可能有文字辨識或分類錯誤。供待核對研究使用，尚不可視為最終資料或接入系統。",
+  "age_groups": [
+    "0–6 天",
+    "7–13 天",
+    "14–20 天",
+    "21–27 天"
+  ],
+  "first_week_calculation": "原表 LT 1 日加 1–6 日",
+  "population": "ALL，未分性別與族群",
+  "counts": [
+    {
+      "code": "ALL",
+      "cause": "所有死因",
+      "first_day": 228,
+      "days_1_6": 84,
+      "weekly_counts": [
+        312,
+        44,
+        35,
+        17
+      ],
+      "days_28_364": 270,
+      "infant_total": 678
+    },
+    {
+      "code": "P35-P39",
+      "cause": "特發於周產期的感染",
+      "first_day": 4,
+      "days_1_6": 2,
+      "weekly_counts": [
+        6,
+        3,
+        4,
+        4
+      ],
+      "days_28_364": 0,
+      "infant_total": 17
+    },
+    {
+      "code": "P36",
+      "cause": "新生兒細菌性敗血症",
+      "first_day": 3,
+      "days_1_6": 2,
+      "weekly_counts": [
+        5,
+        3,
+        3,
+        3
+      ],
+      "days_28_364": 0,
+      "infant_total": 14
+    },
+    {
+      "code": "P50-P52,P54",
+      "cause": "新生兒出血",
+      "first_day": 4,
+      "days_1_6": 2,
+      "weekly_counts": [
+        6,
+        3,
+        2,
+        0
+      ],
+      "days_28_364": 1,
+      "infant_total": 12
+    },
+    {
+      "code": "Q00-Q99",
+      "cause": "先天畸形、變形及染色體異常",
+      "first_day": 36,
+      "days_1_6": 23,
+      "weekly_counts": [
+        59,
+        10,
+        13,
+        2
+      ],
+      "days_28_364": 41,
+      "infant_total": 125
+    },
+    {
+      "code": "P05",
+      "cause": "胎兒生長遲緩與營養不良",
+      "first_day": 0,
+      "days_1_6": 0,
+      "weekly_counts": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "days_28_364": 0,
+      "infant_total": 1
+    },
+    {
+      "code": "P07",
+      "cause": "與妊娠期短及低出生體重相關疾患",
+      "first_day": 100,
+      "days_1_6": 17,
+      "weekly_counts": [
+        117,
+        8,
+        2,
+        0
+      ],
+      "days_28_364": 6,
+      "infant_total": 133
+    },
+    {
+      "code": "P07.0,P07.2",
+      "cause": "極低出生體重或極度未成熟",
+      "first_day": 90,
+      "days_1_6": 17,
+      "weekly_counts": [
+        107,
+        6,
+        2,
+        0
+      ],
+      "days_28_364": 5,
+      "infant_total": 120
+    },
+    {
+      "code": "P07.1,P07.3",
+      "cause": "其他低出生體重或早產",
+      "first_day": 10,
+      "days_1_6": 0,
+      "weekly_counts": [
+        10,
+        2,
+        0,
+        0
+      ],
+      "days_28_364": 1,
+      "infant_total": 13
+    },
+    {
+      "code": "P20-P21",
+      "cause": "子宮內缺氧及出生窒息",
+      "first_day": 3,
+      "days_1_6": 4,
+      "weekly_counts": [
+        7,
+        2,
+        0,
+        0
+      ],
+      "days_28_364": 1,
+      "infant_total": 10
+    },
+    {
+      "code": "P20",
+      "cause": "子宮內缺氧",
+      "first_day": 2,
+      "days_1_6": 0,
+      "weekly_counts": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "days_28_364": 0,
+      "infant_total": 2
+    },
+    {
+      "code": "P21",
+      "cause": "出生窒息",
+      "first_day": 1,
+      "days_1_6": 4,
+      "weekly_counts": [
+        5,
+        2,
+        0,
+        0
+      ],
+      "days_28_364": 1,
+      "infant_total": 8
+    },
+    {
+      "code": "P22",
+      "cause": "新生兒呼吸窘迫",
+      "first_day": 9,
+      "days_1_6": 6,
+      "weekly_counts": [
+        15,
+        4,
+        1,
+        1
+      ],
+      "days_28_364": 3,
+      "infant_total": 24
+    }
+  ],
+  "limitations": [
+    "只轉錄部分死因，不能將這些列加總作全部死因。",
+    "P36 包含在 P35–P39 之中，兩列不得相加。",
+    "未收錄的死因或年份不代表零。",
+    "來源表述應重新核對死亡地與居住地口徑。",
+    "州政府發布資料，WHO 僅為系統檔案命名。",
+    "P07 子類與 P07、P20 與 P21 和 P20–P21 為重疊層級，不可重複加總。"
+  ]
+}

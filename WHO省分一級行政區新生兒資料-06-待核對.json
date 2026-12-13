@@ -1,0 +1,395 @@
+{
+  "format": "province-neonatal-cause-weekly-provisional-v1",
+  "country_code": "USA",
+  "area_code": "US-LA",
+  "area_name": "路易斯安那州",
+  "year": 2008,
+  "source_agency": "Louisiana Office of Public Health, State Center for Health Statistics",
+  "source_title": "2008 Louisiana Vital Statistics Report, Table 4.7",
+  "source_url": "https://ldh.la.gov/assets/oph/Center-RS/healthstats/statistics/vitalstatistics/docs/VitalStatisticsReport2008.pdf#page=98",
+  "population": "路易斯安那州居民，ALL，男女及族群合計",
+  "status": "provisional_source_page_unavailable",
+  "verification_note": "由搜尋引擎擷取的官方 PDF 表 4.7 文字整理。來源網站擋住瀏覽器，尚未對照原始版面；逐列年齡加總與一歲以下總數相符。",
+  "age_groups": [
+    "0–6 天",
+    "7–13 天",
+    "14–20 天",
+    "21–27 天"
+  ],
+  "first_week_calculation": "原表未滿一日加 1–6 日",
+  "counts": [
+    {
+      "code": "P01",
+      "cause": "母親妊娠併發症影響新生兒",
+      "first_day": 13,
+      "days_1_6": 2,
+      "weekly_counts": [
+        15,
+        1,
+        0,
+        0
+      ],
+      "days_28_364": 1,
+      "infant_total": 17
+    },
+    {
+      "code": "P01.1",
+      "cause": "胎膜早破影響新生兒",
+      "first_day": 11,
+      "days_1_6": 1,
+      "weekly_counts": [
+        12,
+        1,
+        0,
+        0
+      ],
+      "days_28_364": 1,
+      "infant_total": 14
+    },
+    {
+      "code": "P07",
+      "cause": "與妊娠期短及低出生體重相關疾患",
+      "first_day": 94,
+      "days_1_6": 17,
+      "weekly_counts": [
+        111,
+        3,
+        3,
+        1
+      ],
+      "days_28_364": 4,
+      "infant_total": 122
+    },
+    {
+      "code": "P07.0,P07.2",
+      "cause": "極低出生體重或極度未成熟",
+      "first_day": 82,
+      "days_1_6": 17,
+      "weekly_counts": [
+        99,
+        3,
+        2,
+        1
+      ],
+      "days_28_364": 2,
+      "infant_total": 107
+    },
+    {
+      "code": "P07.1,P07.3",
+      "cause": "其他低出生體重或早產",
+      "first_day": 12,
+      "days_1_6": 0,
+      "weekly_counts": [
+        12,
+        0,
+        1,
+        0
+      ],
+      "days_28_364": 2,
+      "infant_total": 15
+    },
+    {
+      "code": "P20-P21",
+      "cause": "子宮內缺氧及出生窒息",
+      "first_day": 1,
+      "days_1_6": 3,
+      "weekly_counts": [
+        4,
+        2,
+        0,
+        0
+      ],
+      "days_28_364": 0,
+      "infant_total": 6
+    },
+    {
+      "code": "P22",
+      "cause": "新生兒呼吸窘迫",
+      "first_day": 3,
+      "days_1_6": 5,
+      "weekly_counts": [
+        8,
+        1,
+        1,
+        0
+      ],
+      "days_28_364": 0,
+      "infant_total": 10
+    },
+    {
+      "code": "ALL",
+      "cause": "所有死因",
+      "first_day": 185,
+      "days_1_6": 65,
+      "weekly_counts": [
+        250,
+        26,
+        30,
+        17
+      ],
+      "days_28_364": 271,
+      "infant_total": 594
+    },
+    {
+      "code": "P23",
+      "cause": "先天性肺炎",
+      "first_day": 0,
+      "days_1_6": 0,
+      "weekly_counts": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "days_28_364": 2,
+      "infant_total": 3
+    },
+    {
+      "code": "Q00",
+      "cause": "無腦症及類似畸形",
+      "first_day": 2,
+      "days_1_6": 1,
+      "weekly_counts": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "days_28_364": 0,
+      "infant_total": 3
+    },
+    {
+      "code": "Q03",
+      "cause": "先天性腦積水",
+      "first_day": 1,
+      "days_1_6": 0,
+      "weekly_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "days_28_364": 2,
+      "infant_total": 3
+    },
+    {
+      "code": "Q01-Q02,Q04,Q06-Q07",
+      "cause": "其他神經系統先天畸形",
+      "first_day": 1,
+      "days_1_6": 1,
+      "weekly_counts": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "days_28_364": 0,
+      "infant_total": 3
+    },
+    {
+      "code": "P02",
+      "cause": "胎盤、臍帶與胎膜併發症影響新生兒",
+      "first_day": 7,
+      "days_1_6": 1,
+      "weekly_counts": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "days_28_364": 0,
+      "infant_total": 8
+    },
+    {
+      "code": "P02.0-P02.3",
+      "cause": "胎盤併發症影響新生兒",
+      "first_day": 4,
+      "days_1_6": 0,
+      "weekly_counts": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "days_28_364": 0,
+      "infant_total": 4
+    },
+    {
+      "code": "P02.4-P02.6",
+      "cause": "臍帶併發症影響新生兒",
+      "first_day": 0,
+      "days_1_6": 1,
+      "weekly_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "days_28_364": 0,
+      "infant_total": 1
+    },
+    {
+      "code": "P23-P28",
+      "cause": "其他起源於周產期的呼吸系統疾病",
+      "first_day": 6,
+      "days_1_6": 5,
+      "weekly_counts": [
+        11,
+        0,
+        2,
+        0
+      ],
+      "days_28_364": 9,
+      "infant_total": 22
+    },
+    {
+      "code": "P24",
+      "cause": "新生兒吸入症候群",
+      "first_day": 0,
+      "days_1_6": 1,
+      "weekly_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "days_28_364": 0,
+      "infant_total": 1
+    },
+    {
+      "code": "P26",
+      "cause": "起源於周產期的肺出血",
+      "first_day": 1,
+      "days_1_6": 2,
+      "weekly_counts": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "days_28_364": 1,
+      "infant_total": 4
+    },
+    {
+      "code": "P28.0-P28.1",
+      "cause": "肺膨脹不全",
+      "first_day": 5,
+      "days_1_6": 1,
+      "weekly_counts": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "days_28_364": 0,
+      "infant_total": 6
+    },
+    {
+      "code": "P35-P39",
+      "cause": "特發於周產期的感染",
+      "first_day": 4,
+      "days_1_6": 5,
+      "weekly_counts": [
+        9,
+        3,
+        3,
+        3
+      ],
+      "days_28_364": 1,
+      "infant_total": 19
+    },
+    {
+      "code": "P27",
+      "cause": "起源於周產期的慢性呼吸系統疾病",
+      "first_day": 0,
+      "days_1_6": 0,
+      "weekly_counts": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "days_28_364": 6,
+      "infant_total": 7
+    },
+    {
+      "code": "P28.2-P28.9",
+      "cause": "其他起源於周產期的呼吸系統疾病",
+      "first_day": 0,
+      "days_1_6": 1,
+      "weekly_counts": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "days_28_364": 0,
+      "infant_total": 1
+    },
+    {
+      "code": "P36",
+      "cause": "新生兒細菌性敗血症",
+      "first_day": 4,
+      "days_1_6": 5,
+      "weekly_counts": [
+        9,
+        3,
+        3,
+        3
+      ],
+      "days_28_364": 1,
+      "infant_total": 19
+    },
+    {
+      "code": "P50-P52,P54",
+      "cause": "新生兒出血",
+      "first_day": 1,
+      "days_1_6": 3,
+      "weekly_counts": [
+        4,
+        2,
+        2,
+        0
+      ],
+      "days_28_364": 1,
+      "infant_total": 9
+    },
+    {
+      "code": "Q00-Q99",
+      "cause": "先天畸形、變形及染色體異常",
+      "first_day": 33,
+      "days_1_6": 17,
+      "weekly_counts": [
+        50,
+        3,
+        3,
+        5
+      ],
+      "days_28_364": 32,
+      "infant_total": 93
+    },
+    {
+      "code": "Q30-Q34",
+      "cause": "呼吸系統先天畸形",
+      "first_day": 6,
+      "days_1_6": 3,
+      "weekly_counts": [
+        9,
+        0,
+        0,
+        0
+      ],
+      "days_28_364": 0,
+      "infant_total": 9
+    }
+  ],
+  "limitations": [
+    "僅轉錄部分死因；ALL 為原表全因總數，未列出的死因尚未整理。",
+    "P01.1 為 P01 子類，P07.0/P07.2 與 P07.1/P07.3 為 P07 子類，父子類不能相加。",
+    "0 為來源索引中列出的零；未列資料不代表零。",
+    "來源為州政府資料；WHO 僅為系統檔名慣例。",
+    "待對照原始版面及確認後再納入系統介面。",
+    "P02.0–P02.6 為 P02 子類；P23、P24、P26、P28.0–P28.1 為 P23–P28 子類，父子類不得加總。",
+    "P36 為 P35–P39 子類；Q00、Q03、Q30–Q34 等為 Q00–Q99 子類，父子類不能相加。"
+  ]
+}

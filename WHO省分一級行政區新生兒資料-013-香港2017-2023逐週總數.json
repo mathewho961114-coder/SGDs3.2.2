@@ -1,0 +1,16 @@
+{
+  "資料狀態": "部分資料：僅香港整體全死因總數，無按死因或區內行政區細分；未匯入系統",
+  "來源機構": "聯合國統計司 Demographic Yearbook 表16",
+  "資料口徑": "各版年鑑中香港表列之兩性合計，標記C；未滿1日與1至6日合併為0至6日。原表破折號保留為空值，未推算其含義。",
+  "重要限制": "香港2024年7–27日之聯合國表列8人，香港政府2026年刊按死亡發生時間表列11人；差異原因未查明。本檔其他年度也可能有口徑或修訂差異，使用前須核對，不能與不同資料口徑逕行混合。",
+  "比較來源": "https://www.censtatd.gov.hk/en/data/stat_report/product/B1010003/att/B10100032026AN26B0100.pdf#page=40",
+  "資料": [
+    {"年份":2017,"0至6日":37,"7至13日":11,"14至20日":11,"21至27日":7,"來源":"https://unstats.un.org/unsd/demographic-social/products/dyb/documents/dyb2017/table16.pdf#page=11"},
+    {"年份":2018,"0至6日":33,"7至13日":9,"14至20日":7,"21至27日":2,"來源":"https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2018/table16.pdf#page=11"},
+    {"年份":2019,"0至6日":34,"7至13日":5,"14至20日":6,"21至27日":3,"來源":"https://unstats.un.org/unsd/demographic-social/products/dyb/documents/dyb2019/table16.pdf#page=11"},
+    {"年份":2020,"0至6日":38,"7至13日":4,"14至20日":2,"21至27日":2,"來源":"https://unstats.un.org/unsd/demographic-social/products/dyb/documents/dyb2021/table16.pdf#page=13"},
+    {"年份":2021,"0至6日":26,"7至13日":4,"14至20日":5,"21至27日":null,"來源":"https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2022/table16.pdf#page=13"},
+    {"年份":2022,"0至6日":28,"7至13日":3,"14至20日":5,"21至27日":null,"來源":"https://unstats.un.org/unsd/demographic-social/products/dyb/documents/dyb2023/table16.pdf#page=14"},
+    {"年份":2023,"0至6日":22,"7至13日":3,"14至20日":1,"21至27日":1,"來源":"https://unstats.un.org/unsd/demographic-social/products/dyb/documents/DYB2024/table16.pdf#page=14"}
+  ]
+}
