@@ -9,7 +9,13 @@ function developmentGroup(code) {
 }
 function weeklyCauses(data) {
   const result = ['0～7 天','7～14 天','14～21 天','21～28 天'].map(label => ({label, rows:null}));
-  if (!data || !data.rows || !data.rows.length) return result;
+  if (!data || !Array.isArray(data.rows)) return result;
+  if (!data.rows.length) {
+    if (data.source_kind === 'JPN_ESTAT_PREFECTURE' && data.total === 0 && Array.isArray(data.age_rows) && data.age_rows.length === 4 && data.age_rows.every(row => row.value === 0)) {
+      for (const group of result) group.rows = [];
+    }
+    return result;
+  }
   if (['JPN_WEEKLY', 'CAN_WEEKLY', 'USA_MORT_WEEKLY'].includes(data.source_kind)) {
     if (data.rows.some(row => !Array.isArray(row.weekly_values) || row.weekly_values.length !== 4 || row.weekly_values.some(n => typeof n !== 'number' || !Number.isFinite(n) || n < 0))) return result;
     for (let i = 0; i < 4; i++) result[i].rows = data.rows.map(row => ({cause:row.cause,value:row.weekly_values[i]})).filter(row => row.value > 0).sort((a,b) => b.value-a.value);
@@ -22,7 +28,7 @@ function weeklyCauses(data) {
       return match ? {cause:row.cause, value:Number(match[1]), unit:'%'} : null;
     });
     if (values.some(row => !row)) return result;
-  } else if (data.source_kind === 'WHO_MDB' && data.age_format === 'early_late' && data.unit !== '%') {
+  } else if (['WHO_MDB', 'ONS_EARLY_LATE', 'JPN_EARLY_LATE'].includes(data.source_kind) && data.age_format === 'early_late' && data.unit !== '%') {
     values = data.rows.map(row => ({cause:row.cause, parts:row.age_values}));
     if (values.some(row => !Array.isArray(row.parts) || row.parts.length !== 2 || row.parts.some(n => typeof n !== 'number' || !Number.isFinite(n) || n < 0))) return result;
     values = values.map(row => ({cause:row.cause, value:row.parts[0]}));
@@ -38,6 +44,10 @@ function weeklyCauses(data) {
     if (values.some(row => !row)) return result;
   } else return result;
   result[0].rows = values.filter(row => row.value > 0).sort((a,b) => b.value - a.value);
+  // A confirmed zero all-cause count means there are no deaths from any cause.
+  if (data.source_kind === 'JPN_EARLY_LATE' && Array.isArray(data.age_rows) && data.age_rows.length === 4) {
+    for (let i = 1; i < 4; i++) if (data.age_rows[i]?.value === 0) result[i].rows = [];
+  }
   return result;
 }
 function weeklyLeaders(data) {

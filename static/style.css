@@ -296,7 +296,11 @@ input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
 .single-year-mode .range-control { display: none; }
 .single-year-mode .single-year-control { display: block; }
 
-html { overflow-y: auto; scrollbar-gutter: stable; background: var(--bg); }
+/* Reserve the scrollbar gutter even on short pages to keep the layout still. */
+html { overflow-y: auto; scrollbar-gutter: stable; background: #fff; }
+@supports not (scrollbar-gutter: stable) {
+  html { overflow-y: scroll; }
+}
 body { min-height: 100vh; }
 .range-control { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px; }
 .range-control label[for="range-from-button"] { grid-column: 1; grid-row: 1; }

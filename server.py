@@ -267,6 +267,31 @@ class Handler(BaseHTTPRequestHandler):
         url = urlparse(self.path)
         params = parse_qs(url.query)
         try:
+            if url.path == "/api/provincial-extra":
+                areas = {}
+                for filename, expected_format, area in (
+                    ("WHO新生兒資料-38.json", "ons-england-neonatal-early-late-v1", "GB-ENG"),
+                    ("WHO新生兒資料-39.json", "ons-ew-neonatal-early-late-v1", "GB-ENG-WLS"),
+                    ("WHO新生兒資料-40.json", "ons-ew-historical-neonatal-early-late-v1", "GB-ENG-WLS"),
+                ):
+                    path = BASE / filename
+                    if not path.exists():
+                        continue
+                    data = json.loads(path.read_text(encoding="utf-8"))
+                    if data.get("format") != expected_format or data.get("country_code") != "GBR" or data.get("province_code") != area:
+                        raise ValueError("英國分區新生兒死因資料格式錯誤")
+                    area_records = areas.setdefault(area, {})
+                    if area_records.keys() & data["records"].keys():
+                        raise ValueError("英國分區新生兒資料年份重複")
+                    area_records.update(data["records"])
+                japan_path = BASE / "WHO省分一級行政區新生兒資料-01.json"
+                japan = {}
+                if japan_path.exists():
+                    data = json.loads(japan_path.read_text(encoding="utf-8"))
+                    if data.get("format") != "japan-prefecture-neonatal-marginals-v1" or data.get("country_code") != "JPN":
+                        raise ValueError("日本都道府縣資料格式錯誤")
+                    japan = data["areas"]
+                return self._json({"GBR": areas, "JPN": japan})
             if url.path == "/api/causes":
                 code = params.get("code", [""])[0]
                 year = int(params.get("year", [""])[0])
