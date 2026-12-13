@@ -12,4 +12,6 @@ for (const row of input) {
   if (!name) throw new Error(`缺少繁體行政區名稱：${key}:${id}`);
   (output[key] ||= []).push({id,name});
 }
+output.CHN = output.CHN.filter(item => item.id !== 'CN-TW');
+output.TWN = [{"id":"TW-TPE","name":"台北市"},{"id":"TW-NWT","name":"新北市"},{"id":"TW-TAO","name":"桃園市"},{"id":"TW-TXG","name":"台中市"},{"id":"TW-TNN","name":"台南市"},{"id":"TW-KHH","name":"高雄市"},{"id":"TW-PROVINCE","name":"台灣省"},{"id":"TW-KM","name":"金馬"}];
 fs.writeFileSync('static/provinces.json', JSON.stringify(output));
