@@ -10,6 +10,14 @@ function developmentGroup(code) {
 function weeklyCauses(data) {
   const result = ['0～7 天','7～14 天','14～21 天','21～28 天'].map(label => ({label, rows:null}));
   if (!data || !Array.isArray(data.rows)) return result;
+  if (data.source_kind === 'CDC_STATE_PARTIAL') {
+    if (!Array.isArray(data.weekly_groups) || data.weekly_groups.length !== 4) return result;
+    for (let i = 0; i < 4; i++) {
+      const rows = data.weekly_groups[i];
+      if (Array.isArray(rows) && rows.length && rows.every(row => typeof row.cause === 'string' && Number.isInteger(row.value) && row.value >= 10)) result[i].rows = rows;
+    }
+    return result;
+  }
   if (!data.rows.length) {
     if (data.source_kind === 'JPN_ESTAT_PREFECTURE' && data.total === 0 && Array.isArray(data.age_rows) && data.age_rows.length === 4 && data.age_rows.every(row => row.value === 0)) {
       for (const group of result) group.rows = [];

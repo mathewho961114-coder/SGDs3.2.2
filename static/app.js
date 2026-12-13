@@ -96,7 +96,7 @@ async function render() {
       $('rec-source-note').textContent = '新生兒死亡率與死因為不同指標，請參考右側資料來源。';
       const name = regions().find(r => r.code === state.recCode)?.name || state.recCode;
       const unit = d.unit === '%' ? '%' : '人';
-      const content = d.status !== 'ok' ? '<p role="alert">WHO 資料暫時無法連線，請稍後再試。</p>' : !d.rows.length ? (d.source_kind === 'JPN_ESTAT_PREFECTURE' && d.total === 0 ? '<p>官方統計顯示所選地區與年份的 0–27 天新生兒死亡人數為零。</p>' : '<p>目前沒有取得所選地區與年份的 0–27 天死因資料；缺資料不代表死亡人數為零。</p>') : causesPieHTML(d.rows, '死亡原因', unit);
+      const content = d.source_kind === 'CDC_STATE_PARTIAL' ? '<p>以上僅為 CDC 可公開的部分紀錄，不能作為完整死因比例或總數。</p>' : d.status !== 'ok' ? '<p role="alert">WHO 資料暫時無法連線，請稍後再試。</p>' : !d.rows.length ? (d.source_kind === 'JPN_ESTAT_PREFECTURE' && d.total === 0 ? '<p>官方統計顯示所選地區與年份的 0–27 天新生兒死亡人數為零。</p>' : '<p>目前沒有取得所選地區與年份的 0–27 天死因資料；缺資料不代表死亡人數為零。</p>') : causesPieHTML(d.rows, '死亡原因', unit);
       const isCDC = d.source_kind === 'CDC';
       const isMDB = d.source_kind === 'WHO_MDB';
       const sourceNote = d.source_note || (isCDC ? '美國 CDC 2023 年出生與嬰兒死亡連結檔的加權人數，四捨五入可能使合計略有差異。' : isMDB ? '資料源自 WHO Mortality Database，各國通報死亡登記；死因分類及分析由本系統整理，並非 WHO 的分析。來源限制為非商業用途。各地登記完整度與編碼方式可能不同。' : 'WHO 模型估計，範圍為出生後 0–27 天；部分地區及年份可能無資料。');
@@ -640,6 +640,7 @@ async function init() {
   try { state.provinces = await getJSON('/provinces.json'); } catch (e) { state.provinces = {}; }
   try { state.provincialCauses = await getJSON('/provincial-causes.json'); } catch (e) { state.provincialCauses = {}; }
   try { const extra = await getJSON('/api/provincial-extra'); for (const [country, areas] of Object.entries(extra)) { const current = state.provincialCauses[country] ||= {}; for (const [area, years] of Object.entries(areas)) current[area] = country === 'JPN' ? {...(current[area] || {}), ...years} : {...years, ...(current[area] || {})}; } } catch (e) { console.warn('補充省份資料無法載入', e); }
+  try { const extra = await getJSON('/cdc-state-partial.json'); for (const [country, areas] of Object.entries(extra)) { const current = state.provincialCauses[country] ||= {}; for (const [area, years] of Object.entries(areas)) current[area] = {...years, ...(current[area] || {})}; } } catch (e) { console.warn('CDC 州級補充資料無法載入', e); }
   const ys = state.meta.years;
   for (const id of ['single-year', 'range-from', 'range-to']) $(id).innerHTML = ys.slice().reverse().map(y => `<option value="${y}">${y}</option>`).join('');
   $('single-year').value = String(state.meta.rank_year);
