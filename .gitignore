@@ -1,0 +1,14 @@
+# Local credentials and generated data
+.env
+.env.*
+__pycache__/
+*.py[cod]
+recommendations.sqlite3
+WHO新生兒資料-*.json
+WHO省分一級行政區新生兒資料-*.json
+WHO新生兒資料.json
+WHO省分一級行政區新生兒資料.json
+WHO原始分檔備份.zip
+static/cdc-state-partial.json
+static/germany-first-week-partial.json
+static/provincial-causes.json
