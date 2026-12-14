@@ -2,6 +2,7 @@
 from data_bootstrap import restore
 restore()
 from causes import fetch_causes
+from split_file_store import data_file_exists, data_file_text
 """新生兒死亡率管理系統（SDG 3.2.2）— Python 後端。
 
 只用標準函式庫，不需安裝任何套件。
@@ -277,9 +278,9 @@ class Handler(BaseHTTPRequestHandler):
                     ("WHO新生兒資料-40.json", "ons-ew-historical-neonatal-early-late-v1", "GB-ENG-WLS"),
                 ):
                     path = BASE / filename
-                    if not path.exists():
+                    if not data_file_exists(path):
                         continue
-                    data = json.loads(path.read_text(encoding="utf-8"))
+                    data = json.loads(data_file_text(path, encoding="utf-8"))
                     if data.get("format") != expected_format or data.get("country_code") != "GBR" or data.get("province_code") != area:
                         raise ValueError("英國分區新生兒死因資料格式錯誤")
                     area_records = areas.setdefault(area, {})
@@ -288,8 +289,8 @@ class Handler(BaseHTTPRequestHandler):
                     area_records.update(data["records"])
                 japan_path = BASE / "WHO省分一級行政區新生兒資料-01.json"
                 japan = {}
-                if japan_path.exists():
-                    data = json.loads(japan_path.read_text(encoding="utf-8"))
+                if data_file_exists(japan_path):
+                    data = json.loads(data_file_text(japan_path, encoding="utf-8"))
                     if data.get("format") != "japan-prefecture-neonatal-marginals-v1" or data.get("country_code") != "JPN":
                         raise ValueError("日本都道府縣資料格式錯誤")
                     japan = data["areas"]
