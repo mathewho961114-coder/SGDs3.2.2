@@ -19,6 +19,11 @@ class Elements(HTMLParser):
         if tag not in {'input', 'br', 'meta', 'link', 'img', 'hr'}:
             self.ancestors.append(attrs.get('class', ''))
 
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in {'input', 'br', 'meta', 'link', 'img', 'hr'}:
+            self.handle_endtag(tag)
+
     def handle_endtag(self, tag):
         if self.ancestors:
             self.ancestors.pop()
