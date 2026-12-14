@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+from data_bootstrap import restore
+restore()
 from causes import fetch_causes
 """新生兒死亡率管理系統（SDG 3.2.2）— Python 後端。
 
