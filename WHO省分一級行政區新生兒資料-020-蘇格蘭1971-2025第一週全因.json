@@ -1,0 +1,684 @@
+{
+  "status": "partial",
+  "country": "英國",
+  "area": "蘇格蘭",
+  "area_code": "GB-SCT",
+  "publisher": "National Records of Scotland",
+  "publication_date": "2026-08-25",
+  "retrieved": "2026-12-14",
+  "time_basis": "死亡登記年份",
+  "source_page": "https://www.nrscotland.gov.uk/publications/adoptions-births-deaths-marriages-and-civil-partnerships-in-scotland-2025-registrar-generals-annual-statistical-tables-of-vital-events/",
+  "source_file": "https://www.nrscotland.gov.uk/media/uj3jfkqa/statistical-tables-of-vital-events-25-chapter-4-stillbirths-and-infant-deaths.xlsx",
+  "source_sheet": "Table_4.01",
+  "licence": "Open Government Licence v3.0; © Crown copyright 2026",
+  "limitations": [
+    "僅第一週所有死因合計，並非死因分類交叉表；不能視為完整死因資料。",
+    "來源未將第7至27天分為三週，故未填後三組。",
+    "由來源已公開之圍產期總數減同口徑死產數計得；不以五年平均數充當年度值。",
+    "蘇格蘭為英國構成國，此數值不是整個英國的數值。",
+    "各年按登記年份統計，不必等同死亡發生年份。"
+  ],
+  "record_count": 55,
+  "records": [
+    {
+      "year_registered": 1971,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 996,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F22",
+        "perinatal_deaths_28_weeks": "H22",
+        "live_births": "D22"
+      }
+    },
+    {
+      "year_registered": 1972,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 835,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F23",
+        "perinatal_deaths_28_weeks": "H23",
+        "live_births": "D23"
+      }
+    },
+    {
+      "year_registered": 1973,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 817,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F24",
+        "perinatal_deaths_28_weeks": "H24",
+        "live_births": "D24"
+      }
+    },
+    {
+      "year_registered": 1974,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 767,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F25",
+        "perinatal_deaths_28_weeks": "H25",
+        "live_births": "D25"
+      }
+    },
+    {
+      "year_registered": 1975,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 683,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F26",
+        "perinatal_deaths_28_weeks": "H26",
+        "live_births": "D26"
+      }
+    },
+    {
+      "year_registered": 1976,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 570,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F27",
+        "perinatal_deaths_28_weeks": "H27",
+        "live_births": "D27"
+      }
+    },
+    {
+      "year_registered": 1977,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 597,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F28",
+        "perinatal_deaths_28_weeks": "H28",
+        "live_births": "D28"
+      }
+    },
+    {
+      "year_registered": 1978,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 475,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F29",
+        "perinatal_deaths_28_weeks": "H29",
+        "live_births": "D29"
+      }
+    },
+    {
+      "year_registered": 1979,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 498,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F30",
+        "perinatal_deaths_28_weeks": "H30",
+        "live_births": "D30"
+      }
+    },
+    {
+      "year_registered": 1980,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 446,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F31",
+        "perinatal_deaths_28_weeks": "H31",
+        "live_births": "D31"
+      }
+    },
+    {
+      "year_registered": 1981,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 372,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F32",
+        "perinatal_deaths_28_weeks": "H32",
+        "live_births": "D32"
+      }
+    },
+    {
+      "year_registered": 1982,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 380,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F33",
+        "perinatal_deaths_28_weeks": "H33",
+        "live_births": "D33"
+      }
+    },
+    {
+      "year_registered": 1983,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 317,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F34",
+        "perinatal_deaths_28_weeks": "H34",
+        "live_births": "D34"
+      }
+    },
+    {
+      "year_registered": 1984,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 339,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F35",
+        "perinatal_deaths_28_weeks": "H35",
+        "live_births": "D35"
+      }
+    },
+    {
+      "year_registered": 1985,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 290,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F36",
+        "perinatal_deaths_28_weeks": "H36",
+        "live_births": "D36"
+      }
+    },
+    {
+      "year_registered": 1986,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 288,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F37",
+        "perinatal_deaths_28_weeks": "H37",
+        "live_births": "D37"
+      }
+    },
+    {
+      "year_registered": 1987,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 255,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F38",
+        "perinatal_deaths_28_weeks": "H38",
+        "live_births": "D38"
+      }
+    },
+    {
+      "year_registered": 1988,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 237,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F39",
+        "perinatal_deaths_28_weeks": "H39",
+        "live_births": "D39"
+      }
+    },
+    {
+      "year_registered": 1989,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 234,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F40",
+        "perinatal_deaths_28_weeks": "H40",
+        "live_births": "D40"
+      }
+    },
+    {
+      "year_registered": 1990,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 225,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F41",
+        "perinatal_deaths_28_weeks": "H41",
+        "live_births": "D41"
+      }
+    },
+    {
+      "year_registered": 1991,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 213,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F42",
+        "perinatal_deaths_28_weeks": "H42",
+        "live_births": "D42"
+      }
+    },
+    {
+      "year_registered": 1992,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 241,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F43",
+        "perinatal_deaths_28_weeks": "H43",
+        "live_births": "D43"
+      }
+    },
+    {
+      "year_registered": 1993,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 202,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F44",
+        "perinatal_deaths_28_weeks": "H44",
+        "live_births": "D44"
+      }
+    },
+    {
+      "year_registered": 1994,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 177,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F45",
+        "perinatal_deaths_28_weeks": "H45",
+        "live_births": "D45"
+      }
+    },
+    {
+      "year_registered": 1995,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 185,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F46",
+        "perinatal_deaths_28_weeks": "H46",
+        "live_births": "D46"
+      }
+    },
+    {
+      "year_registered": 1996,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 171,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F47",
+        "perinatal_deaths_28_weeks": "H47",
+        "live_births": "D47"
+      }
+    },
+    {
+      "year_registered": 1997,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 147,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F48",
+        "perinatal_deaths_28_weeks": "H48",
+        "live_births": "D48"
+      }
+    },
+    {
+      "year_registered": 1998,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 153,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F49",
+        "perinatal_deaths_28_weeks": "H49",
+        "live_births": "D49"
+      }
+    },
+    {
+      "year_registered": 1999,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 136,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F50",
+        "perinatal_deaths_28_weeks": "H50",
+        "live_births": "D50"
+      }
+    },
+    {
+      "year_registered": 2000,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 150,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F51",
+        "perinatal_deaths_28_weeks": "H51",
+        "live_births": "D51"
+      }
+    },
+    {
+      "year_registered": 2001,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 148,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F52",
+        "perinatal_deaths_28_weeks": "H52",
+        "live_births": "D52"
+      }
+    },
+    {
+      "year_registered": 2002,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 113,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F53",
+        "perinatal_deaths_28_weeks": "H53",
+        "live_births": "D53"
+      }
+    },
+    {
+      "year_registered": 2003,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 128,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F54",
+        "perinatal_deaths_28_weeks": "H54",
+        "live_births": "D54"
+      }
+    },
+    {
+      "year_registered": 2004,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 122,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F55",
+        "perinatal_deaths_28_weeks": "H55",
+        "live_births": "D55"
+      }
+    },
+    {
+      "year_registered": 2005,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 131,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F56",
+        "perinatal_deaths_28_weeks": "H56",
+        "live_births": "D56"
+      }
+    },
+    {
+      "year_registered": 2006,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 119,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F57",
+        "perinatal_deaths_28_weeks": "H57",
+        "live_births": "D57"
+      }
+    },
+    {
+      "year_registered": 2007,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 129,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F58",
+        "perinatal_deaths_28_weeks": "H58",
+        "live_births": "D58"
+      }
+    },
+    {
+      "year_registered": 2008,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 122,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F59",
+        "perinatal_deaths_28_weeks": "H59",
+        "live_births": "D59"
+      }
+    },
+    {
+      "year_registered": 2009,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 120,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F60",
+        "perinatal_deaths_28_weeks": "H60",
+        "live_births": "D60"
+      }
+    },
+    {
+      "year_registered": 2010,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 118,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F61",
+        "perinatal_deaths_28_weeks": "H61",
+        "live_births": "D61"
+      }
+    },
+    {
+      "year_registered": 2011,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 110,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F62",
+        "perinatal_deaths_28_weeks": "H62",
+        "live_births": "D62"
+      }
+    },
+    {
+      "year_registered": 2012,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 105,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F63",
+        "perinatal_deaths_28_weeks": "H63",
+        "live_births": "D63"
+      }
+    },
+    {
+      "year_registered": 2013,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 93,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F64",
+        "perinatal_deaths_28_weeks": "H64",
+        "live_births": "D64"
+      }
+    },
+    {
+      "year_registered": 2014,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 106,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F65",
+        "perinatal_deaths_28_weeks": "H65",
+        "live_births": "D65"
+      }
+    },
+    {
+      "year_registered": 2015,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 80,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F66",
+        "perinatal_deaths_28_weeks": "H66",
+        "live_births": "D66"
+      }
+    },
+    {
+      "year_registered": 2016,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 90,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F67",
+        "perinatal_deaths_28_weeks": "H67",
+        "live_births": "D67"
+      }
+    },
+    {
+      "year_registered": 2017,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 79,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F68",
+        "perinatal_deaths_28_weeks": "H68",
+        "live_births": "D68"
+      }
+    },
+    {
+      "year_registered": 2018,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 74,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F69",
+        "perinatal_deaths_28_weeks": "H69",
+        "live_births": "D69"
+      }
+    },
+    {
+      "year_registered": 2019,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 84,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F70",
+        "perinatal_deaths_28_weeks": "H70",
+        "live_births": "D70"
+      }
+    },
+    {
+      "year_registered": 2020,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 70,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F71",
+        "perinatal_deaths_28_weeks": "H71",
+        "live_births": "D71"
+      }
+    },
+    {
+      "year_registered": 2021,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 94,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F72",
+        "perinatal_deaths_28_weeks": "H72",
+        "live_births": "D72"
+      }
+    },
+    {
+      "year_registered": 2022,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 76,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F73",
+        "perinatal_deaths_28_weeks": "H73",
+        "live_births": "D73"
+      }
+    },
+    {
+      "year_registered": 2023,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 91,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F74",
+        "perinatal_deaths_28_weeks": "H74",
+        "live_births": "D74"
+      }
+    },
+    {
+      "year_registered": 2024,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 76,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F75",
+        "perinatal_deaths_28_weeks": "H75",
+        "live_births": "D75"
+      }
+    },
+    {
+      "year_registered": 2025,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 72,
+      "method": "圍產期死亡數（28週死產定義）減去28週死產數",
+      "source_cells": {
+        "stillbirths_28_weeks": "F76",
+        "perinatal_deaths_28_weeks": "H76",
+        "live_births": "D76"
+      }
+    }
+  ]
+}

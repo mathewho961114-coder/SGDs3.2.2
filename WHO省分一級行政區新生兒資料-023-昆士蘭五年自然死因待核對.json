@@ -1,0 +1,26 @@
+{
+  "status": "待核對：PDF 原頁尚未成功載入，僅由報告的機器可讀文字整理，未匯入系統",
+  "country": "澳洲",
+  "area": "昆士蘭州",
+  "area_code": "AU-QLD",
+  "publisher": "Queensland Family and Child Commission",
+  "source": "https://www.qfcc.qld.gov.au/sites/default/files/report-deaths-of-children-and-young-people-queensland-2024-25.pdf#page=34",
+  "source_table": "Table 2.1，報告第 30 頁，PDF 第 34 頁",
+  "retrieved": "2026-12-14",
+  "period": "2020–21 至 2024–25，五個財政年度合計",
+  "time_basis": "死亡登記財政年度的五年合計",
+  "scope": "自然死因；不代表全部死因",
+  "limitations": [
+    "五年合計，沒有各單一年份數值，不可分配至各年。",
+    "原表將出生後第 0 天及第 1–6 天分列；0–6 天合計是兩欄相加，尚待原頁視覺核對。",
+    "第 7–27 天為合併數字，不能拆成三個週齡組。",
+    "此期間與既有 2019–20 至 2023–24 五年參考資料重疊，不能相加或用於推算單年數值。",
+    "文字提取可能有欄位或註腳問題，必須核對 PDF 原頁後才能視為已驗證。"
+  ],
+  "records": [
+    {"cause_code":"P00–P96","cause":"周產期發生的病態","age_0_days":466,"age_1_6_days":126,"age_0_6_days_derived":592,"age_7_27_days_combined":112},
+    {"cause_code":"Q00–Q99","cause":"先天畸形及染色體異常","age_0_days":151,"age_1_6_days":39,"age_0_6_days_derived":190,"age_7_27_days_combined":40},
+    {"cause_code":"OTHER","cause":"其他疾病及病態","age_0_days":6,"age_1_6_days":3,"age_0_6_days_derived":9,"age_7_27_days_combined":16}
+  ],
+  "source_totals": {"age_0_days":623,"age_1_6_days":168,"age_7_27_days_combined":168,"age_0_27_days":959}
+}

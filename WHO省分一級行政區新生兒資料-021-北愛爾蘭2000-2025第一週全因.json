@@ -1,0 +1,258 @@
+{
+  "status": "partial",
+  "country": "英國",
+  "area": "北愛爾蘭",
+  "area_code": "GB-NIR",
+  "publisher": "Northern Ireland Statistics and Research Agency",
+  "publication_date": "2026-11-19",
+  "retrieved": "2026-12-14",
+  "time_basis": "死亡登記年份",
+  "geography": "北愛爾蘭登記，包含非北愛爾蘭居民",
+  "source_page": "https://www.nisra.gov.uk/publications/registrar-general-annual-report-2025-stillbirths-and-infant-deaths",
+  "source_file": "https://www.nisra.gov.uk/system/files/statistics/2026-11/Section%204%20-%20Stillbirths_InfantDeaths_Tables_2025.xlsx",
+  "source_sheet": "Table 4.6",
+  "limitations": [
+    "僅第一週的所有死因合計，沒有分死因；不得作為逐項死因資料。",
+    "參考欄為7–27天的合計，不是所需的三個獨立週齡組，不得按比例拆分。",
+    "資料依死亡登記年份，而非必然為死亡發生年份。",
+    "統計包含非北愛爾蘭居民，不能說明為僅限常住人口。",
+    "北愛爾蘭為英國構成地區，此數值不是整個英國的數值。"
+  ],
+  "record_count": 26,
+  "records": [
+    {
+      "year_registered": 2000,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 64,
+      "source_cell": "C5",
+      "reference_7_27_days_all_causes": 18,
+      "reference_source_cell": "D5"
+    },
+    {
+      "year_registered": 2001,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 75,
+      "source_cell": "C6",
+      "reference_7_27_days_all_causes": 23,
+      "reference_source_cell": "D6"
+    },
+    {
+      "year_registered": 2002,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 67,
+      "source_cell": "C7",
+      "reference_7_27_days_all_causes": 6,
+      "reference_source_cell": "D7"
+    },
+    {
+      "year_registered": 2003,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 69,
+      "source_cell": "C8",
+      "reference_7_27_days_all_causes": 18,
+      "reference_source_cell": "D8"
+    },
+    {
+      "year_registered": 2004,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 70,
+      "source_cell": "C9",
+      "reference_7_27_days_all_causes": 13,
+      "reference_source_cell": "D9"
+    },
+    {
+      "year_registered": 2005,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 91,
+      "source_cell": "C10",
+      "reference_7_27_days_all_causes": 20,
+      "reference_source_cell": "D10"
+    },
+    {
+      "year_registered": 2006,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 72,
+      "source_cell": "C11",
+      "reference_7_27_days_all_causes": 18,
+      "reference_source_cell": "D11"
+    },
+    {
+      "year_registered": 2007,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 70,
+      "source_cell": "C12",
+      "reference_7_27_days_all_causes": 11,
+      "reference_source_cell": "D12"
+    },
+    {
+      "year_registered": 2008,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 77,
+      "source_cell": "C13",
+      "reference_7_27_days_all_causes": 18,
+      "reference_source_cell": "D13"
+    },
+    {
+      "year_registered": 2009,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 80,
+      "source_cell": "C14",
+      "reference_7_27_days_all_causes": 17,
+      "reference_source_cell": "D14"
+    },
+    {
+      "year_registered": 2010,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 98,
+      "source_cell": "C15",
+      "reference_7_27_days_all_causes": 18,
+      "reference_source_cell": "D15"
+    },
+    {
+      "year_registered": 2011,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 72,
+      "source_cell": "C16",
+      "reference_7_27_days_all_causes": 16,
+      "reference_source_cell": "D16"
+    },
+    {
+      "year_registered": 2012,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 57,
+      "source_cell": "C17",
+      "reference_7_27_days_all_causes": 13,
+      "reference_source_cell": "D17"
+    },
+    {
+      "year_registered": 2013,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 74,
+      "source_cell": "C18",
+      "reference_7_27_days_all_causes": 8,
+      "reference_source_cell": "D18"
+    },
+    {
+      "year_registered": 2014,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 80,
+      "source_cell": "C19",
+      "reference_7_27_days_all_causes": 16,
+      "reference_source_cell": "D19"
+    },
+    {
+      "year_registered": 2015,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 92,
+      "source_cell": "C20",
+      "reference_7_27_days_all_causes": 10,
+      "reference_source_cell": "D20"
+    },
+    {
+      "year_registered": 2016,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 69,
+      "source_cell": "C21",
+      "reference_7_27_days_all_causes": 17,
+      "reference_source_cell": "D21"
+    },
+    {
+      "year_registered": 2017,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 55,
+      "source_cell": "C22",
+      "reference_7_27_days_all_causes": 9,
+      "reference_source_cell": "D22"
+    },
+    {
+      "year_registered": 2018,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 63,
+      "source_cell": "C23",
+      "reference_7_27_days_all_causes": 11,
+      "reference_source_cell": "D23"
+    },
+    {
+      "year_registered": 2019,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 73,
+      "source_cell": "C24",
+      "reference_7_27_days_all_causes": 15,
+      "reference_source_cell": "D24"
+    },
+    {
+      "year_registered": 2020,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 61,
+      "source_cell": "C25",
+      "reference_7_27_days_all_causes": 15,
+      "reference_source_cell": "D25"
+    },
+    {
+      "year_registered": 2021,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 66,
+      "source_cell": "C26",
+      "reference_7_27_days_all_causes": 17,
+      "reference_source_cell": "D26"
+    },
+    {
+      "year_registered": 2022,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 59,
+      "source_cell": "C27",
+      "reference_7_27_days_all_causes": 14,
+      "reference_source_cell": "D27"
+    },
+    {
+      "year_registered": 2023,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 45,
+      "source_cell": "C28",
+      "reference_7_27_days_all_causes": 14,
+      "reference_source_cell": "D28"
+    },
+    {
+      "year_registered": 2024,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 43,
+      "source_cell": "C29",
+      "reference_7_27_days_all_causes": 16,
+      "reference_source_cell": "D29"
+    },
+    {
+      "year_registered": 2025,
+      "age_days": "0-6",
+      "cause": "所有死因合計",
+      "deaths": 46,
+      "source_cell": "C30",
+      "reference_7_27_days_all_causes": 7,
+      "reference_source_cell": "D30"
+    }
+  ]
+}
