@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 import sys
 sys.path.insert(0, str(ROOT))
 from cause_store import read_cause_data, update_cause_data
-with (ROOT / '各國資料整合.json').open(encoding='utf-8') as source_file:
+with (ROOT / 'data' / 'archive' / '各國資料整合.json').open(encoding='utf-8') as source_file:
     source_tables = json.load(source_file)['datasets']['原始檔整理']['japan_source_csv']
 labels = {
  1:'腸道感染',2:'敗血症（不含新生兒細菌性敗血症）',3:'麻疹',4:'病毒性肝炎',5:'其他感染及寄生蟲病',

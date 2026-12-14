@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 path = ROOT / 'static/provincial-causes.json'
 data = json.loads(path.read_text(encoding='utf-8'))
 source = 'https://www.abs.gov.au/statistics/health/causes-death/perinatal-deaths/2025'
-packed = json.loads((ROOT / '各國資料整合.json').read_text(encoding='utf-8'))
+packed = json.loads((ROOT / 'data' / 'archive' / '各國資料整合.json').read_text(encoding='utf-8'))
 sheet = packed['datasets']['原始檔整理']['australia_perinatal_2025.xlsx']['sheets']['Table 3']
 rows = {row_number: dict(cells) for row_number, cells in sheet}
 states = {'AU-NSW':9,'AU-VIC':13,'AU-QLD':17,'AU-SA':21,'AU-WA':25,'AU-TAS':29,'AU-NT':33,'AU-ACT':37}

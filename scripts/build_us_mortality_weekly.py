@@ -40,7 +40,7 @@ payload=dict(read_cause_data()['usa'])
 for year,(expected,expected_rows,report) in YEARS.items():
     guide=('https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/DVS/mortality/Multiple-Cause-Record-Layout-2021.pdf' if year == 2021 else f'https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/DVS/mortality/{year}-Mortality-Public-Use-File-Documentation.pdf')
     source=f'https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/DVS/mortality/mort{year}us.zip'
-    labels=json.loads((ROOT / '各國資料整合.json').read_text(encoding='utf-8'))['datasets']['原始檔整理']['pdf_documents']['cdc_infant_cause_labels'][str(year)]
+    labels=json.loads((ROOT / 'data' / 'archive' / '各國資料整合.json').read_text(encoding='utf-8'))['datasets']['原始檔整理']['pdf_documents']['cdc_infant_cause_labels'][str(year)]
     assert len(labels)==158
     counts=collections.defaultdict(lambda:[0,0,0,0]); totals=[0]*4
     path=ROOT/f'us_mortality_{year}.zip'

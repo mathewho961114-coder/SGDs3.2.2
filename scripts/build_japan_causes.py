@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-with (ROOT / '各國資料整合.json').open(encoding='utf-8') as source_file:
+with (ROOT / 'data' / 'archive' / '各國資料整合.json').open(encoding='utf-8') as source_file:
     source_tables = json.load(source_file)['datasets']['原始檔整理']['japan_source_csv']
 source = 'https://www.e-stat.go.jp/stat-search/files?cycle=1&layout=dataset&month=24101212&tclass1=000001053058&tclass2=000001053060&toukei=00450011&tstat=000001028897&year=20240'
 names = '北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split()
