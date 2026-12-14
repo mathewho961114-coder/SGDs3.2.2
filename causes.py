@@ -8,6 +8,7 @@ from pathlib import Path
 from functools import lru_cache
 from who_mortality import SOURCE as WHO_MDB_SOURCE
 from cause_store import read_cause_data
+from split_file_store import data_file_exists, data_file_text
 
 API = 'https://ghoapi.azureedge.net/api/MORT_100'
 SOURCE = 'https://www.who.int/data/gho/data/indicators/indicator-details/gho/number-of-deaths'
@@ -26,9 +27,9 @@ def japan_weekly_snapshot():
     result = dict(read_cause_data()['japan'])
     for filename in ('WHO新生兒資料-26.json', 'WHO新生兒資料-27.json', 'WHO新生兒資料-35.json', 'WHO新生兒資料-36.json'):
         path = Path(__file__).resolve().parent / filename
-        if not path.exists():
+        if not data_file_exists(path):
             continue
-        extra = json.loads(path.read_text(encoding='utf-8'))
+        extra = json.loads(data_file_text(path, encoding='utf-8'))
         if extra.get('format') != 'japan-neonatal-weekly-v1' or extra.get('country_code') != 'JPN':
             raise ValueError('日本死亡登記分檔格式錯誤')
         for year, record in extra['years'].items():
@@ -46,9 +47,9 @@ def usa_mortality_weekly_snapshot():
     result = dict(read_cause_data()['usa'])
     for filename in ('WHO新生兒資料-25.json', 'WHO新生兒資料-31.json', 'WHO新生兒資料-32.json', 'WHO新生兒資料-33.json', 'WHO新生兒資料-34.json'):
         path = Path(__file__).resolve().parent / filename
-        if not path.exists():
+        if not data_file_exists(path):
             continue
-        extra = json.loads(path.read_text(encoding='utf-8'))
+        extra = json.loads(data_file_text(path, encoding='utf-8'))
         if extra.get('format') != 'usa-mortality-weekly-v1' or extra.get('country_code') != 'USA':
             raise ValueError('美國死亡登記分檔格式錯誤')
         year = str(extra['year'])
@@ -76,9 +77,9 @@ def select_causes(rows, code, year):
 def unicef_neonatal_causes():
     """Load published CA CODE neonatal estimates separately from registered deaths."""
     path = Path(__file__).resolve().parent / 'WHO新生兒資料-29.json'
-    if not path.exists():
+    if not data_file_exists(path):
         return {}
-    data = json.loads(path.read_text(encoding='utf-8'))
+    data = json.loads(data_file_text(path, encoding='utf-8'))
     if data.get('format') != 'unicef-cacode-neonatal-estimates-v1':
         raise ValueError('UNICEF 新生兒死因估計分檔格式錯誤')
     fields = data['fields']
@@ -103,9 +104,9 @@ def unicef_neonatal_causes():
 @lru_cache(maxsize=1)
 def taiwan_age_deaths():
     path = Path(__file__).resolve().parent / 'WHO新生兒資料-30.json'
-    if not path.exists():
+    if not data_file_exists(path):
         return {}
-    data = json.loads(path.read_text(encoding='utf-8'))
+    data = json.loads(data_file_text(path, encoding='utf-8'))
     if data.get('format') != 'taiwan-neonatal-age-and-historical-causes-v1' or data.get('country_code') != 'TWN':
         raise ValueError('台灣新生兒日齡資料分檔格式錯誤')
     results = {}
@@ -118,9 +119,9 @@ def taiwan_age_deaths():
 @lru_cache(maxsize=1)
 def australia_neonatal_snapshot():
     path = Path(__file__).resolve().parent / 'WHO新生兒資料-37.json'
-    if not path.exists():
+    if not data_file_exists(path):
         return {}
-    data = json.loads(path.read_text(encoding='utf-8'))
+    data = json.loads(data_file_text(path, encoding='utf-8'))
     if data.get('format') != 'australia-neonatal-causes-v1' or data.get('country_code') != 'AUS':
         raise ValueError('澳洲新生兒死因分檔格式錯誤')
     return data['years']
@@ -175,9 +176,9 @@ def _fetch_causes(code, year):
 @lru_cache(maxsize=1)
 def neonatal_estimates():
     path = Path(__file__).resolve().parent / 'WHO新生兒資料-28.json'
-    if not path.exists():
+    if not data_file_exists(path):
         return {}
-    data = json.loads(path.read_text(encoding='utf-8'))
+    data = json.loads(data_file_text(path, encoding='utf-8'))
     if data.get('format') != 'who-gho-cm03-neonatal-estimates-v1':
         raise ValueError('WHO 新生兒死亡估計分檔格式錯誤')
     fields = data['fields']
