@@ -1,37 +1,293 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新生兒死亡率管理系統｜SDG 3.2.2</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="hero"><div class="hero-inner"><div class="hero-copy"><span class="hero-kicker">SDG 3.2.2 · 新生兒健康</span><h1>新生兒死亡率<br><em>管理系統</em></h1></div><div class="hero-definition"><span>認識指標</span><strong>新生兒死亡率</strong><p>活產兒在出生後未滿 28 天死亡的機率，以每 1,000 名活產表示。</p><a href="https://data.who.int/indicators/i/A4C49D3" target="_blank" rel="noopener noreferrer">WHO 指標說明 ↗</a></div></div></header>
-<main class="wrap">
-<aside class="panel side"><div class="side-heading"><span>篩選資料</span><h2>開始探索</h2><p>選擇國家與年份，查看數據變化。</p></div>
-<div class="trend-filters">
-<div class="trend-country"><label class="t" for="dd">國家／地區</label>
-<div class="dd" id="ddw"><button class="btn dbtn" id="dd" aria-haspopup="true" aria-expanded="false"><span id="ddt">選擇地區</span><span>▾</span></button>
-<div class="ddp" id="ddp" hidden><input id="q" type="search" placeholder="搜尋國家／地區" aria-label="搜尋國家／地區"><div class="clist" id="clist"></div>
-<div class="row"><button class="btn" id="all">全選</button><button class="btn" id="none">清除</button></div></div></div>
-</div><div class="range-control"><label class="t" for="range-from-button">起始年份</label><div class="dd" id="range-from-wrap"><button type="button" class="btn dbtn" id="range-from-button" aria-haspopup="true" aria-expanded="false" aria-controls="range-from-panel"><span id="range-from-label"></span><span aria-hidden="true">▾</span></button><div class="ddp" id="range-from-panel" hidden><div class="clist" id="range-from-list" role="radiogroup" aria-label="選擇起始年份"></div></div><select id="range-from" hidden tabindex="-1" aria-hidden="true"></select></div><label class="t" for="range-to-button">結束年份</label><div class="dd" id="range-to-wrap"><button type="button" class="btn dbtn" id="range-to-button" aria-haspopup="true" aria-expanded="false" aria-controls="range-to-panel"><span id="range-to-label"></span><span aria-hidden="true">▾</span></button><div class="ddp" id="range-to-panel" hidden><div class="clist" id="range-to-list" role="radiogroup" aria-label="選擇結束年份"></div></div><select id="range-to" hidden tabindex="-1" aria-hidden="true"></select></div><div hidden><output id="from-value"></output><output id="to-value"></output><div class="dual-range"><input type="range" id="from"><input type="range" id="to"></div></div></div><div class="single-year-control"><label class="t" for="single-year-button">年份</label><div class="dd" id="single-year-wrap"><button type="button" class="btn dbtn" id="single-year-button" aria-haspopup="true" aria-expanded="false" aria-controls="single-year-panel"><span id="single-year-label">未選擇</span><span aria-hidden="true">▾</span></button><div class="ddp" id="single-year-panel" hidden><div class="clist" id="single-year-list" role="radiogroup" aria-label="選擇年份"></div></div><select id="single-year" hidden tabindex="-1" aria-hidden="true"></select></div></div>
-<p class="note" id="status" aria-live="polite">載入中…</p>
-</div>
-<div class="rec-filters">
-<div class="causes-only"><label class="t" for="development-button">開發程度</label><div class="dd" id="development-wrap"><button type="button" class="btn dbtn" id="development-button" aria-haspopup="true" aria-expanded="false" aria-controls="development-panel"><span id="development-label">全部</span><span aria-hidden="true">▾</span></button><div class="ddp" id="development-panel" hidden><div class="clist" id="development-list" role="radiogroup" aria-label="開發程度"></div></div><select id="development" hidden tabindex="-1" aria-hidden="true"><option value="all">全部</option><option value="least">未開發</option><option value="developing">開發中</option><option value="advanced">已開發</option></select></div><p class="note">依 IMF 2025 經濟體分類與聯合國低度開發國家名單；未分類地區僅顯示於「全部」。</p></div>
-<label class="t" for="rec-country-button">國家／地區</label>
-<div class="dd" id="rec-country-wrap"><button type="button" class="btn dbtn" id="rec-country-button" aria-haspopup="true" aria-expanded="false" aria-controls="rec-country-panel"><span id="rec-country-label">未選擇</span><span aria-hidden="true">▾</span></button>
-<div class="ddp" id="rec-country-panel" hidden><input id="rec-country-search" type="search" placeholder="搜尋國家／地區" aria-label="搜尋國家／地區"><div class="clist" id="rec-country-list" role="radiogroup" aria-label="選擇國家／地區"></div><div class="row"><button type="button" class="btn" id="rec-country-clear">清除選擇</button></div></div>
-<select id="rec-country" hidden tabindex="-1" aria-hidden="true"><option value="">未選擇</option></select></div>
-<div class="causes-only"><label class="t" for="province-button">省份／一級行政區</label><div class="dd" id="province-wrap"><button type="button" class="btn dbtn" id="province-button" aria-haspopup="true" aria-expanded="false" aria-controls="province-panel" disabled><span id="province-label">全部</span><span aria-hidden="true">▾</span></button><div class="ddp" id="province-panel" hidden><input id="province-search" type="search" placeholder="搜尋省份／一級行政區" aria-label="搜尋省份／一級行政區"><div class="clist" id="province-list" role="radiogroup" aria-label="省份／一級行政區"></div><div class="row"><button type="button" class="btn" id="province-clear">清除選擇</button></div></div><select id="province" hidden tabindex="-1" aria-hidden="true" disabled><option value="">全部</option></select></div><p class="note" id="province-note">先選擇國家／地區。<br><a href="https://github.com/dr5hn/countries-states-cities-database" target="_blank" rel="noopener noreferrer">行政區資料來源（ODbL）</a></p></div>
-<label class="t" for="rec-year-button">年份</label>
-<div class="dd" id="rec-year-wrap"><button type="button" class="btn dbtn" id="rec-year-button" aria-haspopup="true" aria-expanded="false" aria-controls="rec-year-panel" disabled><span id="rec-year-label">未選擇</span><span aria-hidden="true">▾</span></button><div class="ddp" id="rec-year-panel" hidden><div class="clist" id="rec-year-list" role="radiogroup" aria-label="選擇年份"></div></div><select id="rec-year" hidden tabindex="-1" aria-hidden="true" disabled><option value="">未選擇</option></select></div>
-<div class="rec-metric" id="rec-metric-context" aria-live="polite">
-<span class="rec-metric-label" id="rec-metric-label">新生兒死亡率</span>
-<strong id="rec-rate">—</strong>
-<span class="rec-unit">每 1,000 名活產</span>
-<p id="rec-ci">選擇國家和年份後顯示指標。</p>
-<p class="rec-target" id="rec-target">SDG 2030 參考值：12 / 1,000<br>尚未選擇國家與年份</p>
-</div>
-<p class="note" id="rec-source-note">尚未選擇國家與年份。</p>
-</div>
-</aside>
-<section class="panel"><div class="tabs" role="tablist"><button class="btn" role="tab" data-tab="chart" aria-selected="true">趨勢圖</button><button class="btn" role="tab" data-tab="rank" aria-selected="false">單年排名</button><button class="btn" role="tab" data-tab="table" aria-selected="false">資料表</button><button class="btn" role="tab" data-tab="causes" aria-selected="false">死亡原因與天數</button><button class="btn" role="tab" data-tab="official" aria-selected="false">官方資料</button><span class="sp"></span><button class="btn" id="csv">下載 CSV</button></div>
-<div class="body" id="view"><div class="empty">載入中…</div></div>
-</section>
-</main>
-<script src="causes-filters.js"></script><script src="app.js"></script>
-</body></html>
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>新生兒死亡率管理系統｜SDG 3.2.2</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="hero-kicker">SDG 3.2.2 · 新生兒健康</span>
+          <h1>新生兒死亡率<br /><em>管理系統</em></h1>
+        </div>
+        <div class="hero-definition">
+          <span>認識指標</span><strong>新生兒死亡率</strong>
+          <p>活產兒在出生後未滿 28 天死亡的機率，以每 1,000 名活產表示。</p>
+          <a
+            href="https://data.who.int/indicators/i/A4C49D3"
+            target="_blank"
+            rel="noopener noreferrer"
+            >WHO 指標說明 ↗</a
+          >
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <aside class="panel side">
+        <div class="side-heading">
+          <span>篩選資料</span>
+          <h2>開始探索</h2>
+          <p>選擇國家與年份，查看數據變化。</p>
+        </div>
+        <div class="trend-filters">
+          <div class="trend-country">
+            <label class="t" for="dd">國家／地區</label>
+            <div class="dd" id="ddw">
+              <button class="btn dbtn" id="dd" aria-haspopup="true" aria-expanded="false">
+                <span id="ddt">選擇地區</span><span>▾</span>
+              </button>
+              <div class="ddp" id="ddp" hidden>
+                <input
+                  id="q"
+                  type="search"
+                  placeholder="搜尋國家／地區"
+                  aria-label="搜尋國家／地區"
+                />
+                <div class="clist" id="clist"></div>
+                <div class="row">
+                  <button class="btn" id="all">全選</button
+                  ><button class="btn" id="none">清除</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="range-control">
+            <label class="t" for="range-from-button">起始年份</label>
+            <div class="dd" id="range-from-wrap">
+              <button
+                type="button"
+                class="btn dbtn"
+                id="range-from-button"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="range-from-panel"
+              >
+                <span id="range-from-label"></span><span aria-hidden="true">▾</span>
+              </button>
+              <div class="ddp" id="range-from-panel" hidden>
+                <div
+                  class="clist"
+                  id="range-from-list"
+                  role="radiogroup"
+                  aria-label="選擇起始年份"
+                ></div>
+              </div>
+              <select id="range-from" hidden tabindex="-1" aria-hidden="true"></select>
+            </div>
+            <label class="t" for="range-to-button">結束年份</label>
+            <div class="dd" id="range-to-wrap">
+              <button
+                type="button"
+                class="btn dbtn"
+                id="range-to-button"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="range-to-panel"
+              >
+                <span id="range-to-label"></span><span aria-hidden="true">▾</span>
+              </button>
+              <div class="ddp" id="range-to-panel" hidden>
+                <div
+                  class="clist"
+                  id="range-to-list"
+                  role="radiogroup"
+                  aria-label="選擇結束年份"
+                ></div>
+              </div>
+              <select id="range-to" hidden tabindex="-1" aria-hidden="true"></select>
+            </div>
+            <div hidden>
+              <output id="from-value"></output><output id="to-value"></output>
+              <div class="dual-range">
+                <input type="range" id="from" /><input type="range" id="to" />
+              </div>
+            </div>
+          </div>
+          <div class="single-year-control">
+            <label class="t" for="single-year-button">年份</label>
+            <div class="dd" id="single-year-wrap">
+              <button
+                type="button"
+                class="btn dbtn"
+                id="single-year-button"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="single-year-panel"
+              >
+                <span id="single-year-label">未選擇</span><span aria-hidden="true">▾</span>
+              </button>
+              <div class="ddp" id="single-year-panel" hidden>
+                <div
+                  class="clist"
+                  id="single-year-list"
+                  role="radiogroup"
+                  aria-label="選擇年份"
+                ></div>
+              </div>
+              <select id="single-year" hidden tabindex="-1" aria-hidden="true"></select>
+            </div>
+          </div>
+          <p class="note" id="status" aria-live="polite">載入中…</p>
+        </div>
+        <div class="rec-filters">
+          <div class="causes-only">
+            <label class="t" for="development-button">開發程度</label>
+            <div class="dd" id="development-wrap">
+              <button
+                type="button"
+                class="btn dbtn"
+                id="development-button"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="development-panel"
+              >
+                <span id="development-label">全部</span><span aria-hidden="true">▾</span>
+              </button>
+              <div class="ddp" id="development-panel" hidden>
+                <div
+                  class="clist"
+                  id="development-list"
+                  role="radiogroup"
+                  aria-label="開發程度"
+                ></div>
+              </div>
+              <select id="development" hidden tabindex="-1" aria-hidden="true">
+                <option value="all">全部</option>
+                <option value="least">未開發</option>
+                <option value="developing">開發中</option>
+                <option value="advanced">已開發</option>
+              </select>
+            </div>
+            <p class="note">
+              依 IMF 2025 經濟體分類與聯合國低度開發國家名單；未分類地區僅顯示於「全部」。
+            </p>
+          </div>
+          <label class="t" for="rec-country-button">國家／地區</label>
+          <div class="dd" id="rec-country-wrap">
+            <button
+              type="button"
+              class="btn dbtn"
+              id="rec-country-button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="rec-country-panel"
+            >
+              <span id="rec-country-label">未選擇</span><span aria-hidden="true">▾</span>
+            </button>
+            <div class="ddp" id="rec-country-panel" hidden>
+              <input
+                id="rec-country-search"
+                type="search"
+                placeholder="搜尋國家／地區"
+                aria-label="搜尋國家／地區"
+              />
+              <div
+                class="clist"
+                id="rec-country-list"
+                role="radiogroup"
+                aria-label="選擇國家／地區"
+              ></div>
+              <div class="row">
+                <button type="button" class="btn" id="rec-country-clear">清除選擇</button>
+              </div>
+            </div>
+            <select id="rec-country" hidden tabindex="-1" aria-hidden="true">
+              <option value="">未選擇</option>
+            </select>
+          </div>
+          <div class="causes-only">
+            <label class="t" for="province-button">省份／一級行政區</label>
+            <div class="dd" id="province-wrap">
+              <button
+                type="button"
+                class="btn dbtn"
+                id="province-button"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="province-panel"
+                disabled
+              >
+                <span id="province-label">全部</span><span aria-hidden="true">▾</span>
+              </button>
+              <div class="ddp" id="province-panel" hidden>
+                <input
+                  id="province-search"
+                  type="search"
+                  placeholder="搜尋省份／一級行政區"
+                  aria-label="搜尋省份／一級行政區"
+                />
+                <div
+                  class="clist"
+                  id="province-list"
+                  role="radiogroup"
+                  aria-label="省份／一級行政區"
+                ></div>
+                <div class="row">
+                  <button type="button" class="btn" id="province-clear">清除選擇</button>
+                </div>
+              </div>
+              <select id="province" hidden tabindex="-1" aria-hidden="true" disabled>
+                <option value="">全部</option>
+              </select>
+            </div>
+            <p class="note" id="province-note">
+              先選擇國家／地區。<br /><a
+                href="https://github.com/dr5hn/countries-states-cities-database"
+                target="_blank"
+                rel="noopener noreferrer"
+                >行政區資料來源（ODbL）</a
+              >
+            </p>
+          </div>
+          <label class="t" for="rec-year-button">年份</label>
+          <div class="dd" id="rec-year-wrap">
+            <button
+              type="button"
+              class="btn dbtn"
+              id="rec-year-button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="rec-year-panel"
+              disabled
+            >
+              <span id="rec-year-label">未選擇</span><span aria-hidden="true">▾</span>
+            </button>
+            <div class="ddp" id="rec-year-panel" hidden>
+              <div class="clist" id="rec-year-list" role="radiogroup" aria-label="選擇年份"></div>
+            </div>
+            <select id="rec-year" hidden tabindex="-1" aria-hidden="true" disabled>
+              <option value="">未選擇</option>
+            </select>
+          </div>
+          <div class="rec-metric" id="rec-metric-context" aria-live="polite">
+            <span class="rec-metric-label" id="rec-metric-label">新生兒死亡率</span>
+            <strong id="rec-rate">—</strong>
+            <span class="rec-unit">每 1,000 名活產</span>
+            <p id="rec-ci">選擇國家和年份後顯示指標。</p>
+            <p class="rec-target" id="rec-target">
+              SDG 2030 參考值：12 / 1,000<br />尚未選擇國家與年份
+            </p>
+          </div>
+          <p class="note" id="rec-source-note">尚未選擇國家與年份。</p>
+        </div>
+      </aside>
+      <section class="panel">
+        <div class="tabs" role="tablist">
+          <button class="btn" role="tab" data-tab="chart" aria-selected="true">趨勢圖</button
+          ><button class="btn" role="tab" data-tab="rank" aria-selected="false">單年排名</button
+          ><button class="btn" role="tab" data-tab="table" aria-selected="false">資料表</button
+          ><button class="btn" role="tab" data-tab="causes" aria-selected="false">
+            死亡原因與天數</button
+          ><button class="btn" role="tab" data-tab="official" aria-selected="false">官方資料</button
+          ><span class="sp"></span><button class="btn" id="csv">下載 CSV</button>
+        </div>
+        <div class="body" id="view"><div class="empty">載入中…</div></div>
+      </section>
+    </main>
+    <script src="causes-filters.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

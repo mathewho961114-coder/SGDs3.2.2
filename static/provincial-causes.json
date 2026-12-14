@@ -13,11 +13,7 @@
             "url": "https://dph.sc.gov/sites/scdph/files/Library/CR-012142-2022.pdf#page=22"
           }
         ],
-        "age_totals": [
-          130,
-          59,
-          67
-        ],
+        "age_totals": [130, 59, 67],
         "age_rows": [
           {
             "cause": "出生當天",
@@ -36,11 +32,7 @@
           {
             "code": "Q00–Q99",
             "cause": "先天畸形及染色體異常",
-            "age_values": [
-              21,
-              19,
-              16
-            ],
+            "age_values": [21, 19, 16],
             "value": 56,
             "age": "當天：21；1–6 天：19；7–27 天：16",
             "low": null,
@@ -49,11 +41,7 @@
           {
             "code": "P07",
             "cause": "短孕期及低出生體重",
-            "age_values": [
-              57,
-              5,
-              1
-            ],
+            "age_values": [57, 5, 1],
             "value": 63,
             "age": "當天：57；1–6 天：5；7–27 天：1",
             "low": null,
@@ -62,11 +50,7 @@
           {
             "code": "V01–X59,Y85–Y86",
             "cause": "意外事故",
-            "age_values": [
-              0,
-              2,
-              4
-            ],
+            "age_values": [0, 2, 4],
             "value": 6,
             "age": "當天：0；1–6 天：2；7–27 天：4",
             "low": null,
@@ -75,11 +59,7 @@
           {
             "code": "R95",
             "cause": "嬰兒猝死症候群",
-            "age_values": [
-              0,
-              1,
-              0
-            ],
+            "age_values": [0, 1, 0],
             "value": 1,
             "age": "當天：0；1–6 天：1；7–27 天：0",
             "low": null,
@@ -88,11 +68,7 @@
           {
             "code": "P01",
             "cause": "母體妊娠併發症影響新生兒",
-            "age_values": [
-              16,
-              2,
-              2
-            ],
+            "age_values": [16, 2, 2],
             "value": 20,
             "age": "當天：16；1–6 天：2；7–27 天：2",
             "low": null,
@@ -101,11 +77,7 @@
           {
             "code": "P36",
             "cause": "新生兒細菌性敗血症",
-            "age_values": [
-              2,
-              2,
-              9
-            ],
+            "age_values": [2, 2, 9],
             "value": 13,
             "age": "當天：2；1–6 天：2；7–27 天：9",
             "low": null,
@@ -114,11 +86,7 @@
           {
             "code": "P20–P21",
             "cause": "子宮內缺氧及出生窒息",
-            "age_values": [
-              2,
-              5,
-              4
-            ],
+            "age_values": [2, 5, 4],
             "value": 11,
             "age": "當天：2；1–6 天：5；7–27 天：4",
             "low": null,
@@ -127,11 +95,7 @@
           {
             "code": "P02",
             "cause": "胎盤、臍帶及胎膜併發症",
-            "age_values": [
-              8,
-              1,
-              1
-            ],
+            "age_values": [8, 1, 1],
             "value": 10,
             "age": "當天：8；1–6 天：1；7–27 天：1",
             "low": null,
@@ -140,11 +104,7 @@
           {
             "code": "P22",
             "cause": "新生兒呼吸窘迫",
-            "age_values": [
-              2,
-              5,
-              1
-            ],
+            "age_values": [2, 5, 1],
             "value": 8,
             "age": "當天：2；1–6 天：5；7–27 天：1",
             "low": null,
@@ -153,11 +113,7 @@
           {
             "code": "P28.0–P28.1",
             "cause": "肺不張",
-            "age_values": [
-              3,
-              2,
-              2
-            ],
+            "age_values": [3, 2, 2],
             "value": 7,
             "age": "當天：3；1–6 天：2；7–27 天：2",
             "low": null,
@@ -166,11 +122,7 @@
           {
             "code": "P77",
             "cause": "新生兒壞死性腸炎",
-            "age_values": [
-              0,
-              1,
-              5
-            ],
+            "age_values": [0, 1, 5],
             "value": 6,
             "age": "當天：0；1–6 天：1；7–27 天：5",
             "low": null,
@@ -179,11 +131,7 @@
           {
             "code": "OTHER",
             "cause": "其他死因",
-            "age_values": [
-              19,
-              14,
-              22
-            ],
+            "age_values": [19, 14, 22],
             "value": 55,
             "age": "當天：19；1–6 天：14；7–27 天：22",
             "low": null,
@@ -203,11 +151,7 @@
             "url": "https://dph.sc.gov/sites/scdph/files/2025-11/VMS-2023.pdf#page=117"
           }
         ],
-        "age_totals": [
-          123,
-          75,
-          56
-        ],
+        "age_totals": [123, 75, 56],
         "age_rows": [
           {
             "cause": "出生當天",
@@ -226,11 +170,7 @@
           {
             "code": "P07",
             "cause": "短孕期及低出生體重",
-            "age_values": [
-              54,
-              10,
-              2
-            ],
+            "age_values": [54, 10, 2],
             "value": 66,
             "age": "當天：54；1–6 天：10；7–27 天：2",
             "low": null,
@@ -239,11 +179,7 @@
           {
             "code": "Q00–Q99",
             "cause": "先天畸形及染色體異常",
-            "age_values": [
-              12,
-              15,
-              13
-            ],
+            "age_values": [12, 15, 13],
             "value": 40,
             "age": "當天：12；1–6 天：15；7–27 天：13",
             "low": null,
@@ -252,11 +188,7 @@
           {
             "code": "R95",
             "cause": "嬰兒猝死症候群",
-            "age_values": [
-              0,
-              2,
-              3
-            ],
+            "age_values": [0, 2, 3],
             "value": 5,
             "age": "當天：0；1–6 天：2；7–27 天：3",
             "low": null,
@@ -265,11 +197,7 @@
           {
             "code": "V01–X59,Y85–Y86",
             "cause": "意外事故",
-            "age_values": [
-              0,
-              1,
-              3
-            ],
+            "age_values": [0, 1, 3],
             "value": 4,
             "age": "當天：0；1–6 天：1；7–27 天：3",
             "low": null,
@@ -278,11 +206,7 @@
           {
             "code": "P01",
             "cause": "母體妊娠併發症影響新生兒",
-            "age_values": [
-              18,
-              3,
-              1
-            ],
+            "age_values": [18, 3, 1],
             "value": 22,
             "age": "當天：18；1–6 天：3；7–27 天：1",
             "low": null,
@@ -291,11 +215,7 @@
           {
             "code": "P36",
             "cause": "新生兒細菌性敗血症",
-            "age_values": [
-              0,
-              8,
-              10
-            ],
+            "age_values": [0, 8, 10],
             "value": 18,
             "age": "當天：0；1–6 天：8；7–27 天：10",
             "low": null,
@@ -304,11 +224,7 @@
           {
             "code": "I00–I99",
             "cause": "循環系統疾病",
-            "age_values": [
-              0,
-              0,
-              1
-            ],
+            "age_values": [0, 0, 1],
             "value": 1,
             "age": "當天：0；1–6 天：0；7–27 天：1",
             "low": null,
@@ -317,11 +233,7 @@
           {
             "code": "P02",
             "cause": "胎盤、臍帶及胎膜併發症",
-            "age_values": [
-              7,
-              3,
-              1
-            ],
+            "age_values": [7, 3, 1],
             "value": 11,
             "age": "當天：7；1–6 天：3；7–27 天：1",
             "low": null,
@@ -330,11 +242,7 @@
           {
             "code": "P28.0–P28.1",
             "cause": "肺不張",
-            "age_values": [
-              4,
-              3,
-              2
-            ],
+            "age_values": [4, 3, 2],
             "value": 9,
             "age": "當天：4；1–6 天：3；7–27 天：2",
             "low": null,
@@ -343,11 +251,7 @@
           {
             "code": "X85–Y09,Y87.1",
             "cause": "他人加害（殺人）",
-            "age_values": [
-              0,
-              0,
-              1
-            ],
+            "age_values": [0, 0, 1],
             "value": 1,
             "age": "當天：0；1–6 天：0；7–27 天：1",
             "low": null,
@@ -356,11 +260,7 @@
           {
             "code": "OTHER",
             "cause": "其他死因",
-            "age_values": [
-              28,
-              30,
-              19
-            ],
+            "age_values": [28, 30, 19],
             "value": 77,
             "age": "當天：28；1–6 天：30；7–27 天：19",
             "low": null,
@@ -380,11 +280,7 @@
             "url": "https://dph.sc.gov/sites/scdph/files/2026-08/VMS_2024.pdf#page=117"
           }
         ],
-        "age_totals": [
-          135,
-          88,
-          65
-        ],
+        "age_totals": [135, 88, 65],
         "age_rows": [
           {
             "cause": "出生當天",
@@ -403,11 +299,7 @@
           {
             "code": "Q00–Q99",
             "cause": "先天畸形及染色體異常",
-            "age_values": [
-              25,
-              20,
-              15
-            ],
+            "age_values": [25, 20, 15],
             "value": 60,
             "age": "當天：25；1–6 天：20；7–27 天：15",
             "low": null,
@@ -416,11 +308,7 @@
           {
             "code": "P07",
             "cause": "短孕期及低出生體重",
-            "age_values": [
-              50,
-              9,
-              2
-            ],
+            "age_values": [50, 9, 2],
             "value": 61,
             "age": "當天：50；1–6 天：9；7–27 天：2",
             "low": null,
@@ -429,11 +317,7 @@
           {
             "code": "V01–X59,Y85–Y86",
             "cause": "意外事故",
-            "age_values": [
-              0,
-              1,
-              7
-            ],
+            "age_values": [0, 1, 7],
             "value": 8,
             "age": "當天：0；1–6 天：1；7–27 天：7",
             "low": null,
@@ -442,11 +326,7 @@
           {
             "code": "R95",
             "cause": "嬰兒猝死症候群",
-            "age_values": [
-              0,
-              1,
-              3
-            ],
+            "age_values": [0, 1, 3],
             "value": 4,
             "age": "當天：0；1–6 天：1；7–27 天：3",
             "low": null,
@@ -455,11 +335,7 @@
           {
             "code": "P01",
             "cause": "母體妊娠併發症影響新生兒",
-            "age_values": [
-              21,
-              3,
-              0
-            ],
+            "age_values": [21, 3, 0],
             "value": 24,
             "age": "當天：21；1–6 天：3；7–27 天：0",
             "low": null,
@@ -468,11 +344,7 @@
           {
             "code": "P02",
             "cause": "胎盤、臍帶及胎膜併發症",
-            "age_values": [
-              10,
-              3,
-              2
-            ],
+            "age_values": [10, 3, 2],
             "value": 15,
             "age": "當天：10；1–6 天：3；7–27 天：2",
             "low": null,
@@ -481,11 +353,7 @@
           {
             "code": "P36",
             "cause": "新生兒細菌性敗血症",
-            "age_values": [
-              2,
-              3,
-              9
-            ],
+            "age_values": [2, 3, 9],
             "value": 14,
             "age": "當天：2；1–6 天：3；7–27 天：9",
             "low": null,
@@ -494,11 +362,7 @@
           {
             "code": "P22",
             "cause": "新生兒呼吸窘迫",
-            "age_values": [
-              5,
-              4,
-              3
-            ],
+            "age_values": [5, 4, 3],
             "value": 12,
             "age": "當天：5；1–6 天：4；7–27 天：3",
             "low": null,
@@ -507,11 +371,7 @@
           {
             "code": "I00–I99",
             "cause": "循環系統疾病",
-            "age_values": [
-              0,
-              0,
-              2
-            ],
+            "age_values": [0, 0, 2],
             "value": 2,
             "age": "當天：0；1–6 天：0；7–27 天：2",
             "low": null,
@@ -520,11 +380,7 @@
           {
             "code": "P20–P21",
             "cause": "子宮內缺氧及出生窒息",
-            "age_values": [
-              2,
-              6,
-              1
-            ],
+            "age_values": [2, 6, 1],
             "value": 9,
             "age": "當天：2；1–6 天：6；7–27 天：1",
             "low": null,
@@ -533,11 +389,7 @@
           {
             "code": "P28.0–P28.1",
             "cause": "肺不張",
-            "age_values": [
-              6,
-              3,
-              0
-            ],
+            "age_values": [6, 3, 0],
             "value": 9,
             "age": "當天：6；1–6 天：3；7–27 天：0",
             "low": null,
@@ -546,11 +398,7 @@
           {
             "code": "OTHER",
             "cause": "其他死因",
-            "age_values": [
-              14,
-              35,
-              21
-            ],
+            "age_values": [14, 35, 21],
             "value": 70,
             "age": "當天：14；1–6 天：35；7–27 天：21",
             "low": null,
@@ -4687,41 +4535,25 @@
           "source_kind": "QFCC_NATURAL",
           "period": "2019–20 至 2023–24（五年合計）",
           "source": "https://www.qfcc.qld.gov.au/sites/default/files/2025-02/QFCC%20Annual%20Report%20Deaths%20of%20children%20and%20young%20people%20QLD%202023-24.pdf#page=27",
-          "age_totals": [
-            588,
-            170,
-            166
-          ],
+          "age_totals": [588, 170, 166],
           "source_note": "昆士蘭州政府五個財政年度的死亡登記合計，僅涵蓋自然死因；不含意外傷害、死因未明或仍待確認的死亡。這是跨年資料，不是所選單一年份。",
           "rows": [
             {
               "code": "P00–P96",
               "cause": "周產期發生的病態（P00–P96）",
-              "age_values": [
-                430,
-                126,
-                111
-              ],
+              "age_values": [430, 126, 111],
               "value": 667
             },
             {
               "code": "Q00–Q99",
               "cause": "先天畸形及染色體異常（Q00–Q99）",
-              "age_values": [
-                153,
-                41,
-                39
-              ],
+              "age_values": [153, 41, 39],
               "value": 233
             },
             {
               "code": "OTHER",
               "cause": "其他疾病及病態",
-              "age_values": [
-                5,
-                3,
-                16
-              ],
+              "age_values": [5, 3, 16],
               "value": 24
             }
           ]

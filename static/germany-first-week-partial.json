@@ -1,0 +1,194 @@
+{
+  "DEU": {
+    "DE-BE": {
+      "2020": {
+        "status": "ok",
+        "source_kind": "PROVINCIAL_WEEKLY_PARTIAL",
+        "rows": [],
+        "weekly_groups": [
+          [
+            {
+              "cause": "P00–P96 起源於周產期的某些狀況",
+              "value": 31
+            },
+            {
+              "cause": "P20–P29 周產期特有呼吸與循環系統疾病（子類）",
+              "value": 17
+            },
+            {
+              "cause": "其他 其他死因",
+              "value": 14
+            }
+          ],
+          null,
+          null,
+          null
+        ],
+        "source_note": "資料來源：柏林－布蘭登堡統計局。僅顯示公開的部分首週死因，P20–P29 為 P00–P96 子類，不能加總；未顯示的數值不等於零。",
+        "age_note": "原表未滿24小時及24小時至未滿7天相加；7–27天僅有合計，無法拆成後三週。",
+        "source": "https://download.statistik-berlin-brandenburg.de/9583c8fe730d5d2f/335d5a4cbb84/SB_A04-10-00_2020j01_BE.pdf#page=20",
+        "age_rows": [
+          {
+            "cause": "0–6 天（全因）",
+            "value": 56
+          },
+          {
+            "cause": "7–27 天（全因合計）",
+            "value": 19
+          }
+        ]
+      },
+      "2022": {
+        "status": "ok",
+        "source_kind": "PROVINCIAL_WEEKLY_PARTIAL",
+        "rows": [],
+        "weekly_groups": [
+          [
+            {
+              "cause": "P00–P96 起源於周產期的某些狀況",
+              "value": 36
+            }
+          ],
+          null,
+          null,
+          null
+        ],
+        "source_note": "資料來源：柏林－布蘭登堡統計局。僅顯示公開的部分首週死因，P20–P29 為 P00–P96 子類，不能加總；未顯示的數值不等於零。",
+        "age_note": "原表未滿24小時及24小時至未滿7天相加；7–27天僅有合計，無法拆成後三週。",
+        "source": "https://download.statistik-berlin-brandenburg.de/9e6bc78f7252e421/67bb87679503/SB_A04-10-00_2022j01_BE.pdf#page=20",
+        "age_rows": [
+          {
+            "cause": "0–6 天（全因）",
+            "value": 56
+          },
+          {
+            "cause": "7–27 天（全因合計）",
+            "value": 11
+          }
+        ]
+      },
+      "2023": {
+        "status": "ok",
+        "source_kind": "PROVINCIAL_WEEKLY_PARTIAL",
+        "rows": [],
+        "weekly_groups": [
+          [
+            {
+              "cause": "P00–P96 起源於周產期的某些狀況",
+              "value": 44
+            }
+          ],
+          null,
+          null,
+          null
+        ],
+        "source_note": "資料來源：柏林－布蘭登堡統計局。僅顯示公開的部分首週死因，P20–P29 為 P00–P96 子類，不能加總；未顯示的數值不等於零。",
+        "age_note": "原表未滿24小時及24小時至未滿7天相加；7–27天僅有合計，無法拆成後三週。",
+        "source": "https://download.statistik-berlin-brandenburg.de/45d50e8dc1f380ea/cf9babccb6e2/SB_A04-10-00_2023j01_BE.pdf#page=27",
+        "age_rows": [
+          {
+            "cause": "0–6 天（全因）",
+            "value": 61
+          },
+          {
+            "cause": "7–27 天（全因合計）",
+            "value": 13
+          }
+        ]
+      }
+    },
+    "DE-BB": {
+      "2021": {
+        "status": "ok",
+        "source_kind": "PROVINCIAL_WEEKLY_PARTIAL",
+        "rows": [],
+        "weekly_groups": [
+          [
+            {
+              "cause": "P00–P96 起源於周產期的某些狀況",
+              "value": 22
+            },
+            {
+              "cause": "P20–P29 周產期特有呼吸與循環系統疾病（子類）",
+              "value": 9
+            }
+          ],
+          null,
+          null,
+          null
+        ],
+        "source_note": "資料來源：柏林－布蘭登堡統計局。僅顯示公開的部分首週死因，P20–P29 為 P00–P96 子類，不能加總；未顯示的數值不等於零。",
+        "age_note": "原表未滿24小時及24小時至未滿7天相加；7–27天僅有合計，無法拆成後三週。",
+        "source": "https://download.statistik-berlin-brandenburg.de/6f69ab5aa136ae9c/3f3ea9cbae31/SB_A04-10-00_2021j01_BB.pdf#page=30",
+        "age_rows": [
+          {
+            "cause": "0–6 天（全因）",
+            "value": 29
+          },
+          {
+            "cause": "7–27 天（全因合計）",
+            "value": 9
+          }
+        ]
+      },
+      "2022": {
+        "status": "ok",
+        "source_kind": "PROVINCIAL_WEEKLY_PARTIAL",
+        "rows": [],
+        "weekly_groups": [
+          [
+            {
+              "cause": "P00–P96 起源於周產期的某些狀況",
+              "value": 31
+            }
+          ],
+          null,
+          null,
+          null
+        ],
+        "source_note": "資料來源：柏林－布蘭登堡統計局。僅顯示公開的部分首週死因，P20–P29 為 P00–P96 子類，不能加總；未顯示的數值不等於零。",
+        "age_note": "原表未滿24小時及24小時至未滿7天相加；7–27天僅有合計，無法拆成後三週。",
+        "source": "https://download.statistik-berlin-brandenburg.de/1a1e47ec424a5a54/d11f9c2ae81b/SB_A04-10-00_2022j01_BB.pdf#page=30",
+        "age_rows": [
+          {
+            "cause": "0–6 天（全因）",
+            "value": 40
+          },
+          {
+            "cause": "7–27 天（全因合計）",
+            "value": 7
+          }
+        ]
+      },
+      "2023": {
+        "status": "ok",
+        "source_kind": "PROVINCIAL_WEEKLY_PARTIAL",
+        "rows": [],
+        "weekly_groups": [
+          [
+            {
+              "cause": "P00–P96 起源於周產期的某些狀況",
+              "value": 23
+            }
+          ],
+          null,
+          null,
+          null
+        ],
+        "source_note": "資料來源：柏林－布蘭登堡統計局。僅顯示公開的部分首週死因，P20–P29 為 P00–P96 子類，不能加總；未顯示的數值不等於零。",
+        "age_note": "原表未滿24小時及24小時至未滿7天相加；7–27天僅有合計，無法拆成後三週。",
+        "source": "https://download.statistik-berlin-brandenburg.de/dab7fe04f9204216/42d2a2129125/SB_A04-10-00_2023j01_BB.pdf#page=27",
+        "age_rows": [
+          {
+            "cause": "0–6 天（全因）",
+            "value": 32
+          },
+          {
+            "cause": "7–27 天（全因合計）",
+            "value": 8
+          }
+        ]
+      }
+    }
+  }
+}
